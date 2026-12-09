@@ -1,0 +1,70 @@
+{
+	"id": "revizor",
+	"title": "Revizor",
+	"author": "Nikolaj Vasiljevič Gogol",
+	"category": "Světová a česká literatura 19. století",
+	"summary": "Podvod v Revizorovi začnou lidé, kteří se jej sami bojí. Úředníci přisoudí bezvýznamnému hostu takovou moc, až ji nad nimi skutečně získá.",
+	"edition": {
+		"firstPublicationOrPerformance": "Ревизор · první uvedení v Petrohradě 1836, přepracovaná verze 1842.",
+		"studyEdition": "Bohumil Mathesius (překlad, úprava a předmluva), Praha, Městská knihovna v Praze, 2023, 160 stran PDF. Podle vydání Jan Kobes, Praha 1947.",
+		"schoolEdition": "Státní pedagogické nakladatelství, 1966."
+	},
+	"authorBiography": "Nikolaj Vasiljevič Gogol (1. 4. 1809, Velké Soročince v tehdejší Ruské říši, dnes Ukrajina – 4. 3. 1852, Moskva, data podle gregoriánského kalendáře) vyrůstal v ukrajinském prostředí a psal rusky. Působil v Petrohradě, znal poměry drobných úředníků a část života strávil v zahraničí, zejména v Římě. Spojoval grotesku, fantastiku a detailní pozorování každodenního života. Další díla: Večery na samotě u Dikaňky, Taras Bulba, Nos, Plášť, Mrtvé duše a komedie Ženitba.",
+	"classification": {
+		"literaryType": "Drama",
+		"form": "próza",
+		"genre": "satirická komedie založená na záměně totožnosti",
+		"context": "Podnět k námětu poskytl Puškin. Za vlády Mikuláše I. se postavení úředníků odvíjelo od hodnosti a od přízně nadřízených. Realistická kritika korupce využívá nadsázku: instituce, které mají dohlížet na pořádek, se ze všech sil snaží své fungování zatajit."
+	},
+	"content": {
+		"introduction": "Nejmenované okresní město v carském Rusku, dům správce města a hostinec, krátký časový úsek.",
+		"plotSteps": [
+			"Správce města se z dopisu dozví, že má přijet revizor v přestrojení. Soudce, školní a další úředníci narychlo zakrývají nedostatky. Dobčinskij s Bobčinským považují za podezřelého mladíka, který bydlí v hostinci a neplatí.",
+			"Petrohradský úředníček Chlestakov prohrál peníze a čeká, že ho budou kvůli dluhům stíhat. Místo toho dostane pohoštění a „půjčky“. Nechá se unášet vlastní výřečností, líčí smyšlenou kariéru a dvoří se ženě i dceři správce. Zasnoubení s dcerou živí rodinné sny o postupu.",
+			"Osip pána přiměje odjet včas. Poštmistr otevře Chlestakovův dopis příteli, z něhož se všichni dozvědí, jak je host zesměšnil. Četník vzápětí ohlásí příjezd skutečného revizora. Společnost zůstane beze slova stát."
+		],
+		"notes": [],
+		"works": []
+	},
+	"characters": [
+		"Chlestakov improvizuje, lže pro radost i obdiv. Do města nepřijíždí s připraveným plánem. Správce města (v Mathesiově překladu policejní direktor, jinde hejtman) je zkušený manipulátor, kterého o úsudek připraví strach o vlastní postavení.",
+		"Anna Andrejevna a Marja Antonovna touží po společenském uznání. Osip je praktičtější než jeho pán a včas postřehne nebezpečí.",
+		"Poštmistr Špekin čte soukromé dopisy, soudce Ljapkin-Tjapkin přijímá úplatky, Bobčinskij a Dobčinskij proměňují domněnku v jistotu opakováním téže zprávy."
+	],
+	"composition": "Pět dějství, sevřená chronologická stavba. Zpráva o revizorovi spustí záměnu, následuje vystupňování lží, odhalení dopisem a zvrat při příchodu četníka. Hra nemá vypravěče. Divák ví o omylu víc než úředníci, což zakládá dramatickou ironii. Závěrečná němá scéna obrací pozornost od slov k výrazům a postojům těl.",
+	"languageAndStyle": "Spisovný úřední tón se střetává s hrubostí, zbrklou mluvou a lichocením. „Půjčka“ je eufemismus pro úplatek. Chlestakovova vychloubačná řeč vrší nepravděpodobnosti, ale posluchači si každou vysvětlí ve prospěch své představy. Repliky stranou odhalují rozdíl mezi veřejnou zdvořilostí a skutečným míněním.",
+	"reception": "Petrohradská premiéra roku 1836 vyvolala spor o obraz státní správy. Souhra kolektivního strachu a individuálních zájmů dovoluje hrát komedii i mimo carské kulisy. V českém filmu Martina Friče z roku 1933 hrál Chlestakova Vlasta Burian.",
+	"oralExam": {
+		"quote": "„Čemu se smějete? Sami sobě se smějete!“",
+		"quotePdfPage": 143,
+		"quoteContext": "Policejní direktor v pátém dějství. Výrok má adresáta na jevišti a může dopadat i na publikum.",
+		"question": "V čem spočívá komika první návštěvy v hostinci, jestliže se bojí obě strany?",
+		"sampleAssessment": "Nejvtipnější je pro mě okamžik, kdy pravda vyjde najevo jen díky dalšímu úřednímu prohřešku – otevření cizího dopisu."
+	},
+	"sources": [
+		{
+			"type": "projectFile",
+			"label": "Čtený text v projektu",
+			"href": "../Knihy k maturitě/✅ Revizor.pdf",
+			"note": "znění a členění. Citovaná ukázka je na straně 143 souboru PDF."
+		},
+		{
+			"type": "web",
+			"label": "Pearson – dobové souvislosti a první uvedení Revizora",
+			"href": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Drama/2016/teaching-and-learning-materials/gcse-set-text-guide-government-inspector.pdf#page=7",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Nikolai Gogol | New Directions Publishing",
+			"href": "https://www.ndbooks.com/author/nikolai-gogol/",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Revizor (1933) – Filmový přehled",
+			"href": "https://www.filmovyprehled.cz/cs/film/395610/revizor",
+			"note": null
+		}
+	]
+}

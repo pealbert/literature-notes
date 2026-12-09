@@ -1,0 +1,70 @@
+{
+	"id": "klara-a-slunce",
+	"title": "Klára a Slunce",
+	"author": "Kazuo Ishiguro",
+	"category": "Světová literatura 20. a 21. století",
+	"summary": "Klára má tak dobře poznat nemocnou Josie, aby ji v případě smrti dokázala zastoupit. Může se ale něco takového naučit samotným pozorováním jedné osoby?",
+	"edition": {
+		"firstPublicationOrPerformance": "Klara and the Sun · anglický originál 2021, česky 2022.",
+		"studyEdition": "Pracovní PDF: New York, Alfred A. Knopf, 2021, anglicky, 272 stran souboru. České vydání: Praha, Argo, 2022, překlad Alena Dvořáková, 344 stran.",
+		"schoolEdition": "Argo, 2022."
+	},
+	"authorBiography": "Kazuo Ishiguro se narodil 8. 11. 1954 v Nagasaki. V pěti letech přesídlil s rodinou do Británie, píše anglicky. Vystudoval angličtinu a filozofii a poté tvůrčí psaní. V jeho prózách vypravěči často až zpětně chápou důsledky své služby a věrnosti. Za román Soumrak dne získal Bookerovu cenu, Nobelovu cenu za literaturu obdržel roku 2017. K dalším dílům patří Neopouštěj mě a Pohřbený obr. Klára a Slunce je prvním jeho románem vydaným po Nobelově ceně.",
+	"classification": {
+		"literaryType": "Epika",
+		"form": "próza",
+		"genre": "společenský a psychologický román s prvky sci-fi a dystopie",
+		"context": "Technické zásahy, které zvýhodňují děti ve vzdělávání, působí všedně, protože vypravěčka ostatní poměry nezná. Společenská nerovnost se nejzřetelněji ukáže na rozdílu mezi přáteli Josie a Rickem. Připomíná to otázku z Neopouštěj mě, kdo má právo rozhodovat o budoucnosti bytosti vytvořené pro druhé."
+	},
+	"content": {
+		"introduction": "Blízká budoucnost, americké prostředí. Obchod s umělými přáteli, venkovský dům, stodola, město a odkladiště tvoří postupná stanoviště Klářina života.",
+		"plotSteps": [
+			"Ve výloze pozoruje solárně poháněná Klára svět lidí. Vybere si ji nemocná dospívající Josie. Její přítel Rick neprošel společenským „vylepšením“, a proto má omezené vyhlídky na studium.",
+			"Matka po ztrátě první dcery Sal souhlasí s plánem pana Capaldiho. Jestliže Josie zemře, Klára by měla pokračovat v její roli v podobě její tělesné kopie. Klára mezitím žádá Slunce o pomoc ve stodole a pokusí se vyřadit kouřící stroj, který podle ní Slunci škodí.",
+			"Do pokoje nemocné Josie zasvítí slunce a dívka se zotaví. Příčinnou souvislost vyvozuje Klára. Josie později odejde studovat. Na odkladišti Kláru navštíví někdejší vedoucí obchodu. Při vzpomínání dospěje Klára k tomu, že Josiinu jedinečnost nesli i lidé, kteří ji milovali."
+		],
+		"notes": [],
+		"works": []
+	},
+	"characters": [
+		"Klára přesně čte gesta a přehlíží významy, které lidé předpokládají bez vysvětlení. Vlastní závislost na slunečním světle používá jako klíč k lidské nemoci.",
+		"Josie a Rick si představují společnou budoucnost, společnost jim však nepřiznává stejné možnosti. Josie má přístup k výhodám „vylepšených“ i zkušenost s jeho rizikem.",
+		"Matka Chrissie chce uchránit sebe i dceru před další ztrátou. Capaldi věří, že člověka lze reprodukovat. Otec Paul, inženýr vytlačený z práce, pohlíží na technický pokrok jinak."
+	],
+	"composition": "Šest částí, retrospektivní ich-forma. Klára vypráví převážně po časové ose, význam jednotlivých scén však opravuje z odstupu. Čtenář je odkázán na její zorné pole. Při složitých vjemech popisuje obraz rozdělený do polí. Vynechané informace vybízejí k úsudku stejně jako výslovná tvrzení.",
+	"languageAndStyle": "Zdvořilé, doslovné věty kontrastují s tím, co si lidé zamlčují. Opakování osobitého slovníku připomíná, kdo pozoruje. Personifikované Slunce vystupuje v jejím chápání jako živý dárce výživy. Přechod z výlohy na odkladiště rámuje otázku, jak společnost zachází s bytostí, která splnila svou funkci.",
+	"reception": "Román přenáší otázku identity do vztahu mezi dítětem, matkou a pečující bytostí. Umožňuje odlišit napodobení způsobu řeči od sdílené minulosti. Filmové zpracování Klara and the Sun režíroval Taika Waititi (2026).",
+	"oralExam": {
+		"quote": "“It was inside those who loved her.”",
+		"quotePdfPage": 269,
+		"quoteContext": "Šestá část, závěrečný rozhovor s vedoucí obchodu. Smysl věty: Josiina jedinečnost spočívala v lidech, kteří ji milovali.",
+		"question": "Co čtenář ví o Josiině uzdravení a co je Klářina víra?",
+		"sampleAssessment": "Dojímá mě, že Klára dokáže popsat lidskou lásku přesněji než Capaldi, i když jí lidé přisoudí místo mezi odloženými věcmi."
+	},
+	"sources": [
+		{
+			"type": "projectFile",
+			"label": "Čtený text v projektu",
+			"href": "../Knihy k maturitě/✅ Klára a Slunce.pdf",
+			"note": "znění a členění. Citovaná ukázka je na straně 269 souboru PDF."
+		},
+		{
+			"type": "web",
+			"label": "Klára a Slunce — Nakladatelství Argo",
+			"href": "https://argo.cz/knihy/klara-a-slunce/",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "The Nobel Prize in Literature 2017: Biobibliographical notes",
+			"href": "https://www.nobelprize.org/uploads/2018/06/bio-bibl-15.pdf#page=1",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "KLARA AND THE SUN | Sony Pictures Entertainment",
+			"href": "https://www.sonypictures.com/movies/klaraandthesun",
+			"note": null
+		}
+	]
+}

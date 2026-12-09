@@ -1,0 +1,68 @@
+{
+	"id": "basne-a-epigramy",
+	"title": "Básně a epigramy",
+	"author": "Karel Havlíček Borovský",
+	"category": "Světová a česká literatura 19. století",
+	"summary": "Epigram Demokratský vystačí s ledem, pánem a sedlákem. Uklouzne jeden, následky nese druhý. Na takto konkrétním obratu lze vysvětlit Havlíčkovu politickou satiru.",
+	"edition": {
+		"firstPublicationOrPerformance": "Česká satirická poezie 19. století. Označení Epigramy 1845 patří cyklu, nikoli roku vydání přiložené e-knihy.",
+		"studyEdition": "Pod školním názvem Básně a epigramy je uložen text Epigramy. Praha, Městská knihovna v Praze, 2018, 61 stran PDF. Vychází z vydání Dokořán (Praha, 2004). Český originál.",
+		"schoolEdition": null
+	},
+	"authorBiography": "Karel Havlíček (31. 10. 1821, Borová u Přibyslavi – 29. 7. 1856, Praha) užíval přízvisko Borovský podle rodiště. Byl básník, překladatel a novinář. Pobyt v Rusku mu umožnil kriticky posoudit představy o slovanské vzájemnosti. Redigoval Pražské noviny, založil Národní noviny a vydával Slovana. V letech 1851–1855 byl internován v Brixenu. Po návratu zemřel na tuberkulózu. K jeho prózám patří Obrazy z Rus.",
+	"classification": {
+		"literaryType": "Lyrika",
+		"form": "poezie",
+		"genre": "společenský a politický epigram",
+		"context": "Krátká satirická báseň nejprve nabídne tvrzení či všední situaci a poslední verš změní její význam. Havlíček vychází z pozdního národního obrození a uplatňuje kritický, realistický pohled. Velká část epigramů vznikla již ve 40. letech, před bachovským absolutismem. Terčem jsou cenzura, úřednictvo, zneužití církevní autority i české vlastenčení bez činů."
+	},
+	"content": {
+		"introduction": "Co obsahuje přečtené vydání: po Epigramech 1845 následují Ostatní epigramy a další drobné verše. Jednotlivé básně mají vlastní mluvčí a situace. Cyklus užívá ironická věnování Církvi, Králi, Vlasti, Múzám a Světu.",
+		"plotSteps": [],
+		"notes": [
+			"Obrácený svět zachycuje vztah cenzora a tiskaře. Závěrečný verš si pohrává s dvojím významem tisku a s tím, že tiskař přijímá roli cenzora.",
+			"Demokratský převádí nerovnost mezi mocným a podřízeným do příslovečné rady Vaškovi.",
+			"Pro širší školní titul se hodí znát i tři satirické skladby, které pracovní PDF neobsahuje. V Tyrolských elegiích vypravěč líčí vlastní zatčení a policejní převoz do Brixenu. V Králi Lávrovi holič Kukulín zná tajemství králových oslích uší a prozradí je vrbě. V nedokončeném Křtu svatého Vladimíra dá car potrestat neposlušného boha Peruna a hledá za něj náhradu."
+		],
+		"works": []
+	},
+	"characters": [
+		"Mluvčí epigramu může radit, polemizovat nebo věcně konstatovat zdánlivý nesmysl. Nelze ho automaticky ztotožnit s autorem. Pán, sedlák, kněz či úředník fungují jako společenské typy. Vašek je oslovený člověk, ne hrdina jednotného příběhu."
+	],
+	"composition": "Volná skladba souboru, pevná stavba básně. Pořadí mnoha epigramů lze změnit bez narušení děje. Uvnitř jednotlivé básně je však pořadí veršů rozhodující. Těžištěm bývá poslední slovo nebo obrat. Delší satirické skladby mají naopak vyprávěný děj.",
+	"languageAndStyle": "Ironie, antiteze, slovní hříčka a pointa. Vedle hovorové češtiny se objevují latinské názvy připomínající učené formule. Přímé oslovení, pravidelný rytmus a výrazný rým přibližují některé epigramy říkadlu. V Obráceném světě se obdobná větná stavba vejde do dvou paralelních výroků.",
+	"reception": "Havlíček stojí u počátků české moderní politické žurnalistiky. Přesnost pojmenování, na které stojí jeho novinová polemika, v básni soustředí do několika veršů. Brixenské skladby rozvíjejí stejný postup v rozsáhlejším příběhu.",
+	"oralExam": {
+		"quote": "„cenzura ji tiskne, tiskař cenzuruje.“",
+		"quotePdfPage": 12,
+		"quoteContext": "Obrácený svět, závěr. Sloveso „tiskne“ označuje i útisk. Tiskař se stává dalším článkem cenzury.",
+		"question": "Které slovo v Obráceném světě nese dvojí význam?",
+		"sampleAssessment": "Na Demokratském mě zaujalo, že nerovnost pochopím z jediné situace dřív, než ji někdo začne vysvětlovat."
+	},
+	"sources": [
+		{
+			"type": "projectFile",
+			"label": "Čtený text v projektu",
+			"href": "../Knihy k maturitě/✅ Basně a epigramy.pdf",
+			"note": "znění a členění. Citovaná ukázka je na straně 12 souboru PDF."
+		},
+		{
+			"type": "web",
+			"label": "Karel Havlíček Borovský: Epigramy",
+			"href": "https://texty.citanka.cz/havlicek/eptoc.html",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Městská knihovna Jihlava – Čteník, medailon K. Havlíčka Borovského",
+			"href": "https://www.knihovna-ji.cz/www/files/%C4%8Cten%C3%ADk/PDF/Ctenik_2019-1.pdf#page=10",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Havlíček Borovský Karel — ReČeK",
+			"href": "https://katalog.recek.nkp.cz/authors/3e66f2f2-826d-4dac-8edf-dafd66b2ac82",
+			"note": null
+		}
+	]
+}

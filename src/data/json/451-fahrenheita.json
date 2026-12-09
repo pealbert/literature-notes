@@ -1,0 +1,82 @@
+{
+	"id": "451-fahrenheita",
+	"title": "451° Fahrenheita",
+	"author": "Ray Bradbury",
+	"category": "Světová literatura 20. a 21. století",
+	"summary": "Požárník Guy Montag poprvé začne pochybovat o své práci, když se žena rozhodne zůstat v hořícím domě se svými knihami. Co může být v knize tak cenného, že se jí člověk nevzdá ani v ohrožení života?",
+	"edition": {
+		"firstPublicationOrPerformance": "Fahrenheit 451 · USA, 1953. První české vydání vyšlo roku 1957.",
+		"studyEdition": "Pracovní PDF je anglický text (152 stran souboru). V české překladové tradici figurují Jarmila Emmerová a Josef Škvorecký. Odeon vydal román roku 1978 ve společném svazku s Marťanskou kronikou.",
+		"schoolEdition": "Odeon, 1978."
+	},
+	"authorBiography": "Ray Douglas Bradbury (22. 8. 1920, Waukegan – 5. 6. 2012, Los Angeles) byl americký povídkář, romanopisec, básník a scenárista. Vyrůstal mezi knihami a výraznou část vzdělání získal v knihovnách. Spojoval sci-fi, fantastiku a horor s lyrickými obrazy. K dalším dílům patří Marťanská kronika, Ilustrovaný muž a Tudy přijde něco zlého.",
+	"classification": {
+		"literaryType": "Epika",
+		"form": "próza",
+		"genre": "dystopický sci-fi román",
+		"context": "Obrácená úloha požárníků ukazuje společenský řád zevnitř. Text vznikal v atmosféře studené války, mccarthismu a rozmachu televize, v živé paměti zůstávalo nacistické pálení knih. Bradbury rozpracoval kratší prózu The Fireman, kterou psal na pronajatém stroji v knihovně UCLA."
+	},
+	"content": {
+		"introduction": "Kde a kdy: nejmenované americké město v budoucnosti, později řeka a krajina za městem. V pozadí od začátku hrozí válka.",
+		"plotSteps": [
+			"Montag knihy služebně pálí, některé však tajně schovává. Sedmnáctiletá sousedka Clarissa ho přiměje přemýšlet, zda je šťastný. Manželka Mildred mezitím považuje postavy na obrazovkách za svou rodinu.",
+			"Po smrti čtenářky hledá Montag pomoc u bývalého profesora Fabera. Četbou básně před Mildredinými přítelkyněmi vyvolá nepokoj. Velitel Beatty ho při výjezdu donutí zapálit vlastní dům. Montag jej zabije a unikne pronásledování mechanického ohaře.",
+			"Za městem se setká s Grangerovými lidmi, kteří se učí knihy nazpaměť. Po zničení města bombardováním se vydají zpět. Závěr nabízí možnost obnovy prostřednictvím těch, kdo uchovali paměť."
+		],
+		"notes": [],
+		"works": []
+	},
+	"characters": [
+		"Montag a Beatty znají knihy z opačných stran. Beatty umí citovat literaturu a její rozpory využívá k obhajobě cenzury. Montag zpočátku sotva dokáže pojmenovat, proč chce číst.",
+		"Clarissa si všímá počasí, lidí a ticha. Mildred uniká před samotou k televizním stěnám a sluchátkům. Jejich rozdílná pozornost odhaluje, co se ze života vytratilo.",
+		"Faber dodává Montagovi znalosti i technickou pomoc. Granger představuje jiný způsob odporu. Kniha může přežít v člověku i po zničení posledního výtisku."
+	],
+	"composition": "Er-forma s omezenou perspektivou: události vnímáme převážně s Montagem. Tři části (The Hearth and the Salamander, The Sieve and the Sand, Burning Bright) postupují od domácnosti přes marnou snahu udržet slova v paměti až k útěku. Hlavní linie je chronologická. Do hektického tempa vstupují vzpomínky, rozhovory a pomalé popisy přírody.",
+	"languageAndStyle": "Oheň mění význam. Zprvu ničí, v táboře za městem u něj lidé sedí a hřejí se. Mlok je znakem požárníků, mechanický ohař spojuje obraz zvířete s technikou používanou k pronásledování. Personifikace strojů působí znepokojivě právě ve scénách, kde lidé reagují mechanicky. Krátké akční věty kontrastují s obrazností Montagových vjemů.",
+	"reception": "Román spojuje státní cenzuru s dobrovolným ústupem od obtížných otázek. Beattyho výklad dějin je obhajobou jeho profese a je třeba číst jej kriticky. Název odkazuje k teplotě vznícení papíru v autorově mottu. François Truffaut román zfilmoval roku 1966, Ramin Bahrani roku 2018.",
+	"oralExam": {
+		"quote": "“IT WAS A PLEASURE TO BURN.”",
+		"quotePdfPage": 5,
+		"quoteContext": "Začátek první části. Potěšení z práce je výchozím bodem Montagovy proměny. Smysl anglické věty: Montagovi působilo radost pálit.",
+		"question": "Proč závěrečný táborový oheň Montaga překvapí?",
+		"sampleAssessment": "Nejpřesvědčivější mi připadá Mildred. Zákaz knih se snadno udržuje tam, kde čtení už nikomu nechybí."
+	},
+	"sources": [
+		{
+			"type": "projectFile",
+			"label": "Čtený text v projektu",
+			"href": "../Knihy k maturitě/✅ 451° Fahrenheita.pdf",
+			"note": "znění a členění. Citovaná ukázka je na straně 5 souboru PDF."
+		},
+		{
+			"type": "web",
+			"label": "Fahrenheit 451 | National Endowment for the Arts",
+			"href": "https://www.arts.gov/initiatives/nea-big-read/fahrenheit-451",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Ray Bradbury - Fahrenheit 451 | American Writers Museum Exhibits",
+			"href": "https://exhibits.americanwritersmuseum.org/exhibits/ray-bradbury-inextinguishable/fahrenheit-451/",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Tištěná kniha 451 stupňů Fahrenheita | Svaz českých knihkupců a nakladatelů",
+			"href": "https://www.sckn.cz/451-stup-fahrenheita-pn-478-108/",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Překlady – Josef Škvorecký",
+			"href": "https://www.skvorecky.cz/preklady/",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Knihovna Památníku národního písemnictví – první český překlad",
+			"href": "https://arl.pamatniknarodnihopisemnictvi.cz/arl-pnp/cs/detail-pnp_us_cat-058173-451-stupnu-Fahrenheita/",
+			"note": null
+		}
+	]
+}

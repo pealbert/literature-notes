@@ -1,0 +1,162 @@
+[
+	{
+		"id": "lakomec",
+		"title": "Lakomec",
+		"author": "Molière",
+		"category": "Světová a česká literatura do konce 18. století",
+		"literaryType": "Drama",
+		"file": "lakomec.json"
+	},
+	{
+		"id": "romeo-a-julie",
+		"title": "Romeo a Julie",
+		"author": "William Shakespeare",
+		"category": "Světová a česká literatura do konce 18. století",
+		"literaryType": "Drama",
+		"file": "romeo-a-julie.json"
+	},
+	{
+		"id": "hamlet",
+		"title": "Hamlet",
+		"author": "William Shakespeare",
+		"category": "Světová a česká literatura do konce 18. století",
+		"literaryType": "Drama",
+		"file": "hamlet.json"
+	},
+	{
+		"id": "evzen-onegin",
+		"title": "Evžen Oněgin",
+		"author": "Alexandr Sergejevič Puškin",
+		"category": "Světová a česká literatura 19. století",
+		"literaryType": "Lyricko-epické dílo",
+		"file": "evzen-onegin.json"
+	},
+	{
+		"id": "revizor",
+		"title": "Revizor",
+		"author": "Nikolaj Vasiljevič Gogol",
+		"category": "Světová a česká literatura 19. století",
+		"literaryType": "Drama",
+		"file": "revizor.json"
+	},
+	{
+		"id": "kytice",
+		"title": "Kytice",
+		"author": "Karel Jaromír Erben",
+		"category": "Světová a česká literatura 19. století",
+		"literaryType": "Lyricko-epické dílo",
+		"file": "kytice.json"
+	},
+	{
+		"id": "basne-a-epigramy",
+		"title": "Básně a epigramy",
+		"author": "Karel Havlíček Borovský",
+		"category": "Světová a česká literatura 19. století",
+		"literaryType": "Lyrika",
+		"file": "basne-a-epigramy.json"
+	},
+	{
+		"id": "maly-princ",
+		"title": "Malý princ",
+		"author": "Antoine de Saint-Exupéry",
+		"category": "Světová literatura 20. a 21. století",
+		"literaryType": "Epika",
+		"file": "maly-princ.json"
+	},
+	{
+		"id": "farma-zvirat",
+		"title": "Farma zvířat",
+		"author": "George Orwell",
+		"category": "Světová literatura 20. a 21. století",
+		"literaryType": "Epika",
+		"file": "farma-zvirat.json"
+	},
+	{
+		"id": "o-mysich-a-lidech",
+		"title": "O myších a lidech",
+		"author": "John Steinbeck",
+		"category": "Světová literatura 20. a 21. století",
+		"literaryType": "Epika",
+		"file": "o-mysich-a-lidech.json"
+	},
+	{
+		"id": "vyhodme-ho-z-kola-ven",
+		"title": "Vyhoďme ho z kola ven",
+		"author": "Ken Kesey",
+		"category": "Světová literatura 20. a 21. století",
+		"literaryType": "Epika",
+		"file": "vyhodme-ho-z-kola-ven.json"
+	},
+	{
+		"id": "petr-a-lucie",
+		"title": "Petr a Lucie",
+		"author": "Romain Rolland",
+		"category": "Světová literatura 20. a 21. století",
+		"literaryType": "Epika",
+		"file": "petr-a-lucie.json"
+	},
+	{
+		"id": "klara-a-slunce",
+		"title": "Klára a Slunce",
+		"author": "Kazuo Ishiguro",
+		"category": "Světová literatura 20. a 21. století",
+		"literaryType": "Epika",
+		"file": "klara-a-slunce.json"
+	},
+	{
+		"id": "na-zapadni-fronte-klid",
+		"title": "Na západní frontě klid",
+		"author": "Erich Maria Remarque",
+		"category": "Světová literatura 20. a 21. století",
+		"literaryType": "Epika",
+		"file": "na-zapadni-fronte-klid.json"
+	},
+	{
+		"id": "451-fahrenheita",
+		"title": "451° Fahrenheita",
+		"author": "Ray Bradbury",
+		"category": "Světová literatura 20. a 21. století",
+		"literaryType": "Epika",
+		"file": "451-fahrenheita.json"
+	},
+	{
+		"id": "rur",
+		"title": "R.U.R.",
+		"author": "Karel Čapek",
+		"category": "Česká literatura 20. a 21. století",
+		"literaryType": "Drama",
+		"file": "rur.json"
+	},
+	{
+		"id": "krysar",
+		"title": "Krysař",
+		"author": "Viktor Dyk",
+		"category": "Česká literatura 20. a 21. století",
+		"literaryType": "Epika",
+		"file": "krysar.json"
+	},
+	{
+		"id": "smrt-krasnych-srncu",
+		"title": "Smrt krásných srnců",
+		"author": "Ota Pavel",
+		"category": "Česká literatura 20. a 21. století",
+		"literaryType": "Epika",
+		"file": "smrt-krasnych-srncu.json"
+	},
+	{
+		"id": "modlitba-pro-katerinu-horovitzovou",
+		"title": "Modlitba pro Kateřinu Horovitzovou",
+		"author": "Arnošt Lustig",
+		"category": "Česká literatura 20. a 21. století",
+		"literaryType": "Epika",
+		"file": "modlitba-pro-katerinu-horovitzovou.json"
+	},
+	{
+		"id": "bila-nemoc",
+		"title": "Bílá nemoc",
+		"author": "Karel Čapek",
+		"category": "Česká literatura 20. a 21. století",
+		"literaryType": "Drama",
+		"file": "bila-nemoc.json"
+	}
+]

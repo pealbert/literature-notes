@@ -1,0 +1,99 @@
+{
+	"id": "smrt-krasnych-srncu",
+	"title": "Smrt krásných srnců",
+	"author": "Ota Pavel",
+	"category": "Česká literatura 20. a 21. století",
+	"summary": "Když jdou Hugo a Jiří do transportu, otec jim chce dát pořádně najíst. Aby sehnal maso, potřebuje pomoc přítele i psa, který ho zprvu neposlouchá. Rodinná láska v titulní povídce dostává podobu velmi konkrétní práce.",
+	"edition": {
+		"firstPublicationOrPerformance": "Český povídkový soubor, poprvé 1971. Počet povídek závisí na vydání.",
+		"studyEdition": "Praha, Městská knihovna v Praze, 2020, 79 stran PDF. Podle vydání nakladatelství Slávka Kopecká, Praha 2004. Toto vydání obsahuje osm povídek. Český originál.",
+		"schoolEdition": null
+	},
+	"authorBiography": "Ota Pavel, rodným jménem Otto Popper (2. 7. 1930, Praha – 31. 3. 1973, Praha), byl sportovní reportér a prozaik. Pocházel z rodiny židovského otce a nežidovské matky. Otec i dva starší bratři byli za okupace deportováni a přežili. Jako novinář se věnoval zejména sportu (Dukla mezi mrakodrapy, Plná bedna šampaňského). V roce 1964 na zimních olympijských hrách v Innsbrucku vážně duševně onemocněl. V pozdější próze se vracel k dětství a k Berounce. Posmrtně vyšel soubor Jak jsem potkal ryby.",
+	"classification": {
+		"literaryType": "Epika",
+		"form": "próza",
+		"genre": "cyklus autobiograficky laděných povídek",
+		"context": "Vzpomínkové vyprávění propojuje rodinné anekdoty s dějinami první republiky, okupace i poválečných let. Některé situace vypravěč znal z otcova podání. Autor zkušenosti vybírá a komponuje, proto knihu nelze číst jako doslovný životopis."
+	},
+	"content": {
+		"introduction": "Praha, Buštěhrad a Křivoklátsko, zvláště řeka Berounka v Luhu pod Branovem. Rodinné vyprávění sahá od předválečných obchodních dobrodružství až k tatínkově smrti.",
+		"plotSteps": [],
+		"notes": [],
+		"works": [
+			{
+				"title": "Nejdražší ve střední Evropě",
+				"summary": "Otec koupí od doktora Václavíka zdánlivě výnosný rybník. Oplatí mu podvod prodejem lednice bez vnitřního zařízení."
+			},
+			{
+				"title": "Ve službách Švédska",
+				"summary": "Obchodní úspěchy u Elektroluxu a setkání s malířem Nechlebou střídají sebevědomí prodejce s komickými rozpaky."
+			},
+			{
+				"title": "Smrt krásných srnců",
+				"summary": "Před transportem synů vyrazí otec za Proškem. Jeho pes Holan s otcem uloví srnce. Pozdější Proškův pohřeb uzavírá vzpomínku na celé dětství."
+			},
+			{
+				"title": "Kapři pro wehrmacht",
+				"summary": "Otec se za okupace pokusí získat ryby ze zabaveného rybníka dříve než okupanti."
+			},
+			{
+				"title": "Jak jsme se střetli s Vlky",
+				"summary": "Poválečné rybářské soupeření s rodinou Vlkových prověří tatínkovu loveckou hrdost."
+			},
+			{
+				"title": "Otázka hmyzu vyřešena",
+				"summary": "Tatínek začne prodávat mucholapky. Zprávu, která by napravila jeho pošramocenou obchodnickou čest, se syn dozví až po jeho smrti."
+			},
+			{
+				"title": "Prase nebude!",
+				"summary": "Rodiče zkusí pracovat v družstevním chovu prasat. Ze ztráty i úlevy vznikne rodinné rčení."
+			},
+			{
+				"title": "Králíci s moudrýma očima",
+				"summary": "Stárnoucí otec pečuje o králíky. Při odvozu do nemocnice pověsí na vrátka cedulku, že hned přijde."
+			}
+		]
+	},
+	"characters": [
+		"Leo Popper, tatínek, spojuje obchodnickou výmluvnost, optimismus a slabost pro odvážné plány. V okupaci používá vynalézavost k ochraně rodiny. Hermína, maminka, nese praktické důsledky jeho podniků a zůstává mu nablízku.",
+		"Karel Prošek je převozník, rybář a rodinný přítel. Jeho pes Holan v rozhodující chvíli následuje tatínka. Lov si uchovává bolestný význam i přesto, že pomůže dětem.",
+		"Hugo a Jiří jsou starší bratři. Nejmladší Ota později uspořádá příběhy rodiny do vyprávění. Čas chápe jinak dítě ve scéně a jinak dospělý, který ví, co přišlo potom."
+	],
+	"composition": "Osm samostatných povídek propojují rodina, řeka, návrat k tatínkovi a proměna doby. Převládá retrospektivní ich-forma. Vypravěč někdy rekonstruuje scény druhých nebo předběhne děj k jejich pozdějším osudům. Anekdotická příprava a pointa se střídají s elegickým zakončením. V prvním vydání mj. chyběla povídka Prase nebude!, proto nelze počet textů přenášet mezi vydáními. Příkladem vzpomínkového zakončení je Proškův pohřeb v titulní povídce.",
+	"languageAndStyle": "Hovorová čeština, domácí oslovení a obchodnické obraty tvoří osobitý hlas rodiny. Nadsázku tlumí přesný detail. Při lovu srnce se věty zpomalují a zvukové vjemy zvýrazní zvířecí zápas. V závěru knihy stačí rozdíl mezi obyčejným nápisem na vrátkách a poslední větou, aby vypravěč vyjádřil smrt.",
+	"reception": "Pavel zachycuje židovskou zkušenost okupace z pohledu rodiny, která dál miluje rybaření, jídlo a vyprávění. Karel Kachyňa zpracoval látku ve filmu Smrt krásných srnců (1986). Tatínka hrál Karel Heřmánek a Proška Rudolf Hrušínský.",
+	"oralExam": {
+		"quote": "„PŘIJDU HNED“",
+		"quotePdfPage": 78,
+		"quoteContext": "Nápis v poslední povídce Králíci s moudrýma očima. Otcův běžný vzkaz se stane rozloučením až díky větě, která po něm následuje.",
+		"question": "Proč se titulní povídka po záchraně masa vrací k Proškovu pohřbu?",
+		"sampleAssessment": "Na Pavlově stylu mě oslovuje, že čtenáře nerozesmívá někdo jiný než ten, o koho se později bojí. Je to pořád stejný tatínek."
+	},
+	"sources": [
+		{
+			"type": "projectFile",
+			"label": "Čtený text v projektu",
+			"href": "../Knihy k maturitě/✅ Smrt krásných srnců.pdf",
+			"note": "znění a členění. Citovaná ukázka je na straně 78 souboru PDF."
+		},
+		{
+			"type": "web",
+			"label": "Městská knihovna v Praze – katalog",
+			"href": "https://web2.mlp.cz/marc/marc.php?key=2415245",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Ota Pavel: Když jsem umíral, viděl jsem řeku. Pásmo textů z pozůstalosti a dopisů | Vltava",
+			"href": "https://vltava.rozhlas.cz/ota-pavel-kdyz-jsem-umiral-videl-jsem-reku-pasmo-textu-z-pozustalosti-a-dopisu-8955828",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Smrt krásných srnců - iVysílání | Česká televize",
+			"href": "https://www.ceskatelevize.cz/porady/23803-smrt-krasnych-srncu/",
+			"note": null
+		}
+	]
+}

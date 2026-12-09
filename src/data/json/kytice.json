@@ -1,0 +1,117 @@
+{
+	"id": "kytice",
+	"title": "Kytice",
+	"author": "Karel Jaromír Erben",
+	"category": "Světová a česká literatura 19. století",
+	"summary": "V Polednici stačí několik slov pronesených ve vzteku. Matka hrozí dítěti polednicí a vzápětí ho před ní chce zachránit. Obě úlohy má táž postava. Právě proto je tragédie působivější než prosté poučení o neposlušnosti.",
+	"edition": {
+		"firstPublicationOrPerformance": "Kytice z pověstí národních · 1853, dvanáct skladeb. Ve vydání z roku 1861 přibyla Lilie a samostatný oddíl Písně.",
+		"studyEdition": "Praha, Městská knihovna v Praze, 108 stran PDF. Citační záznam uvádí 2011, verze je datována 2010. Podle Československého spisovatele, Praha 1988. Český originál.",
+		"schoolEdition": null
+	},
+	"authorBiography": "Karel Jaromír Erben (7. 11. 1811, Miletín – 21. 11. 1870, Praha) byl básník, historik, archivář a sběratel lidových písní, říkadel a pohádek. Spolupracoval s Františkem Palackým, pracoval pro muzeum a stal se archivářem města Prahy. Vydával historické prameny i Husovy spisy. K jeho sběratelskému dílu patří Prostonárodní české písně a říkadla a Sto prostonárodních pohádek a pověstí slovanských v nářečích původních. Známé jsou jeho verze pohádek Zlatovláska a Dlouhý, Široký a Bystrozraký.",
+	"classification": {
+		"literaryType": "Lyricko-epické dílo",
+		"form": "poezie",
+		"genre": "převážně lyricko-epická balada",
+		"context": "Sevřený příběh spojuje děj s náladou, rytmem a často tragickým koncem. Úvodní báseň je také programovou básní o sbírání tradice, závěrečná Věštkyně obsahuje vlastenecké věštby. Český romantismus se projevuje zájmem o lidovou slovesnost, minulost, tajemství přírody a osud jednotlivce. Erben látky umělecky přetvořil."
+	},
+	"content": {
+		"introduction": "Svět pověstí: chalupa, les, jezero, hřbitov či kostel. Čas určují mezní okamžiky jako poledne, večer, Štědrý večer či Velký pátek.",
+		"plotSteps": [],
+		"notes": [],
+		"works": [
+			{
+				"title": "Kytice",
+				"summary": "Mateřídouška na matčině hrobě utěšuje sirotky. Básník podobně skládá kytici z národních pověstí."
+			},
+			{
+				"title": "Poklad",
+				"summary": "Matka v otevřené skále zapomene kvůli zlatu na dítě. Získá je zpět při příštím otevření skály."
+			},
+			{
+				"title": "Svatební košile",
+				"summary": "Touha po návratu milého přivolá mrtvého ženicha. Dívku na hřbitově zachrání modlitba."
+			},
+			{
+				"title": "Polednice",
+				"summary": "Matka přivolává polednici, pak dítě v úzkosti sevře tak pevně, že se udusí."
+			},
+			{
+				"title": "Zlatý kolovrat",
+				"summary": "Macecha a její dcera připraví Dorničku o život. Stařeček ji oživí a kolovrat vypoví pravdu o zločinu."
+			},
+			{
+				"title": "Štědrý den",
+				"summary": "Dvě dívky ve vodě spatří svou budoucnost. Jedné se ukáže svatba, druhé pohřeb."
+			},
+			{
+				"title": "Holoubek",
+				"summary": "Vdova, která otrávila muže, se znovu provdá. Holoubkův hlas jí připomíná vinu, až se utopí."
+			},
+			{
+				"title": "Záhořovo lože",
+				"summary": "Zločinec Záhoř uslyší, co mu hrozí po smrti. Dlouhé pokání mu otevře možnost odpuštění."
+			},
+			{
+				"title": "Vodník",
+				"summary": "Dívka se stane vodníkovou ženou. Když se od matky nevrátí, vodník zabije jejich dítě."
+			},
+			{
+				"title": "Vrba",
+				"summary": "Muž porazí vrbu, s níž je spojen život jeho ženy. Z jejího dřeva může vzniknout kolébka pro jejich syna."
+			},
+			{
+				"title": "Lilie",
+				"summary": "Dívka proměněná v lilii získá lidskou podobu. Matka jejího muže ji vystaví slunci a přivodí zkázu."
+			},
+			{
+				"title": "Dceřina kletba",
+				"summary": "Dívka před trestem za usmrcení dítěte proklíná svůdce i matku za způsob výchovy."
+			},
+			{
+				"title": "Věštkyně",
+				"summary": "Hlasy věštící budoucnost české země spojují odkazy k minulosti s nadějí i výstrahou."
+			}
+		]
+	},
+	"characters": [
+		"Postavy jsou často označovány rodinným vztahem. Matka má podle básně odlišnou úlohu: v Kytici utěšuje, v Pokladu chybuje a dostane druhou příležitost, ve Vodníkovi chrání dceru, ale zasahuje do jejího vztahu k vlastnímu dítěti. Vodník, polednice a mrtvý ženich ztělesňují různé formy hrozby. Nadpřirozený zásah není vždy spravedlivým trestem."
+	],
+	"composition": "Čtený soubor má třináct pojmenovaných skladeb, bez oddílu Písně. Básně nemají společného hrdinu. Rámují je Kytice a Věštkyně, uvnitř se vracejí situace ztráty dítěte, viny, porušení zákazu a pokání. V baladách převažuje vyprávění ve třetí osobě a přímá řeč, někdy text téměř celý tvoří rozhovor. Úvodní báseň přechází do hlasu básníka.",
+	"languageAndStyle": "Střídání stručného vyprávění s přímou řečí urychluje děj. Opakování, paralelismus, zvukomalba, pravidelný rytmus a rým připomínají píseň. Zdrobněliny doma či v ukolébavce mohou v hrozivém prostředí působit tísnivě. Zkouškovým příkladem je Polednice, kde hovorové okřikování vystřídá ticho a úsečná závěrečná zpráva.",
+	"reception": "Sbírka ovlivnila hudbu, divadlo i film. Antonín Dvořák zpracoval Vodníka, Polednici, Zlatý kolovrat a Holoubka jako symfonické básně. Filmovou Kytici natočil F. A. Brabec (2000).",
+	"oralExam": {
+		"quote": "„Zemřela matka a do hrobu dána,“",
+		"quotePdfPage": 5,
+		"quoteContext": "První verš úvodní básně. Událost je podána úsporně a pozornost se ihned přesune k dětem.",
+		"question": "Která dvě pojetí mateřství lze porovnat ve Vodníkovi?",
+		"sampleAssessment": "Na baladách mě překvapuje, jak často tragédii způsobí i snaha někoho chránit. Výrazně je to vidět na obou matkách ve Vodníkovi."
+	},
+	"sources": [
+		{
+			"type": "projectFile",
+			"label": "Čtený text v projektu",
+			"href": "../Knihy k maturitě/✅ Kytice.pdf",
+			"note": "znění a členění. Citovaná ukázka je na straně 5 souboru PDF."
+		},
+		{
+			"type": "web",
+			"label": "Kytice - verze",
+			"href": "https://khe.ucl.cas.cz/erben/verze/2653.html",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "ERBEN Karel Jaromír 1811–1870 – Biografický slovník českých zemí",
+			"href": "https://biography.hiu.cas.cz/wiki/ERBEN_Karel_Jarom%C3%ADr_1811%E2%80%931870",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Životopis – Město Miletín",
+			"href": "https://www.miletin.cz/historie/karel-jaromir-erben/zivotopis-2/",
+			"note": null
+		}
+	]
+}
