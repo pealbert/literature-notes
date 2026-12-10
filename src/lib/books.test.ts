@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { answers } from "./answers";
-import { books, authors, fold } from "./books";
-import { questions } from "./quiz";
+import { answers } from "@/lib/answers";
+import { books, authors, fold } from "@/lib/books";
+import { questions } from "@/lib/quiz";
 describe("studijní knihovna", () => {
 	it("propojuje každý z dvaceti titulů s rozborem a odpovědí", () => {
 		expect(new Set(books.map((b) => b.id)).size).toBe(20);

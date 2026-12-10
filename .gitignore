@@ -1,32 +1,35 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# Dependencies and generated output
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+.vite/
+.vite-temp/
+.vitest-cache/
+.turbo/
+.vercel/
+.pnpm-store/
 
-node_modules
-dist
-dist-ssr
+# Local configuration and logs
+.env
+.env.*
+!.env.example
 *.local
+logs/
+*.log
 
-# Editor directories and files
+# Editor and OS files
 .vscode/*
 !.vscode/extensions.json
-.idea
+!.vscode/settings.json
+.idea/
 .DS_Store
+Thumbs.db
+[Dd]esktop.ini
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
-!.vscode/
-!.vscode/settings.json
-!.vscode/extensions.json
-
-# dotenv environment variable files
-.env
-.env.*
-!.env.example
+.vitest/

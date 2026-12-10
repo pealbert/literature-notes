@@ -1,4 +1,4 @@
-import catalogue from "../data/json/index.json";
+import catalogue from "@/data/json/index.json";
 
 interface RecordData {
 	id: string;
@@ -19,20 +19,23 @@ export function slug(value: string) {
 		.replace(/[^a-z0-9]+/g, "-")
 		.replace(/^-|-$/g, "");
 }
-const records = import.meta.glob<RecordData>("../data/json/*.json", {
+const records = import.meta.glob<RecordData>("@/data/json/*.json", {
 	eager: true,
 	import: "default",
 });
-const texts = import.meta.glob<string>("../data/md/*.md", {
+const texts = import.meta.glob<string>("@/data/md/*.md", {
 	eager: true,
 	query: "?raw",
 	import: "default",
 });
+const byFile = new Map(
+	Object.entries(records).map(([file, record]) => [file.split("/").pop(), record]),
+);
 const byTitle = new Map(
 	Object.entries(texts).map(([file, text]) => [slug(file.split("/").pop()!.slice(0, -3)), text]),
 );
 export const books = catalogue.map((row) => {
-	const data = records["../data/json/" + row.file];
+	const data = byFile.get(row.file);
 	const md = byTitle.get(slug(row.title));
 	if (!md || !data) throw new Error("Chybí rozbor: " + row.title);
 	const sections = md
@@ -48,8 +51,7 @@ export const books = catalogue.map((row) => {
 });
 export type Book = (typeof books)[number];
 export const authors = Array.from(new Set(books.map((b) => b.author)));
-export const bookUrl = (b: Book, section = "") =>
-	"#/kniha/" + b.id + (section ? "/" + section : "");
+export const bookUrl = (b: Book, section = "") => "/kniha/" + b.id + (section ? "/" + section : "");
 export function shuffle<T>(values: readonly T[]) {
 	const items = [...values];
 	for (let i = items.length - 1; i > 0; i--) {

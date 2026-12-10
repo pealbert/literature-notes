@@ -1,7 +1,7 @@
 import { Search } from "lucide-react";
 import { useState } from "react";
 
-import { books, authors, bookUrl, fold } from "../lib/books";
+import { books, authors, bookUrl, fold } from "@/lib/books";
 export function Tables() {
 	const [authorMode, setMode] = useState(false),
 		[query, setQuery] = useState("");

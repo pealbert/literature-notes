@@ -1,4 +1,4 @@
-import { books, shuffle, type Book } from "./books";
+import { books, shuffle, type Book } from "@/lib/books";
 
 const formats = [
 	{ prompt: (b: Book) => "Kdo je autorem díla " + b.title + "?", answer: (b: Book) => b.author },

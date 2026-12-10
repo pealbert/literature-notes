@@ -1,10 +1,10 @@
 import { ArrowRight, Check, Shuffle, Layers, ListChecks, Mic, RotateCcw } from "lucide-react";
 import { useState } from "react";
 
-import { answers } from "../lib/answers";
-import { books, bookUrl, shuffle, type Book } from "../lib/books";
-import { questions } from "../lib/quiz";
-import { Button } from "./ui/button";
+import { Button } from "@/components/ui/button";
+import { answers } from "@/lib/answers";
+import { books, bookUrl, shuffle, type Book } from "@/lib/books";
+import { questions } from "@/lib/quiz";
 type Mode = "test" | "karty" | "los";
 const modes = [
 	{ id: "test", label: "Rychlý test", icon: ListChecks },
@@ -22,11 +22,7 @@ export function Practice({ mode, marks }: { mode: Mode; marks: string[] }) {
 			</header>
 			<nav className="tabs">
 				{modes.map((m) => (
-					<a
-						key={m.id}
-						href={"#/cviceni/" + m.id}
-						aria-current={mode === m.id ? "page" : undefined}
-					>
+					<a key={m.id} href={"/cviceni/" + m.id} aria-current={mode === m.id ? "page" : undefined}>
 						<m.icon size={16} />
 						{m.label}
 					</a>
@@ -41,7 +37,7 @@ export function Practice({ mode, marks }: { mode: Mode; marks: string[] }) {
 			) : (
 				<div className="empty">
 					<h2>Zatím tu nejsou žádné knihy.</h2>
-					<a href="#/">Označit knihy v knihovně →</a>
+					<a href="/">Označit knihy v knihovně →</a>
 				</div>
 			)}
 		</>

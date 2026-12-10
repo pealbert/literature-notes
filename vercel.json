@@ -3,5 +3,11 @@
 	"framework": "vite",
 	"installCommand": "corepack pnpm@12.26.0 install --frozen-lockfile",
 	"buildCommand": "corepack pnpm@12.26.0 run build",
-	"outputDirectory": "dist"
+	"outputDirectory": "dist",
+	"rewrites": [
+		{
+			"source": "/(.*)",
+			"destination": "/index.html"
+		}
+	]
 }

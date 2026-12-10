@@ -2,32 +2,65 @@ import { BookOpen, LibraryBig, Bookmark, Sun, Moon, Layers, Table2 } from "lucid
 import { lazy, Suspense, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 
-import { Library } from "./components/Library";
-import { books, readMarks, readPref, savePref } from "./lib/books";
-const Reader = lazy(() => import("./components/Reader").then((m) => ({ default: m.Reader })));
-const Practice = lazy(() => import("./components/Practice").then((m) => ({ default: m.Practice })));
-const Tables = lazy(() => import("./components/Tables").then((m) => ({ default: m.Tables })));
-import "./index.css";
+import { Library } from "@/components/Library";
+import { books, readMarks, readPref, savePref } from "@/lib/books";
+const Reader = lazy(() => import("@/components/Reader").then((m) => ({ default: m.Reader })));
+const Practice = lazy(() => import("@/components/Practice").then((m) => ({ default: m.Practice })));
+const Tables = lazy(() => import("@/components/Tables").then((m) => ({ default: m.Tables })));
+import "@/index.css";
 const nav = [
 	{ id: "", name: "Knihovna", Icon: LibraryBig },
 	{ id: "cviceni", name: "Procvičování", Icon: Layers },
 	{ id: "tabulky", name: "Tabulky", Icon: Table2 },
 	{ id: "ulozene", name: "K zopakování", Icon: Bookmark },
 ];
+// Keep previously shared hash links usable after switching to pathname routes.
+const legacyRoute = location.pathname === "/" && location.hash.match(/^#(\/(?:[a-z0-9-]+\/?)*$)/);
+if (legacyRoute) history.replaceState(history.state, "", legacyRoute[1] + location.search);
+
 function App() {
-	const [route, setRoute] = useState(location.hash),
+	const [route, setRoute] = useState(location.pathname),
 		[marks, setMarks] = useState(readMarks);
 	const [dark, setDark] = useState(() =>
 		readPref("theme")
 			? readPref("theme") === "dark"
 			: matchMedia("(prefers-color-scheme: dark)").matches,
 	);
-	const [, page = "", id = "", section = ""] = route.replace(/^#/, "").split("/");
+	const [, page = "", id = "", section = ""] = route.split("/");
 	const book = books.find((b) => b.id === id);
 	useEffect(() => {
-		const change = () => setRoute(location.hash);
-		addEventListener("hashchange", change);
-		return () => removeEventListener("hashchange", change);
+		const change = () => setRoute(location.pathname);
+		function navigate(event: MouseEvent) {
+			if (
+				event.defaultPrevented ||
+				event.button !== 0 ||
+				event.ctrlKey ||
+				event.metaKey ||
+				event.shiftKey ||
+				event.altKey
+			)
+				return;
+			const link =
+				event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
+			if (
+				!link ||
+				link.target ||
+				link.hasAttribute("download") ||
+				!link.getAttribute("href")?.startsWith("/") ||
+				link.origin !== location.origin ||
+				link.hash
+			)
+				return;
+			event.preventDefault();
+			if (link.href !== location.href) history.pushState(null, "", link.href);
+			change();
+		}
+		document.addEventListener("click", navigate);
+		window.addEventListener("popstate", change);
+		return () => {
+			document.removeEventListener("click", navigate);
+			window.removeEventListener("popstate", change);
+		};
 	}, []);
 	useEffect(() => {
 		document.documentElement.classList.toggle("dark", dark);
@@ -57,7 +90,7 @@ function App() {
 			</a>
 			<header className="site-header">
 				<div className="shell top">
-					<a className="brand" href="#/">
+					<a className="brand" href="/">
 						<span>
 							<BookOpen size={22} />
 						</span>
@@ -68,7 +101,7 @@ function App() {
 							<a
 								key={n}
 								className={page === n || (page === "kniha" && n === "") ? "active" : ""}
-								href={"#/" + n}
+								href={"/" + n}
 							>
 								<Icon size={16} />
 								{name}
@@ -106,7 +139,7 @@ function App() {
 					) : (
 						<div className="empty">
 							<h1>Stránka nenalezena</h1>
-							<a href="#/">Zpět do knihovny</a>
+							<a href="/">Zpět do knihovny</a>
 						</div>
 					)}
 				</Suspense>

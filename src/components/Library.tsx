@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
-import { books, authors, bookUrl, fold, type Book } from "../lib/books";
+import { books, authors, bookUrl, fold, type Book } from "@/lib/books";
 
 const illustrations = [Theater, Flower2, Feather, Leaf, Compass, MoonStar, Waves, Sun];
 const colors = ["ochre", "rose", "indigo", "leaf", "sienna", "teal", "ink", "sand"];
@@ -70,21 +70,21 @@ function Hero() {
 }
 const actions = [
 	{
-		href: "#/cviceni/test",
+		href: "/cviceni/test",
 		title: "Rychlý test",
 		text: "Otázky s výběrem A–D",
 		Icon: Layers,
 		color: "teal",
 	},
 	{
-		href: "#/cviceni/los",
+		href: "/cviceni/los",
 		title: "Ústní zkouška",
 		text: "Losování díla a ukázka",
 		Icon: Mic,
 		color: "purple",
 	},
 	{
-		href: "#/tabulky",
+		href: "/tabulky",
 		title: "Rychlé tabulky",
 		text: "Díla a autoři vedle sebe",
 		Icon: Table2,
@@ -218,7 +218,7 @@ export function Library({
 								: "Žádné dílo neodpovídá výběru."}
 						</h3>
 						{saved && !marks.length ? (
-							<a href="#/">Přejít do knihovny →</a>
+							<a href="/">Přejít do knihovny →</a>
 						) : (
 							<button
 								onClick={() => {

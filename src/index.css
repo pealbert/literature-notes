@@ -20,6 +20,10 @@
 :root {
 	color-scheme: light;
 	--bg: #f7f9fa;
+	--hero-background: linear-gradient(112deg, #f1fafa 4%, #d7eff0 72%, #b8e3e7);
+	--hero-heading: #123942;
+	--hero-text: #2e505a;
+	--hero-accent: #1c6165;
 	--surface: #fff;
 	--fg: #172c35;
 	--muted: #516974;
@@ -31,6 +35,10 @@
 .dark {
 	color-scheme: dark;
 	--bg: #111c23;
+	--hero-background: linear-gradient(112deg, #0d343c 4%, #0a4953 72%, #116472);
+	--hero-heading: #fff;
+	--hero-text: #d8e9e9;
+	--hero-accent: #abdade;
 	--surface: #192930;
 	--fg: #e4edf0;
 	--muted: #adbec6;
@@ -38,6 +46,19 @@
 	--primary: #80dae3;
 	--soft: #25434c;
 	--shadow: none;
+}
+/* Let the document scroll normally. Keep native controls for high contrast and wide tables. */
+@media not (prefers-contrast: more) {
+	@media (forced-colors: none) {
+		html {
+			scrollbar-width: none;
+		}
+		@supports not (scrollbar-width: none) {
+			html::-webkit-scrollbar {
+				display: none;
+			}
+		}
+	}
 }
 @theme inline {
 	--color-primary: var(--primary);
@@ -186,8 +207,8 @@ main {
 	outline: none;
 }
 .hero {
-	background: linear-gradient(112deg, #0d343c 4%, #0a4953 72%, #116472);
-	color: white;
+	background: var(--hero-background);
+	color: var(--hero-heading);
 	position: relative;
 	overflow: hidden;
 	border-radius: 17px;
@@ -210,7 +231,7 @@ main {
 	color: var(--primary);
 }
 .hero .eyebrow {
-	color: #abdade;
+	color: var(--hero-accent);
 }
 .line {
 	width: 24px;
@@ -227,7 +248,7 @@ main {
 	margin: 12px 0;
 }
 .hero-copy p {
-	color: #d8e9e9;
+	color: var(--hero-text);
 	font-size: 15px;
 }
 .hero-count {
@@ -235,7 +256,7 @@ main {
 	gap: 9px;
 	font-size: 12px;
 	font-weight: 550;
-	color: #dfefed;
+	color: var(--hero-text);
 }
 .hero-count i {
 	height: 3px;

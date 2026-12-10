@@ -1,12 +1,12 @@
 import { ArrowLeft, Bookmark, List } from "lucide-react";
 import { Fragment, useEffect } from "react";
 
-import { bookUrl, type Book } from "../lib/books";
-import { Button } from "./ui/button";
+import { Button } from "@/components/ui/button";
+import { bookUrl, type Book } from "@/lib/books";
 
 function inline(text: string) {
 	return text
-		.split(/(\[[^\]]+\]\((?:<[^>]+>|[^)]+)\)|\*\*[^*]+\*\*|\*[^*]+\*)/g)
+		.split(/(\[[^\]]+\]\((?:<[^>]+>|[^)]+)\)|\*\*[^*]+\*\*|\*[^*]+\*|_[^_\n]+_)/g)
 		.map((token, i) => {
 			const link = token.match(/^\[([^\]]+)\]\(<?(.+?)>?\)$/);
 			if (link)
@@ -20,7 +20,8 @@ function inline(text: string) {
 					</span>
 				);
 			if (token.startsWith("**")) return <strong key={i}>{token.slice(2, -2)}</strong>;
-			if (token.startsWith("*")) return <em key={i}>{token.slice(1, -1)}</em>;
+			if (token.startsWith("*") || (token.startsWith("_") && token.endsWith("_")))
+				return <em key={i}>{token.slice(1, -1)}</em>;
 			return token;
 		});
 }
@@ -89,7 +90,7 @@ export function Reader({
 	}, [section, book]);
 	return (
 		<>
-			<a className="back" href="#/">
+			<a className="back" href="/">
 				<ArrowLeft size={16} /> Knihovna
 			</a>
 			<article className="reader">
