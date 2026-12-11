@@ -4,16 +4,20 @@ import { createRoot } from "react-dom/client";
 
 import { Library } from "@/components/Library";
 import { books, readMarks, readPref, savePref } from "@/lib/books";
+
+import "@/index.css";
+
 const Reader = lazy(() => import("@/components/Reader").then((m) => ({ default: m.Reader })));
 const Practice = lazy(() => import("@/components/Practice").then((m) => ({ default: m.Practice })));
 const Tables = lazy(() => import("@/components/Tables").then((m) => ({ default: m.Tables })));
-import "@/index.css";
+
 const nav = [
 	{ id: "", name: "Knihovna", Icon: LibraryBig },
 	{ id: "cviceni", name: "Procvičování", Icon: Layers },
 	{ id: "tabulky", name: "Tabulky", Icon: Table2 },
 	{ id: "ulozene", name: "K zopakování", Icon: Bookmark },
 ];
+
 // Keep previously shared hash links usable after switching to pathname routes.
 const legacyRoute = location.pathname === "/" && location.hash.match(/^#(\/(?:[a-z0-9-]+\/?)*$)/);
 if (legacyRoute) history.replaceState(history.state, "", legacyRoute[1] + location.search);
@@ -28,8 +32,10 @@ function App() {
 	);
 	const [, page = "", id = "", section = ""] = route.split("/");
 	const book = books.find((b) => b.id === id);
+
 	useEffect(() => {
 		const change = () => setRoute(location.pathname);
+
 		function navigate(event: MouseEvent) {
 			if (
 				event.defaultPrevented ||
@@ -40,8 +46,10 @@ function App() {
 				event.altKey
 			)
 				return;
+
 			const link =
 				event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
+
 			if (
 				!link ||
 				link.target ||
@@ -51,12 +59,16 @@ function App() {
 				link.hash
 			)
 				return;
+
 			event.preventDefault();
+
 			if (link.href !== location.href) history.pushState(null, "", link.href);
 			change();
 		}
+
 		document.addEventListener("click", navigate);
 		window.addEventListener("popstate", change);
+
 		return () => {
 			document.removeEventListener("click", navigate);
 			window.removeEventListener("popstate", change);
@@ -65,17 +77,20 @@ function App() {
 	useEffect(() => {
 		document.documentElement.classList.toggle("dark", dark);
 	}, [dark]);
+
 	useEffect(() => {
 		if (!section) window.scrollTo(0, 0);
 		document.title =
 			(page === "kniha" ? book?.title : nav.find((n) => n.id === page)?.name) || "Maturitní četba";
 		document.title += " · Maturitní četba";
 	}, [page, id, section, book]);
+
 	function toggle(target: string) {
 		const next = marks.includes(target) ? marks.filter((x) => x !== target) : [...marks, target];
 		setMarks(next);
 		savePref("marks", JSON.stringify(next));
 	}
+
 	return (
 		<>
 			<a
