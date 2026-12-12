@@ -38,9 +38,7 @@ function Hero() {
 	return (
 		<section className="hero">
 			<div className="hero-copy">
-				<div className="eyebrow">
-					<span className="line" /> ČESKÝ JAZYK A LITERATURA
-				</div>
+				<div className="eyebrow">ČESKÝ JAZYK A LITERATURA</div>
 				<h1>Maturitní knihovna</h1>
 				<p>Rozbory děl a procvičování k ústní maturitě.</p>
 				<div className="hero-count">
