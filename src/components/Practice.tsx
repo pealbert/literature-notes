@@ -21,7 +21,11 @@ export function Practice({ mode, marks }: PracticeProps) {
 			</header>
 			<nav className="tabs" aria-label="Způsob procvičování">
 				{modes.map((m) => (
-					<a key={m.id} href={"/cviceni/" + m.id} aria-current={mode === m.id ? "page" : undefined}>
+					<a
+						key={m.id}
+						href={"/practice/" + m.id}
+						aria-current={mode === m.id ? "page" : undefined}
+					>
 						<m.icon size={16} />
 						{m.label}
 					</a>
@@ -65,8 +69,8 @@ function Session({ mode, pool }: SessionProps) {
 		[score, setScore] = useState(0),
 		[shown, reveal] = useState(false);
 
-	const test = mode === "test",
-		oral = mode === "los",
+	const test = mode === "quiz",
+		oral = mode === "oral-exam",
 		total = test ? quiz.length : deck.length;
 
 	useEffect(() => {

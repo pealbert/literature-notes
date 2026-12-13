@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 import { Library } from "@/components/Library";
 import { nav, siteTitle } from "@/constants/navigation";
 import { books, readMarks, readPref, savePref } from "@/lib/books";
+import { readRoute } from "@/lib/routes";
 
 import "@/index.css";
 
@@ -12,12 +13,10 @@ const Reader = lazy(() => import("@/components/Reader").then((m) => ({ default: 
 const Practice = lazy(() => import("@/components/Practice").then((m) => ({ default: m.Practice })));
 const Tables = lazy(() => import("@/components/Tables").then((m) => ({ default: m.Tables })));
 
-// Keep previously shared hash links usable after switching to pathname routes.
-const legacyRoute = location.pathname === "/" && location.hash.match(/^#(\/(?:[a-z0-9-]+\/?)*$)/);
-if (legacyRoute) history.replaceState(history.state, "", legacyRoute[1] + location.search);
+const initialRoute = readRoute();
 
 function App() {
-	const [route, setRoute] = useState(location.pathname),
+	const [route, setRoute] = useState(initialRoute),
 		[marks, setMarks] = useState(readMarks);
 	const [dark, setDark] = useState(() =>
 		readPref("theme")
@@ -27,12 +26,12 @@ function App() {
 
 	const previousRoute = useRef(route);
 	const [, page = "", id = "", section = ""] = route.split("/");
-	const book = books.find((b) => b.id === id);
-	const activePage = page === "kniha" ? "" : page;
-	const title = page === "kniha" ? book?.title : nav.find((n) => n.id === page)?.name;
+	const book = books.find((b) => b.slug === id);
+	const activePage = page === "books" ? "" : page;
+	const title = page === "books" ? book?.title : nav.find((n) => n.id === page)?.name;
 
 	useEffect(() => {
-		const change = () => setRoute(location.pathname);
+		const change = () => setRoute(readRoute());
 
 		function navigate(event: MouseEvent) {
 			if (
@@ -122,7 +121,7 @@ function App() {
 							>
 								<Icon size={16} />
 								{name}
-								{n === "ulozene" && marks.length > 0 && (
+								{n === "saved" && marks.length > 0 && (
 									<b>
 										<span className="sr-only">Počet uložených děl: </span>
 										{marks.length}
@@ -145,18 +144,21 @@ function App() {
 			</header>
 			<main id="main" tabIndex={-1} className="shell" aria-label={title}>
 				<Suspense fallback={<p role="status">Načítání…</p>}>
-					{page === "" || page === "ulozene" ? (
-						<Library key={page} saved={page === "ulozene"} marks={marks} toggle={toggle} />
-					) : page === "tabulky" ? (
+					{page === "" || page === "saved" ? (
+						<Library key={page} saved={page === "saved"} marks={marks} toggle={toggle} />
+					) : page === "tables" ? (
 						<Tables />
-					) : page === "cviceni" ? (
-						<Practice mode={id === "los" || id === "karty" ? id : "test"} marks={marks} />
-					) : page === "kniha" && book ? (
+					) : page === "practice" ? (
+						<Practice
+							mode={id === "oral-exam" || id === "flashcards" ? id : "quiz"}
+							marks={marks}
+						/>
+					) : page === "books" && book ? (
 						<Reader
 							book={book}
 							section={section}
-							marked={marks.includes(id)}
-							toggle={() => toggle(id)}
+							marked={marks.includes(book.id)}
+							toggle={() => toggle(book.id)}
 						/>
 					) : (
 						<div className="empty">

@@ -19,7 +19,7 @@ describe("studijní knihovna", () => {
 	it("najde Galéna v postavách bez diakritiky", () => {
 		const section = books
 			.find((b) => b.id === "bila-nemoc")
-			?.sections.find((s) => s.id.startsWith("postavy"));
+			?.sections.find((s) => s.id === "characters");
 
 		expect(fold(section!.text)).toContain("galen");
 	});

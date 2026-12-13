@@ -38,10 +38,11 @@ interface BookSection {
 }
 
 export interface Book extends BookRecord {
+	slug: string;
 	sections: BookSection[];
 }
 
-export type Mode = "test" | "karty" | "los";
+export type Mode = "quiz" | "flashcards" | "oral-exam";
 
 export interface PracticeMode {
 	id: Mode;

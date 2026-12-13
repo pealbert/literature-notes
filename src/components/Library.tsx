@@ -77,9 +77,7 @@ export function Library({ marks, toggle, saved }: LibraryProps) {
 				? b.sections.filter((s) => fold(s.title + " " + s.text).includes(needle))
 				: [];
 
-			sections.sort(
-				(a, c) => Number(c.id.startsWith("postavy")) - Number(a.id.startsWith("postavy")),
-			);
+			sections.sort((a, c) => Number(c.id === "characters") - Number(a.id === "characters"));
 
 			return { b, sections };
 		})

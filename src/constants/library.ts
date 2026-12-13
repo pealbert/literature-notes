@@ -27,21 +27,21 @@ export const coverStyles = [
 
 export const actions = [
 	{
-		href: "/cviceni/test",
+		href: "/practice/quiz",
 		title: "Rychlý test",
 		text: "Otázky s výběrem A–D",
 		Icon: Layers,
 		color: "teal",
 	},
 	{
-		href: "/cviceni/los",
+		href: "/practice/oral-exam",
 		title: "Ústní zkouška",
 		text: "Losování díla a ukázka",
 		Icon: Mic,
 		color: "purple",
 	},
 	{
-		href: "/tabulky",
+		href: "/tables",
 		title: "Rychlé tabulky",
 		text: "Díla a autoři vedle sebe",
 		Icon: Table2,
