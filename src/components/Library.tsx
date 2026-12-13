@@ -1,32 +1,15 @@
-import {
-	Bookmark,
-	Search,
-	X,
-	ArrowUpRight,
-	Layers,
-	Mic,
-	Table2,
-	BookOpen,
-	Flower2,
-	Feather,
-	Theater,
-	MoonStar,
-	Compass,
-	Waves,
-	Sun,
-	Leaf,
-} from "lucide-react";
+import { ArrowUpRight, Bookmark, BookOpen, Flower2, Search, Theater, X } from "lucide-react";
 import { useState } from "react";
 
-import { books, authors, bookUrl, fold, type Book } from "@/lib/books";
+import { actions, coverStyles } from "@/constants/library";
+import { books, authors, bookUrl, fold } from "@/lib/books";
+import type { CoverProps, LibraryProps } from "@/types";
 
-const illustrations = [Theater, Flower2, Feather, Leaf, Compass, MoonStar, Waves, Sun];
-const colors = ["ochre", "rose", "indigo", "leaf", "sienna", "teal", "ink", "sand"];
-function Cover({ b }: { b: Book }) {
-	const i = books.indexOf(b) % 8,
-		Icon = illustrations[i];
+function Cover({ b }: CoverProps) {
+	const { Icon, color } = coverStyles[books.indexOf(b) % coverStyles.length];
+
 	return (
-		<div className={"cover " + colors[i]} aria-hidden="true">
+		<div className={"cover " + color} aria-hidden="true">
 			<div className="cover-frame">
 				<Icon strokeWidth={1.2} />
 				<span>{b.author.split(" ").at(-1)}</span>
@@ -34,6 +17,7 @@ function Cover({ b }: { b: Book }) {
 		</div>
 	);
 }
+
 function Hero() {
 	return (
 		<section className="hero">
@@ -66,42 +50,14 @@ function Hero() {
 		</section>
 	);
 }
-const actions = [
-	{
-		href: "/cviceni/test",
-		title: "Rychlý test",
-		text: "Otázky s výběrem A–D",
-		Icon: Layers,
-		color: "teal",
-	},
-	{
-		href: "/cviceni/los",
-		title: "Ústní zkouška",
-		text: "Losování díla a ukázka",
-		Icon: Mic,
-		color: "purple",
-	},
-	{
-		href: "/tabulky",
-		title: "Rychlé tabulky",
-		text: "Díla a autoři vedle sebe",
-		Icon: Table2,
-		color: "amber",
-	},
-];
-export function Library({
-	marks,
-	toggle,
-	saved,
-}: {
-	marks: string[];
-	toggle: (id: string) => void;
-	saved: boolean;
-}) {
+
+export function Library({ marks, toggle, saved }: LibraryProps) {
 	const [query, search] = useState(""),
 		[kind, setKind] = useState("Vše");
+
 	const needle = fold(query.trim());
 	const genres = ["Vše", ...new Set(books.map((b) => b.classification.literaryType))];
+
 	const matches = books
 		.filter(
 			(b) =>
@@ -112,9 +68,11 @@ export function Library({
 			const sections = needle
 				? b.sections.filter((s) => fold(s.title + " " + s.text).includes(needle))
 				: [];
+
 			sections.sort(
 				(a, c) => Number(c.id.startsWith("postavy")) - Number(a.id.startsWith("postavy")),
 			);
+
 			return { b, sections };
 		})
 		.filter(
@@ -123,6 +81,7 @@ export function Library({
 				fold([b.title, b.author, b.summary, b.category].join(" ")).includes(needle) ||
 				sections.length,
 		);
+
 	return (
 		<>
 			{!saved ? (

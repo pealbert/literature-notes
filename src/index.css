@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 
 @source "./components";
+@source "./constants/button.ts";
 @source "./main.tsx";
 
 @font-face {
@@ -147,6 +148,7 @@
 		@apply mx-auto;
 		width: min(1160px, calc(100% - 88px));
 	}
+
 	.site-header {
 		@apply border-b border-b-border bg-background;
 	}
@@ -176,6 +178,7 @@
 	.brand img {
 		@apply shrink-0;
 	}
+
 	.top nav {
 		@apply ml-auto gap-1.25;
 	}
@@ -196,16 +199,19 @@
 	.theme {
 		@apply grid size-8.75 place-items-center rounded-full border border-border;
 	}
+
 	.skip {
 		@apply absolute -top-25 left-2 z-10 bg-background p-2;
 	}
 	.skip:focus {
 		@apply top-2;
 	}
+
 	main {
 		padding-block: 30px 65px;
 		outline: none;
 	}
+
 	.hero {
 		@apply relative isolate flex min-h-59 items-center overflow-hidden rounded-[17px] text-(--hero-heading);
 		background: var(--hero-background);
@@ -235,6 +241,7 @@
 		@apply size-0.75 rounded-full;
 		background: oklch(0.801544 0.050311 193);
 	}
+
 	.hero-art {
 		@apply absolute right-[2%] bottom-0 h-full w-[39%];
 		background-image: radial-gradient(
@@ -251,6 +258,7 @@
 			0 0 0 26px oklch(0.83425 0.075321 200.053 / 0.039216),
 			0 0 0 52px oklch(0.83425 0.075321 200.053 / 0.035294);
 	}
+
 	.poster {
 		@apply absolute flex h-40.25 w-27.5 flex-col items-center justify-between;
 		border: 1px solid oklch(1 0 0 / 0.313725);
@@ -277,6 +285,7 @@
 	.poster b {
 		@apply text-[25px] leading-none font-medium;
 	}
+
 	.poster-a {
 		@apply top-[28%] left-[5%];
 		background: oklch(0.876332 0.066103 93.075);
@@ -303,6 +312,7 @@
 			transparent 2px 4px
 		);
 	}
+
 	.actions {
 		@apply grid grid-cols-3 gap-3.5;
 		margin: 17px 0 34px;
@@ -343,6 +353,7 @@
 		background: oklch(0.953321 0.026519 87.854);
 		color: oklch(0.532015 0.075104 78.621);
 	}
+
 	.catalog-heading {
 		@apply mb-3.5 gap-2.5;
 	}
@@ -373,6 +384,7 @@
 	.theme:hover {
 		@apply bg-muted;
 	}
+
 	.book-grid {
 		@apply grid grid-cols-3 gap-3.25;
 	}
@@ -383,6 +395,7 @@
 	.actions a:hover {
 		border-color: color-mix(in srgb, var(--primary) 55%, var(--edge));
 	}
+
 	.book-link {
 		@apply flex min-h-29.75 items-center gap-4.25;
 		padding: 18px 34px 18px 18px;
@@ -402,6 +415,7 @@
 	.bookmark[aria-pressed="true"] {
 		@apply text-primary;
 	}
+
 	.cover {
 		@apply h-19 w-13.5 shrink-0;
 		box-shadow:
@@ -446,6 +460,7 @@
 	.sand {
 		background: oklch(0.604712 0.08259 70.816);
 	}
+
 	.hit-links {
 		@apply flex flex-wrap gap-1.5;
 		padding: 0 16px 14px;
@@ -453,6 +468,7 @@
 	.hit-links a {
 		@apply rounded-sm bg-muted px-1.75 py-0.75 text-[11px] text-primary;
 	}
+
 	.page-heading {
 		margin: 9px 0 24px;
 	}
@@ -475,6 +491,7 @@
 	.check input {
 		@apply accent-primary;
 	}
+
 	.study-panel,
 	.reader {
 		@apply max-w-205;
@@ -493,6 +510,7 @@
 		@apply min-h-9.5;
 		margin: 12px 8px 0 0;
 	}
+
 	.track {
 		@apply h-1 rounded-xs bg-border;
 		margin: 12px 0 20px;
@@ -515,6 +533,7 @@
 	.options .wrong {
 		border: 2px solid oklch(0.609045 0.143993 15.357);
 	}
+
 	.answer,
 	blockquote {
 		@apply mx-0 my-4.5 rounded-lg bg-muted px-5 py-3.75;
@@ -531,6 +550,7 @@
 	blockquote small {
 		@apply mt-2 block text-muted-foreground;
 	}
+
 	.back {
 		@apply gap-2 text-[13px] text-primary;
 		margin: 0 0 15px;
@@ -570,6 +590,7 @@
 	.reader-contents a {
 		@apply block px-0 py-1;
 	}
+
 	.table-scroll {
 		@apply max-w-full overflow-auto;
 	}
@@ -592,6 +613,7 @@
 	tbody th {
 		@apply min-w-32.5;
 	}
+
 	.empty {
 		@apply px-4.5 py-8.75 text-center;
 	}
@@ -604,6 +626,7 @@
 	.accent {
 		@apply text-primary;
 	}
+
 	@media (max-width: 900px) {
 		.shell {
 			width: calc(100% - 42px);
@@ -633,6 +656,7 @@
 			@apply text-[11px];
 		}
 	}
+
 	@media (max-width: 700px) {
 		.shell {
 			width: calc(100% - 28px);
@@ -731,6 +755,7 @@
 			@apply pt-4;
 		}
 	}
+
 	@media (max-width: 500px) {
 		.book-grid {
 			grid-template-columns: 1fr;

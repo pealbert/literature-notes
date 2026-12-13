@@ -1,13 +1,17 @@
 import { Search } from "lucide-react";
 import { useState } from "react";
 
+import { tableHeadings, tableViews } from "@/constants/tables";
 import { books, authors, bookUrl, fold } from "@/lib/books";
+
 export function Tables() {
 	const [authorMode, setMode] = useState(false),
 		[query, setQuery] = useState("");
+
 	const matches = books.filter((b) =>
 		fold(b.title + " " + b.author + " " + b.classification.genre).includes(fold(query.trim())),
 	);
+
 	return (
 		<>
 			<header className="page-heading">
@@ -15,7 +19,7 @@ export function Tables() {
 				<p>Porovnej vydání, literární žánry a životopisy autorů.</p>
 			</header>
 			<div className="tabs">
-				{["Díla", "Autoři"].map((t, i) => (
+				{tableViews.map((t, i) => (
 					<button key={t} aria-pressed={authorMode === !!i} onClick={() => setMode(!!i)}>
 						{t}
 					</button>
@@ -42,10 +46,7 @@ export function Tables() {
 					<table>
 						<thead>
 							<tr>
-								{(authorMode
-									? ["Autor", "Život a tvorba", "Díla v knihovně"]
-									: ["Dílo", "Autor", "První vydání nebo uvedení", "Literární druh", "Žánr"]
-								).map((h) => (
+								{(authorMode ? tableHeadings.authors : tableHeadings.books).map((h) => (
 									<th key={h}>{h}</th>
 								))}
 							</tr>
@@ -56,6 +57,7 @@ export function Tables() {
 										.filter((n) => matches.some((b) => b.author === n))
 										.map((n) => {
 											const works = books.filter((b) => b.author === n);
+
 											return (
 												<tr key={n}>
 													<th>{n}</th>

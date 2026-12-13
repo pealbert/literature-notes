@@ -1,0 +1,50 @@
+import {
+	Compass,
+	Feather,
+	Flower2,
+	Layers,
+	Leaf,
+	Mic,
+	MoonStar,
+	Sun,
+	Table2,
+	Theater,
+	Waves,
+} from "lucide-react";
+
+import type { CoverStyle, LibraryAction } from "@/types";
+
+export const coverStyles = [
+	{ Icon: Theater, color: "ochre" },
+	{ Icon: Flower2, color: "rose" },
+	{ Icon: Feather, color: "indigo" },
+	{ Icon: Leaf, color: "leaf" },
+	{ Icon: Compass, color: "sienna" },
+	{ Icon: MoonStar, color: "teal" },
+	{ Icon: Waves, color: "ink" },
+	{ Icon: Sun, color: "sand" },
+] as const satisfies readonly CoverStyle[];
+
+export const actions = [
+	{
+		href: "/cviceni/test",
+		title: "Rychlý test",
+		text: "Otázky s výběrem A–D",
+		Icon: Layers,
+		color: "teal",
+	},
+	{
+		href: "/cviceni/los",
+		title: "Ústní zkouška",
+		text: "Losování díla a ukázka",
+		Icon: Mic,
+		color: "purple",
+	},
+	{
+		href: "/tabulky",
+		title: "Rychlé tabulky",
+		text: "Díla a autoři vedle sebe",
+		Icon: Table2,
+		color: "amber",
+	},
+] as const satisfies readonly LibraryAction[];

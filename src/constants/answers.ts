@@ -1,5 +1,5 @@
 // Short responses to the oral questions in the study editions.
-export const answers: Record<string, string> = {
+export const answers: Readonly<Record<string, string>> = {
 	"451-fahrenheita":
 		"Montag byl zvyklý, že oheň ničí knihy a domovy. U lidí, kteří si pamatují texty, ho poprvé vnímá jako zdroj tepla a místo setkání.",
 	"basne-a-epigramy":

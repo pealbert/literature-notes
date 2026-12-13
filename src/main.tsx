@@ -1,8 +1,9 @@
-import { Bookmark, Layers, LibraryBig, Moon, Sun, Table2 } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 import { Library } from "@/components/Library";
+import { nav, siteTitle } from "@/constants/navigation";
 import { books, readMarks, readPref, savePref } from "@/lib/books";
 
 import "@/index.css";
@@ -10,14 +11,6 @@ import "@/index.css";
 const Reader = lazy(() => import("@/components/Reader").then((m) => ({ default: m.Reader })));
 const Practice = lazy(() => import("@/components/Practice").then((m) => ({ default: m.Practice })));
 const Tables = lazy(() => import("@/components/Tables").then((m) => ({ default: m.Tables })));
-
-const siteTitle = "Maturitní knihovna";
-const nav = [
-	{ id: "", name: "Knihovna", Icon: LibraryBig },
-	{ id: "cviceni", name: "Procvičování", Icon: Layers },
-	{ id: "tabulky", name: "Tabulky", Icon: Table2 },
-	{ id: "ulozene", name: "K zopakování", Icon: Bookmark },
-];
 
 // Keep previously shared hash links usable after switching to pathname routes.
 const legacyRoute = location.pathname === "/" && location.hash.match(/^#(\/(?:[a-z0-9-]+\/?)*$)/);
@@ -31,6 +24,7 @@ function App() {
 			? readPref("theme") === "dark"
 			: matchMedia("(prefers-color-scheme: dark)").matches,
 	);
+
 	const [, page = "", id = "", section = ""] = route.split("/");
 	const book = books.find((b) => b.id === id);
 
@@ -75,6 +69,7 @@ function App() {
 			window.removeEventListener("popstate", change);
 		};
 	}, []);
+
 	useEffect(() => {
 		document.documentElement.classList.toggle("dark", dark);
 	}, [dark]);
@@ -160,4 +155,5 @@ function App() {
 		</>
 	);
 }
+
 createRoot(document.getElementById("app")!).render(<App />);

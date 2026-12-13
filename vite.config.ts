@@ -11,6 +11,7 @@ export default defineConfig({
 			"@": path.resolve(import.meta.dirname, "./src"),
 		},
 	},
+
 	fmt: {
 		ignorePatterns: ["node_modules/**", "dist/**"],
 		useTabs: true,
@@ -23,6 +24,7 @@ export default defineConfig({
 		},
 		sortPackageJson: true,
 	},
+
 	lint: {
 		ignorePatterns: ["node_modules/**", "dist/**"],
 		jsPlugins: [
@@ -39,6 +41,7 @@ export default defineConfig({
 			typeCheck: true,
 		},
 	},
+
 	staged: {
 		"*": "vp check --fix",
 	},

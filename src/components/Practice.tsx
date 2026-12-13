@@ -1,19 +1,17 @@
-import { ArrowRight, Check, Shuffle, Layers, ListChecks, Mic, RotateCcw } from "lucide-react";
+import { ArrowRight, Check, Shuffle, RotateCcw } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { answers } from "@/lib/answers";
-import { books, bookUrl, shuffle, type Book } from "@/lib/books";
+import { answers } from "@/constants/answers";
+import { modes } from "@/constants/practice";
+import { books, bookUrl, shuffle } from "@/lib/books";
 import { questions } from "@/lib/quiz";
-type Mode = "test" | "karty" | "los";
-const modes = [
-	{ id: "test", label: "Rychlý test", icon: ListChecks },
-	{ id: "karty", label: "Kartičky", icon: Layers },
-	{ id: "los", label: "Ústní zkouška", icon: Mic },
-] as const;
-export function Practice({ mode, marks }: { mode: Mode; marks: string[] }) {
+import type { PracticeProps, SessionProps } from "@/types";
+
+export function Practice({ mode, marks }: PracticeProps) {
 	const [only, setOnly] = useState(false);
 	const pool = books.filter((b) => !only || marks.includes(b.id));
+
 	return (
 		<>
 			<header className="page-heading">
@@ -43,21 +41,25 @@ export function Practice({ mode, marks }: { mode: Mode; marks: string[] }) {
 		</>
 	);
 }
-function Session({ mode, pool }: { mode: Mode; pool: Book[] }) {
+
+function Session({ mode, pool }: SessionProps) {
 	const [deck, setDeck] = useState(() => shuffle(pool)),
 		[quiz, setQuiz] = useState(() => questions(pool)),
 		[index, setIndex] = useState(0),
 		[choice, setChoice] = useState(""),
 		[score, setScore] = useState(0),
 		[shown, reveal] = useState(false);
+
 	const test = mode === "test",
 		oral = mode === "los",
 		total = test ? quiz.length : deck.length;
+
 	const next = () => {
 		setIndex(index + 1);
 		setChoice("");
 		reveal(false);
 	};
+
 	const reset = () => {
 		setIndex(0);
 		setScore(0);
@@ -66,6 +68,7 @@ function Session({ mode, pool }: { mode: Mode; pool: Book[] }) {
 		setDeck(shuffle(pool));
 		setQuiz(questions(pool));
 	};
+
 	if (index >= total)
 		return (
 			<section className="study-panel">
@@ -79,8 +82,10 @@ function Session({ mode, pool }: { mode: Mode; pool: Book[] }) {
 				</Button>
 			</section>
 		);
+
 	const b = deck[index],
 		q = quiz[index];
+
 	return (
 		<section className="study-panel">
 			<div className="eyebrow">
