@@ -1,18 +1,17 @@
-import { bookSlugs, legacyPaths, sectionSlugs } from "@/constants/routes";
+import { legacyPaths, sectionSlugs } from "@/constants/routes";
 
 export function canonicalPath(path: string) {
 	const legacyPath = path.replace(/\/$/, "");
 	const redirect = legacyPaths.get(legacyPath);
 	if (redirect) return redirect;
 
-	const [, page, id, section] = legacyPath.split("/");
-	if (page !== "kniha" || !id) return path;
+	const [, page, id, section, extra] = legacyPath.split("/");
+	if ((page !== "kniha" && page !== "books") || !id || extra !== undefined) return path;
 
-	const book = bookSlugs.get(id) ?? id;
-	return `/books/${book}` + (section ? "/" + (sectionSlugs.get(section) ?? section) : "");
+	return `/books/${id}` + (section ? "/" + (sectionSlugs.get(section) ?? section) : "");
 }
 
-// Update shared Czech URLs and older hash links without adding a history entry.
+// Update shared URLs and older hash links without adding a history entry.
 export function readRoute() {
 	const { pathname, search, hash } = location;
 	const hashPath = pathname === "/" && /^#\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$/.test(hash);

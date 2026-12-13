@@ -38,7 +38,6 @@ interface BookSection {
 }
 
 export interface Book extends BookRecord {
-	slug: string;
 	sections: BookSection[];
 }
 

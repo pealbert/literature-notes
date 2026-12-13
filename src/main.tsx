@@ -26,7 +26,7 @@ function App() {
 
 	const previousRoute = useRef(route);
 	const [, page = "", id = "", section = ""] = route.split("/");
-	const book = books.find((b) => b.slug === id);
+	const book = books.find((b) => b.id === id);
 	const activePage = page === "books" ? "" : page;
 	const title = page === "books" ? book?.title : nav.find((n) => n.id === page)?.name;
 

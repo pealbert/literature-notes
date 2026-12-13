@@ -1,4 +1,4 @@
-import { bookSlugs, sectionSlugs } from "@/constants/routes";
+import { sectionSlugs } from "@/constants/routes";
 import catalogue from "@/data/json/index.json";
 import type { Book, BookRecord } from "@/types";
 
@@ -46,12 +46,11 @@ export const books: Book[] = catalogue.map((row) => {
 			return { title, id: sectionSlugs.get(key) ?? key, text: part.slice(cut).trim() };
 		});
 
-	return { ...data, slug: bookSlugs.get(data.id) ?? data.id, sections };
+	return { ...data, sections };
 });
 
 export const authors = Array.from(new Set(books.map((b) => b.author)));
-export const bookUrl = (b: Book, section = "") =>
-	"/books/" + b.slug + (section ? "/" + section : "");
+export const bookUrl = (b: Book, section = "") => "/books/" + b.id + (section ? "/" + section : "");
 
 export function shuffle<T>(values: readonly T[]) {
 	const items = [...values];
