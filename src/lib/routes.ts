@@ -1,25 +1,26 @@
-import { legacyPaths, sectionSlugs } from "@/constants/routes";
+import { modes } from "@/constants/practice";
+import { books } from "@/lib/books";
 
-export function canonicalPath(path: string) {
-	const legacyPath = path.replace(/\/$/, "");
-	const redirect = legacyPaths.get(legacyPath);
-	if (redirect) return redirect;
+export function matchRoute(pathname: string) {
+	if (!pathname.startsWith("/") || pathname.includes("//")) return null;
 
-	const [, page, id, section, extra] = legacyPath.split("/");
-	if ((page !== "kniha" && page !== "books") || !id || extra !== undefined) return path;
+	const [page, id, section, extra] = pathname.slice(1).replace(/\/$/, "").split("/");
 
-	return `/books/${id}` + (section ? "/" + (sectionSlugs.get(section) ?? section) : "");
-}
-
-// Update shared URLs and older hash links without adding a history entry.
-export function readRoute() {
-	const { pathname, search, hash } = location;
-	const hashPath = pathname === "/" && /^#\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$/.test(hash);
-	const path = canonicalPath(hashPath ? hash.slice(1) : pathname);
-
-	if (hashPath || path !== pathname) {
-		history.replaceState(history.state, "", path + search + (hashPath ? "" : hash));
+	if (page === "" || page === "saved" || page === "tables") {
+		return id === undefined ? ({ page, id } as const) : null;
 	}
 
-	return path;
+	if (page === "practice" && section === undefined) {
+		const mode = modes.find((m) => m.id === (id ?? "quiz"));
+		return mode ? ({ page, id, mode: mode.id } as const) : null;
+	}
+
+	if (page === "books" && extra === undefined) {
+		const book = books.find((b) => b.id === id);
+		if (!book || (section && !book.sections.some((s) => s.id === section))) return null;
+
+		return { page, id, book, section } as const;
+	}
+
+	return null;
 }

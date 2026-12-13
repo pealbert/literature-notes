@@ -3,9 +3,10 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 import { Library } from "@/components/Library";
-import { nav, siteTitle } from "@/constants/navigation";
-import { books, readMarks, readPref, savePref } from "@/lib/books";
-import { readRoute } from "@/lib/routes";
+import { NotFound } from "@/components/NotFound";
+import { nav, notFoundTitle, siteTitle } from "@/constants/navigation";
+import { readMarks, readPref, savePref } from "@/lib/books";
+import { matchRoute } from "@/lib/routes";
 
 import "@/index.css";
 
@@ -13,10 +14,8 @@ const Reader = lazy(() => import("@/components/Reader").then((m) => ({ default: 
 const Practice = lazy(() => import("@/components/Practice").then((m) => ({ default: m.Practice })));
 const Tables = lazy(() => import("@/components/Tables").then((m) => ({ default: m.Tables })));
 
-const initialRoute = readRoute();
-
 function App() {
-	const [route, setRoute] = useState(initialRoute),
+	const [route, setRoute] = useState(location.pathname),
 		[marks, setMarks] = useState(readMarks);
 	const [dark, setDark] = useState(() =>
 		readPref("theme")
@@ -25,13 +24,17 @@ function App() {
 	);
 
 	const previousRoute = useRef(route);
-	const [, page = "", id = "", section = ""] = route.split("/");
-	const book = books.find((b) => b.id === id);
+	const match = matchRoute(route);
+	const page = match?.page;
+	const section = match?.page === "books" ? match.section : undefined;
 	const activePage = page === "books" ? "" : page;
-	const title = page === "books" ? book?.title : nav.find((n) => n.id === page)?.name;
+	const title =
+		match?.page === "books"
+			? match.book.title
+			: (nav.find((n) => n.id === page)?.name ?? notFoundTitle);
 
 	useEffect(() => {
-		const change = () => setRoute(readRoute());
+		const change = () => setRoute(location.pathname);
 
 		function navigate(event: MouseEvent) {
 			if (
@@ -77,7 +80,7 @@ function App() {
 	}, [dark]);
 
 	useEffect(() => {
-		document.title = page && title ? `${title} – ${siteTitle}` : siteTitle;
+		document.title = page === "" ? siteTitle : `${title} – ${siteTitle}`;
 
 		if (!section) {
 			window.scrollTo(0, 0);
@@ -116,7 +119,7 @@ function App() {
 						{nav.map(({ id: n, name, Icon }) => (
 							<a
 								key={n}
-								aria-current={activePage === n ? (id ? "location" : "page") : undefined}
+								aria-current={activePage === n ? (match?.id ? "location" : "page") : undefined}
 								href={"/" + n}
 							>
 								<Icon size={16} />
@@ -148,23 +151,17 @@ function App() {
 						<Library key={page} saved={page === "saved"} marks={marks} toggle={toggle} />
 					) : page === "tables" ? (
 						<Tables />
-					) : page === "practice" ? (
-						<Practice
-							mode={id === "oral-exam" || id === "flashcards" ? id : "quiz"}
-							marks={marks}
-						/>
-					) : page === "books" && book ? (
+					) : match?.page === "practice" ? (
+						<Practice mode={match.mode} marks={marks} />
+					) : match?.page === "books" ? (
 						<Reader
-							book={book}
+							book={match.book}
 							section={section}
-							marked={marks.includes(book.id)}
-							toggle={() => toggle(book.id)}
+							marked={marks.includes(match.book.id)}
+							toggle={() => toggle(match.book.id)}
 						/>
 					) : (
-						<div className="empty">
-							<h1>Stránka nenalezena</h1>
-							<a href="/">Zpět do knihovny</a>
-						</div>
+						<NotFound path={route} />
 					)}
 				</Suspense>
 			</main>

@@ -2,15 +2,30 @@ import path from "node:path";
 
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite-plus";
+import { defineConfig, runnerImport } from "vite-plus";
+
+const resolve = { alias: { "@": path.resolve(import.meta.dirname, "./src") } };
 
 export default defineConfig({
-	plugins: [react({ compiler: true }), tailwindcss()],
-	resolve: {
-		alias: {
-			"@": path.resolve(import.meta.dirname, "./src"),
+	plugins: [
+		react({ compiler: true }),
+		tailwindcss(),
+		{
+			name: "static-pages",
+			apply: "build",
+			async writeBundle({ dir }) {
+				if (!dir) return;
+
+				const { module } = await runnerImport<typeof import("./src/static-pages")>(
+					"./src/static-pages.tsx",
+					{ configFile: false, resolve },
+				);
+
+				await module.writePages(dir);
+			},
 		},
-	},
+	],
+	resolve,
 
 	fmt: {
 		ignorePatterns: ["node_modules/**", "dist/**"],

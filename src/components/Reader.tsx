@@ -107,10 +107,7 @@ function Body({ text, sectionId }: BodyProps) {
 
 export function Reader({ book, section, marked, toggle }: ReaderProps) {
 	useEffect(() => {
-		const heading =
-			section && book.sections.some((s) => s.id === section)
-				? document.getElementById(section)
-				: null;
+		const heading = section ? document.getElementById(section) : null;
 
 		if (heading) {
 			heading.focus({ preventScroll: true });

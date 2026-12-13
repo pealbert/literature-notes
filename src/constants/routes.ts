@@ -1,12 +1,3 @@
-export const legacyPaths = new Map([
-	["/cviceni", "/practice"],
-	["/cviceni/test", "/practice/quiz"],
-	["/cviceni/karty", "/practice/flashcards"],
-	["/cviceni/los", "/practice/oral-exam"],
-	["/tabulky", "/tables"],
-	["/ulozene", "/saved"],
-]);
-
 export const sectionSlugs = new Map([
 	["dilo-a-vydani", "publication"],
 	["autor-a-jeho-tvorba", "author"],

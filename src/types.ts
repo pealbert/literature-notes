@@ -81,6 +81,10 @@ export interface QuizQuestion {
 	options: string[];
 }
 
+export interface NotFoundProps {
+	path?: string;
+}
+
 export interface PracticeProps {
 	mode: Mode;
 	marks: readonly string[];

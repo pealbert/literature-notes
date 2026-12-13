@@ -1,13 +1,10 @@
 {
 	"$schema": "https://openapi.vercel.sh/vercel.json",
 	"framework": "vite",
-	"installCommand": "corepack pnpm@12.26.0 install --frozen-lockfile",
-	"buildCommand": "corepack pnpm@12.26.0 run build",
+	"installCommand": "npx --yes pnpm@12.26.0 install --frozen-lockfile",
+	"buildCommand": "npx --yes pnpm@12.26.0 run build",
 	"outputDirectory": "dist",
-	"rewrites": [
-		{
-			"source": "/(.*)",
-			"destination": "/index.html"
-		}
-	]
+	"cleanUrls": true,
+	"trailingSlash": false,
+	"routes": [{ "src": "/404(?:\\.html)?/?", "dest": "/404.html", "status": 404 }]
 }
