@@ -103,6 +103,12 @@ export interface LibraryProps {
 
 export interface BodyProps {
 	text: string;
+	sectionId: string;
+}
+
+export interface SearchStatusProps {
+	label: string;
+	count: number;
 }
 
 export interface ReaderProps {

@@ -1,5 +1,5 @@
 import { Moon, Sun } from "lucide-react";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 import { Library } from "@/components/Library";
@@ -25,8 +25,11 @@ function App() {
 			: matchMedia("(prefers-color-scheme: dark)").matches,
 	);
 
+	const previousRoute = useRef(route);
 	const [, page = "", id = "", section = ""] = route.split("/");
 	const book = books.find((b) => b.id === id);
+	const activePage = page === "kniha" ? "" : page;
+	const title = page === "kniha" ? book?.title : nav.find((n) => n.id === page)?.name;
 
 	useEffect(() => {
 		const change = () => setRoute(location.pathname);
@@ -75,10 +78,16 @@ function App() {
 	}, [dark]);
 
 	useEffect(() => {
-		if (!section) window.scrollTo(0, 0);
-		const title = page === "kniha" ? book?.title : nav.find((n) => n.id === page)?.name;
 		document.title = page && title ? `${title} – ${siteTitle}` : siteTitle;
-	}, [page, id, section, book]);
+
+		if (!section) {
+			window.scrollTo(0, 0);
+			if (previousRoute.current !== route)
+				document.getElementById("main")?.focus({ preventScroll: true });
+		}
+
+		previousRoute.current = route;
+	}, [route, page, section, title]);
 
 	function toggle(target: string) {
 		const next = marks.includes(target) ? marks.filter((x) => x !== target) : [...marks, target];
@@ -100,7 +109,7 @@ function App() {
 			</a>
 			<header className="site-header">
 				<div className="shell top">
-					<a className="brand" href="/">
+					<a className="brand" href="/" aria-label="Maturitní četba – úvodní stránka">
 						<img src="/favicon.svg" width={37} height={37} alt="" />
 						Maturitní četba
 					</a>
@@ -108,12 +117,17 @@ function App() {
 						{nav.map(({ id: n, name, Icon }) => (
 							<a
 								key={n}
-								className={page === n || (page === "kniha" && n === "") ? "active" : ""}
+								aria-current={activePage === n ? (id ? "location" : "page") : undefined}
 								href={"/" + n}
 							>
 								<Icon size={16} />
 								{name}
-								{n === "ulozene" && marks.length > 0 && <b>{marks.length}</b>}
+								{n === "ulozene" && marks.length > 0 && (
+									<b>
+										<span className="sr-only">Počet uložených děl: </span>
+										{marks.length}
+									</b>
+								)}
 							</a>
 						))}
 					</nav>
@@ -129,7 +143,7 @@ function App() {
 					</button>
 				</div>
 			</header>
-			<main id="main" tabIndex={-1} className="shell">
+			<main id="main" tabIndex={-1} className="shell" aria-label={title}>
 				<Suspense fallback={<p role="status">Načítání…</p>}>
 					{page === "" || page === "ulozene" ? (
 						<Library key={page} saved={page === "ulozene"} marks={marks} toggle={toggle} />

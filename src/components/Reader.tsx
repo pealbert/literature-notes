@@ -13,7 +13,13 @@ function inline(text: string) {
 
 			if (link)
 				return /^https?:\/\//.test(link[2]) ? (
-					<a key={i} href={link[2]} target="_blank" rel="noreferrer">
+					<a
+						key={i}
+						href={link[2]}
+						target="_blank"
+						rel="noreferrer"
+						aria-description="Otevře se na nové kartě."
+					>
 						{link[1]}
 					</a>
 				) : (
@@ -30,7 +36,7 @@ function inline(text: string) {
 		});
 }
 
-function Body({ text }: BodyProps) {
+function Body({ text, sectionId }: BodyProps) {
 	return text.split(/\n\s*\n/).map((block, i) => {
 		const lines = block.split("\n");
 
@@ -42,21 +48,35 @@ function Body({ text }: BodyProps) {
 					.map((x) => x.trim());
 
 			return (
-				<div key={i} className="table-scroll">
-					<table>
+				<div
+					key={i}
+					className="table-scroll"
+					tabIndex={0}
+					role="region"
+					aria-labelledby={sectionId}
+				>
+					<table aria-labelledby={sectionId}>
 						<thead>
 							<tr>
 								{cells(lines[0]).map((c) => (
-									<th key={c}>{inline(c)}</th>
+									<th key={c} scope="col">
+										{inline(c)}
+									</th>
 								))}
 							</tr>
 						</thead>
 						<tbody>
 							{lines.slice(2).map((row) => (
 								<tr key={row}>
-									{cells(row).map((c, j) => (
-										<td key={j}>{inline(c)}</td>
-									))}
+									{cells(row).map((c, j) =>
+										j === 0 ? (
+											<th key={j} scope="row">
+												{inline(c)}
+											</th>
+										) : (
+											<td key={j}>{inline(c)}</td>
+										),
+									)}
 								</tr>
 							))}
 						</tbody>
@@ -87,8 +107,15 @@ function Body({ text }: BodyProps) {
 
 export function Reader({ book, section, marked, toggle }: ReaderProps) {
 	useEffect(() => {
-		if (section) document.getElementById(section)?.scrollIntoView();
-		else window.scrollTo(0, 0);
+		const heading =
+			section && book.sections.some((s) => s.id === section)
+				? document.getElementById(section)
+				: null;
+
+		if (heading) {
+			heading.focus({ preventScroll: true });
+			heading.scrollIntoView();
+		} else window.scrollTo(0, 0);
 	}, [section, book]);
 
 	return (
@@ -102,23 +129,36 @@ export function Reader({ book, section, marked, toggle }: ReaderProps) {
 				</div>
 				<h1>{book.title}</h1>
 				<p className="lead">{book.summary}</p>
-				<Button variant="outline" aria-pressed={marked} onClick={toggle}>
+				<Button
+					variant="outline"
+					aria-label={"K zopakování: " + book.title}
+					aria-pressed={marked}
+					onClick={toggle}
+				>
 					<Bookmark fill={marked ? "currentColor" : "none"} />K zopakování
 				</Button>
 				<details className="reader-contents">
 					<summary>
 						<List size={17} /> Obsah rozboru
 					</summary>
-					{book.sections.map((s) => (
-						<a key={s.id} href={bookUrl(book, s.id)}>
-							{s.title}
-						</a>
-					))}
+					<nav aria-label="Obsah rozboru">
+						{book.sections.map((s) => (
+							<a
+								key={s.id}
+								href={bookUrl(book, s.id)}
+								aria-current={section === s.id ? "location" : undefined}
+							>
+								{s.title}
+							</a>
+						))}
+					</nav>
 				</details>
 				{book.sections.map((s) => (
 					<Fragment key={s.id}>
-						<h2 id={s.id}>{s.title}</h2>
-						<Body text={s.text} />
+						<h2 id={s.id} tabIndex={-1}>
+							{s.title}
+						</h2>
+						<Body text={s.text} sectionId={s.id} />
 					</Fragment>
 				))}
 			</article>

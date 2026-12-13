@@ -112,7 +112,9 @@
 	a:focus-visible,
 	button:focus-visible,
 	input:focus-visible,
-	summary:focus-visible {
+	summary:focus-visible,
+	.table-scroll:focus-visible,
+	[tabindex="-1"]:focus-visible:not(main) {
 		outline: 3px solid oklch(0.639749 0.105932 218.362);
 		outline-offset: 3px;
 	}
@@ -185,7 +187,7 @@
 	.top nav a {
 		@apply gap-1.75 rounded-lg px-3.25 py-2.25 text-[13px] font-[570] text-muted-foreground;
 	}
-	.top nav a.active,
+	.top nav a[aria-current],
 	.top nav a:hover,
 	.filterbar button[aria-pressed="true"],
 	.tabs [aria-current="page"],
@@ -400,6 +402,9 @@
 		@apply flex min-h-29.75 items-center gap-4.25;
 		padding: 18px 34px 18px 18px;
 	}
+	.book-link:focus-visible {
+		@apply -outline-offset-3;
+	}
 	.book-link h3 {
 		@apply mx-0 my-1.25 text-[18px] leading-[1.22] tracking-[-0.035em];
 	}
@@ -610,8 +615,11 @@
 	thead {
 		@apply bg-muted text-[12px] text-primary;
 	}
-	tbody th {
+	.data-table tbody th {
 		@apply min-w-32.5;
+	}
+	.reader tbody th {
+		@apply font-normal;
 	}
 
 	.empty {
@@ -775,7 +783,7 @@
 			@apply min-h-11 min-w-11 flex-col justify-center gap-0.5 px-1.25 whitespace-nowrap;
 		}
 		.top nav a b {
-			@apply hidden;
+			@apply sr-only;
 		}
 		.hero-copy {
 			@apply max-w-[74%] p-4.25;

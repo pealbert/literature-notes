@@ -1,6 +1,7 @@
 import { ArrowUpRight, Bookmark, BookOpen, Flower2, Search, Theater, X } from "lucide-react";
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 
+import { SearchStatus } from "@/components/SearchStatus";
 import { actions, coverStyles } from "@/constants/library";
 import { books, authors, bookUrl, fold } from "@/lib/books";
 import type { CoverProps, LibraryProps } from "@/types";
@@ -52,8 +53,15 @@ function Hero() {
 }
 
 export function Library({ marks, toggle, saved }: LibraryProps) {
+	const searchId = useId();
+	const searchInput = useRef<HTMLInputElement>(null);
 	const [query, search] = useState(""),
 		[kind, setKind] = useState("Vše");
+
+	function clearSearch() {
+		search("");
+		searchInput.current?.focus();
+	}
 
 	const needle = fold(query.trim());
 	const genres = ["Vše", ...new Set(books.map((b) => b.classification.literaryType))];
@@ -111,23 +119,34 @@ export function Library({ marks, toggle, saved }: LibraryProps) {
 			<section>
 				<div className="catalog-heading">
 					<h2>{saved ? "Uložená díla" : "Katalog děl"}</h2>
-					<span className="count">{matches.length}</span>
+					<span className="count" aria-hidden="true">
+						{matches.length}
+					</span>
 				</div>
-				<div className="searchbox">
+				<SearchStatus label="Počet nalezených děl" count={matches.length} />
+				<search className="searchbox">
 					<Search size={18} />
+					<label className="sr-only" htmlFor={searchId}>
+						{saved ? "Hledat v uložených dílech" : "Hledat v rozborech"}
+					</label>
+					<span id={searchId + "-hint"} hidden>
+						Zadej název díla, autora nebo pojem. Diakritiku můžeš vynechat.
+					</span>
 					<input
-						aria-label="Hledat v rozborech"
+						id={searchId}
+						ref={searchInput}
+						aria-describedby={searchId + "-hint"}
 						placeholder="Hledat dílo, autora nebo pojem v rozborech…"
 						value={query}
 						onChange={(e) => search(e.target.value)}
 					/>
 					{query && (
-						<button aria-label="Vymazat hledání" onClick={() => search("")}>
+						<button aria-label="Vymazat hledání" onClick={clearSearch}>
 							<X size={16} />
 						</button>
 					)}
-				</div>
-				<div className="filterbar">
+				</search>
+				<div className="filterbar" role="group" aria-label="Literární druh">
 					{genres.map((g) => (
 						<button key={g} aria-pressed={kind === g} onClick={() => setKind(g)}>
 							{g === "Vše" ? "Všechna díla" : g}
@@ -157,7 +176,7 @@ export function Library({ marks, toggle, saved }: LibraryProps) {
 							{sections.length > 0 && (
 								<div className="hit-links">
 									{sections.map((s) => (
-										<a key={s.id} href={bookUrl(b, s.id)}>
+										<a key={s.id} href={bookUrl(b, s.id)} aria-label={`${s.title} – ${b.title}`}>
 											{s.title} ↗
 										</a>
 									))}
@@ -179,7 +198,7 @@ export function Library({ marks, toggle, saved }: LibraryProps) {
 						) : (
 							<button
 								onClick={() => {
-									search("");
+									clearSearch();
 									setKind("Vše");
 								}}
 							>

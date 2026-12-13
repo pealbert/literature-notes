@@ -1,16 +1,20 @@
 import { Search } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
 
+import { SearchStatus } from "@/components/SearchStatus";
 import { tableHeadings, tableViews } from "@/constants/tables";
 import { books, authors, bookUrl, fold } from "@/lib/books";
 
 export function Tables() {
+	const searchId = useId();
+	const captionId = useId();
 	const [authorMode, setMode] = useState(false),
 		[query, setQuery] = useState("");
 
 	const matches = books.filter((b) =>
 		fold(b.title + " " + b.author + " " + b.classification.genre).includes(fold(query.trim())),
 	);
+	const matchingAuthors = authors.filter((n) => matches.some((b) => b.author === n));
 
 	return (
 		<>
@@ -18,22 +22,33 @@ export function Tables() {
 				<h1>Rychlé tabulky</h1>
 				<p>Porovnej vydání, literární žánry a životopisy autorů.</p>
 			</header>
-			<div className="tabs">
+			<div className="tabs" role="group" aria-label="Zobrazená tabulka">
 				{tableViews.map((t, i) => (
 					<button key={t} aria-pressed={authorMode === !!i} onClick={() => setMode(!!i)}>
 						{t}
 					</button>
 				))}
 			</div>
-			<div className="searchbox">
+			<search className="searchbox">
 				<Search size={18} />
+				<label className="sr-only" htmlFor={searchId}>
+					{authorMode ? "Filtrovat tabulku autorů" : "Filtrovat tabulku děl"}
+				</label>
+				<span id={searchId + "-hint"} hidden>
+					Zadej název díla, autora nebo žánr. Diakritiku můžeš vynechat.
+				</span>
 				<input
-					aria-label="Filtrovat tabulku"
+					id={searchId}
+					aria-describedby={searchId + "-hint"}
 					placeholder="Hledat dílo, autora nebo žánr…"
 					value={query}
 					onChange={(e) => setQuery(e.target.value)}
 				/>
-			</div>
+			</search>
+			<SearchStatus
+				label={authorMode ? "Počet nalezených autorů" : "Počet nalezených děl"}
+				count={authorMode ? matchingAuthors.length : matches.length}
+			/>
 			{!matches.length ? (
 				<p className="empty">Žádný výsledek.</p>
 			) : (
@@ -41,40 +56,45 @@ export function Tables() {
 					className="table-scroll data-table"
 					tabIndex={0}
 					role="region"
-					aria-label="Srovnávací tabulka"
+					aria-labelledby={captionId}
 				>
 					<table>
+						<caption id={captionId} className="sr-only">
+							{authorMode
+								? "Autoři, jejich život a tvorba"
+								: "Díla, jejich vydání a literární zařazení"}
+						</caption>
 						<thead>
 							<tr>
 								{(authorMode ? tableHeadings.authors : tableHeadings.books).map((h) => (
-									<th key={h}>{h}</th>
+									<th key={h} scope="col">
+										{h}
+									</th>
 								))}
 							</tr>
 						</thead>
 						<tbody>
 							{authorMode
-								? authors
-										.filter((n) => matches.some((b) => b.author === n))
-										.map((n) => {
-											const works = books.filter((b) => b.author === n);
+								? matchingAuthors.map((n) => {
+										const works = books.filter((b) => b.author === n);
 
-											return (
-												<tr key={n}>
-													<th>{n}</th>
-													<td>{works[0].authorBiography}</td>
-													<td>
-														{works.map((b) => (
-															<a className="block" key={b.id} href={bookUrl(b)}>
-																{b.title}
-															</a>
-														))}
-													</td>
-												</tr>
-											);
-										})
+										return (
+											<tr key={n}>
+												<th scope="row">{n}</th>
+												<td>{works[0].authorBiography}</td>
+												<td>
+													{works.map((b) => (
+														<a className="block" key={b.id} href={bookUrl(b)}>
+															{b.title}
+														</a>
+													))}
+												</td>
+											</tr>
+										);
+									})
 								: matches.map((b) => (
 										<tr key={b.id}>
-											<th>
+											<th scope="row">
 												<a href={bookUrl(b)}>{b.title}</a>
 											</th>
 											<td>{b.author}</td>
