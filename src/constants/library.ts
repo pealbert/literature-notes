@@ -43,7 +43,7 @@ export const actions = [
 	{
 		href: "/tables",
 		title: "Rychlé tabulky",
-		text: "Díla a autoři vedle sebe",
+		text: "Žánry, tropy a figury, díla a autoři",
 		Icon: Table2,
 		color: "amber",
 	},

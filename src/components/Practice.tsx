@@ -1,23 +1,29 @@
 import { ArrowRight, Check, Shuffle, RotateCcw } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 
+import { MarkedExample } from "@/components/MarkedExample";
 import { Button } from "@/components/ui/button";
-import { answers } from "@/constants/answers";
-import { modes } from "@/constants/practice";
-import { books, bookUrl, shuffle } from "@/lib/books";
-import { questions } from "@/lib/quiz";
-import type { PracticeProps, SessionProps } from "@/types";
+import { modes, quizLengths, topics } from "@/constants/practice";
+import { books, bookUrl } from "@/lib/books";
+import { flashcards, questions } from "@/lib/quiz";
+import type { PracticeProps, PracticeTopic, QuizLength, SessionProps } from "@/types";
 
 export function Practice({ mode, marks }: PracticeProps) {
 	const onlyId = useId();
 	const [only, setOnly] = useState(false);
-	const pool = books.filter((b) => !only || marks.includes(b.id));
+	const [selectedTopic, setTopic] = useState<PracticeTopic>("all");
+	const [selectedLength, setLength] = useState<QuizLength>(quizLengths[0]);
+	const topic = mode === "oral-exam" ? "books" : selectedTopic;
+	const pool = topic === "books" && only ? books.filter((b) => marks.includes(b.id)) : books;
+	const exceedsPool = (length: QuizLength) =>
+		topic === "books" && length !== "all" && length > pool.length;
+	const quizLength = exceedsPool(selectedLength) ? "all" : selectedLength;
 
 	return (
 		<>
 			<header className="page-heading">
 				<h1>Procvičování</h1>
-				<p>Ověř si znalosti a vyzkoušej si odpověď nahlas.</p>
+				<p>Procvič si četbu a literární teorii nebo si vyzkoušej odpověď nahlas.</p>
 			</header>
 			<nav className="tabs" aria-label="Způsob procvičování">
 				{modes.map((m) => (
@@ -31,17 +37,52 @@ export function Practice({ mode, marks }: PracticeProps) {
 					</a>
 				))}
 			</nav>
-			<label className="check" htmlFor={onlyId}>
-				<input
-					id={onlyId}
-					type="checkbox"
-					checked={only}
-					onChange={(e) => setOnly(e.target.checked)}
-				/>{" "}
-				Pouze knihy k zopakování ({marks.length})
-			</label>
-			{pool.length ? (
-				<Session key={mode + only + pool.length} mode={mode} pool={pool} />
+			{mode !== "oral-exam" && (
+				<div className="practice-controls">
+					<div className="filterbar" role="group" aria-label="Téma procvičování">
+						{topics.map(({ id, label }) => (
+							<button key={id} aria-pressed={topic === id} onClick={() => setTopic(id)}>
+								{label}
+							</button>
+						))}
+					</div>
+					{mode === "quiz" && (
+						<label>
+							Počet otázek
+							<select
+								value={quizLength}
+								disabled={pool.length === 0}
+								onChange={(e) => setLength(quizLengths[e.currentTarget.selectedIndex])}
+							>
+								{quizLengths.map((length) => (
+									<option key={length} value={length} disabled={exceedsPool(length)}>
+										{length === "all" ? "Všechny" : length}
+									</option>
+								))}
+							</select>
+						</label>
+					)}
+				</div>
+			)}
+			{topic === "books" && (
+				<label className="check" htmlFor={onlyId}>
+					<input
+						id={onlyId}
+						type="checkbox"
+						checked={only}
+						onChange={(e) => setOnly(e.target.checked)}
+					/>{" "}
+					Pouze knihy k zopakování ({marks.length})
+				</label>
+			)}
+			{topic !== "books" || pool.length ? (
+				<Session
+					key={[mode, topic, only, pool.length, quizLength].join("-")}
+					mode={mode}
+					topic={topic}
+					quizLength={quizLength}
+					pool={pool}
+				/>
 			) : (
 				<div className="empty">
 					<h2>Zatím tu nejsou žádné knihy.</h2>
@@ -52,7 +93,7 @@ export function Practice({ mode, marks }: PracticeProps) {
 	);
 }
 
-function Session({ mode, pool }: SessionProps) {
+function Session({ mode, topic, quizLength, pool }: SessionProps) {
 	const progressId = useId();
 	const promptId = useId();
 	const detailId = useId();
@@ -62,16 +103,16 @@ function Session({ mode, pool }: SessionProps) {
 	const continueButton = useRef<HTMLButtonElement>(null);
 	const previousIndex = useRef(0);
 
-	const [deck, setDeck] = useState(() => shuffle(pool)),
-		[quiz, setQuiz] = useState(() => questions(pool)),
+	const test = mode === "quiz";
+	const oral = mode === "oral-exam";
+	const createDeck = () => (test ? questions(pool, topic, quizLength) : flashcards(pool, topic));
+	const [deck, setDeck] = useState(createDeck),
 		[index, setIndex] = useState(0),
 		[choice, setChoice] = useState(""),
 		[score, setScore] = useState(0),
 		[shown, reveal] = useState(false);
 
-	const test = mode === "quiz",
-		oral = mode === "oral-exam",
-		total = test ? quiz.length : deck.length;
+	const total = deck.length;
 
 	useEffect(() => {
 		if (choice) continueButton.current?.focus();
@@ -92,8 +133,7 @@ function Session({ mode, pool }: SessionProps) {
 		setScore(0);
 		setChoice("");
 		reveal(false);
-		setDeck(shuffle(pool));
-		setQuiz(questions(pool));
+		setDeck(createDeck());
 	};
 
 	if (index >= total)
@@ -112,8 +152,8 @@ function Session({ mode, pool }: SessionProps) {
 			</section>
 		);
 
-	const b = deck[index],
-		q = quiz[index];
+	const q = deck[index];
+	const book = "book" in q ? q.book : undefined;
 
 	return (
 		<section className="study-panel">
@@ -127,17 +167,21 @@ function Session({ mode, pool }: SessionProps) {
 			<div className="track" aria-hidden="true">
 				<span style={{ width: ((index + 1) / total) * 100 + "%" }} />
 			</div>
-			{test ? (
+			<h2
+				id={promptId}
+				ref={heading}
+				tabIndex={-1}
+				aria-describedby={q.detail ? `${progressId} ${detailId}` : progressId}
+			>
+				{q.prompt}
+			</h2>
+			{q.detail && (
+				<p id={detailId} className={book ? "muted" : undefined}>
+					<MarkedExample text={q.detail} />
+				</p>
+			)}
+			{"options" in q ? (
 				<>
-					<h2
-						id={promptId}
-						ref={heading}
-						tabIndex={-1}
-						aria-describedby={q.detail ? `${progressId} ${detailId}` : progressId}
-					>
-						{q.prompt}
-					</h2>
-					{q.detail && <p id={detailId}>{q.detail}</p>}
 					<div
 						className="options"
 						role="group"
@@ -164,7 +208,10 @@ function Session({ mode, pool }: SessionProps) {
 					{choice && (
 						<div>
 							<p id={feedbackId}>
-								{choice === q.correct ? "Správně." : "Správná odpověď: " + q.correct + "."}
+								<strong>
+									{choice === q.correct ? "Správně." : "Správná odpověď: " + q.correct + "."}
+								</strong>
+								{q.explanation && " " + q.explanation}
 							</p>
 							<Button ref={continueButton} aria-describedby={feedbackId} onClick={next}>
 								{index + 1 === total ? "Zobrazit výsledek" : "Další otázka"}
@@ -175,19 +222,13 @@ function Session({ mode, pool }: SessionProps) {
 				</>
 			) : (
 				<>
-					<h2 ref={heading} tabIndex={-1} aria-describedby={`${progressId} ${detailId}`}>
-						{b.title}
-					</h2>
-					<p className="muted" id={detailId}>
-						{b.author}
-					</p>
-					{oral && (
+					{oral && book && (
 						<blockquote>
-							{b.oralExam.quote}
-							<small>Studijní vydání · str. {b.oralExam.quotePdfPage} PDF</small>
+							{book.oralExam.quote}
+							<small>Studijní vydání · str. {book.oralExam.quotePdfPage} PDF</small>
 						</blockquote>
 					)}
-					<h3 id={promptId}>{b.oralExam.question}</h3>
+					{book && <h3 id={promptId + "-book"}>{book.oralExam.question}</h3>}
 					{shown ? (
 						<div
 							className="answer"
@@ -197,14 +238,19 @@ function Session({ mode, pool }: SessionProps) {
 							aria-labelledby={feedbackId}
 							aria-describedby={feedbackId + "-text"}
 						>
-							<strong id={feedbackId}>Možná odpověď</strong>
-							<p id={feedbackId + "-text"}>{answers[b.id]}</p>
-							<a href={bookUrl(b)} aria-label={"Otevřít celý rozbor – " + b.title}>
-								Otevřít celý rozbor →
-							</a>
+							<strong id={feedbackId}>{book ? "Možná odpověď" : q.correct}</strong>
+							<p id={feedbackId + "-text"}>{book ? q.correct : q.explanation}</p>
+							{book && (
+								<a href={bookUrl(book)} aria-label={"Otevřít celý rozbor – " + book.title}>
+									Otevřít celý rozbor →
+								</a>
+							)}
 						</div>
 					) : (
-						<Button aria-describedby={promptId} onClick={() => reveal(true)}>
+						<Button
+							aria-describedby={book ? promptId + "-book" : detailId}
+							onClick={() => reveal(true)}
+						>
 							Odkrýt odpověď
 						</Button>
 					)}

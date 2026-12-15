@@ -3,6 +3,10 @@ import type { VariantProps } from "class-variance-authority";
 import type { LucideIcon } from "lucide-react";
 
 import type { buttonVariants } from "@/constants/button";
+import type { deviceFilters, deviceGroups } from "@/constants/devices";
+import type { genreFilters, genreGroups } from "@/constants/genres";
+import type { quizLengths } from "@/constants/practice";
+import type { tableViews } from "@/constants/tables";
 
 interface BookEdition {
 	firstPublicationOrPerformance: string;
@@ -10,6 +14,7 @@ interface BookEdition {
 
 interface BookClassification {
 	literaryType: string;
+	form: string;
 	genre: string;
 }
 
@@ -41,7 +46,44 @@ export interface Book extends BookRecord {
 	sections: BookSection[];
 }
 
+export type TableView = (typeof tableViews)[number];
+
+export type GenreFilter = (typeof genreFilters)[number];
+
+export interface Genre {
+	name: string;
+	clue: string;
+	literaryType: keyof typeof genreGroups;
+	features: string;
+	examples: readonly string[];
+}
+
+export type DeviceFilter = (typeof deviceFilters)[number]["id"];
+
+export interface TableFilters {
+	genre: GenreFilter;
+	device: DeviceFilter;
+	onlyWithExamples: boolean;
+}
+
+export interface LiteraryDevice {
+	name: string;
+	group: keyof typeof deviceGroups;
+	description: string;
+	example: string;
+	effect: string;
+}
+
 export type Mode = "quiz" | "flashcards" | "oral-exam";
+
+export type PracticeTopic = "all" | "books" | "genres" | "tropes" | "figures";
+export type SingleTopic = Exclude<PracticeTopic, "all">;
+export type QuizLength = (typeof quizLengths)[number];
+
+export interface TopicOption {
+	id: PracticeTopic;
+	label: string;
+}
 
 export interface PracticeMode {
 	id: Mode;
@@ -74,10 +116,18 @@ export interface QuestionFormat {
 	detail?: (book: Book) => string;
 }
 
-export interface QuizQuestion {
+export interface StudyCard {
 	prompt: string;
 	detail: string;
 	correct: string;
+	explanation?: string;
+}
+
+export interface Flashcard extends StudyCard {
+	book?: Book;
+}
+
+export interface QuizQuestion extends StudyCard {
 	options: string[];
 }
 
@@ -92,6 +142,8 @@ export interface PracticeProps {
 
 export interface SessionProps {
 	mode: Mode;
+	topic: PracticeTopic;
+	quizLength: QuizLength;
 	pool: readonly Book[];
 }
 
@@ -113,6 +165,10 @@ export interface BodyProps {
 export interface SearchStatusProps {
 	label: string;
 	count: number;
+}
+
+export interface MarkedExampleProps {
+	text: string;
 }
 
 export interface ReaderProps {

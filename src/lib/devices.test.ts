@@ -1,0 +1,47 @@
+import { describe, expect, it } from "vite-plus/test";
+
+import { devices } from "@/constants/devices";
+import { searchDevices } from "@/lib/devices";
+
+describe("tabulka tropů a figur", () => {
+	it("rozlišuje tropy a všech pět skupin figur včetně podtypů", () => {
+		const tropes = searchDevices("", "tropes");
+		const figures = searchDevices("", "figures");
+
+		expect(tropes).toHaveLength(21);
+		expect(figures).toHaveLength(20);
+		expect(new Set(figures.map((d) => d.group)).size).toBe(5);
+		expect([...tropes, ...figures]).toEqual(searchDevices("  ", "all"));
+		expect(new Set(devices.map((d) => d.name)).size).toBe(41);
+	});
+
+	it("u každého příkladu zvýrazňuje alespoň jednu část a popisuje její účinek", () => {
+		for (const device of devices) {
+			const parts = device.example.split("**");
+
+			expect(parts.length).toBeGreaterThan(2);
+			expect(parts.length % 2).toBe(1);
+			expect(parts.filter((_, i) => i % 2 === 1).every((part) => part.trim())).toBe(true);
+			expect(device.effect.trim()).not.toBe("");
+		}
+	});
+
+	it.each([
+		["  ZOSOBNENI ", "Personifikace (zosobnění)"],
+		["figura zvukova", "Anafora"],
+		["vecne souvislosti", "Metonymie"],
+		["ctu capka", "Metonymie"],
+		["zrychluje tempo", "Asyndeton (bezespoječné spojení)"],
+	])("vyhledá podle dotazu %s prostředek %s", (query, expected) => {
+		expect(searchDevices(query).map((d) => d.name)).toContain(expected);
+	});
+
+	it("kombinuje hledání s vybraným filtrem", () => {
+		expect(searchDevices("cekám ráno", "figures").map((d) => d.name)).toEqual(["Anafora"]);
+		expect(searchDevices("cekám ráno", "tropes")).toEqual([]);
+		expect(searchDevices("ohlušující", "tropes").map((d) => d.name)).toEqual([
+			"Oxymóron (protimluv)",
+		]);
+		expect(searchDevices("ohlušující", "figures")).toEqual([]);
+	});
+});
