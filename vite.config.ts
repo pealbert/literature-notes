@@ -2,14 +2,48 @@ import path from "node:path";
 
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig, runnerImport } from "vite-plus";
+import { defineConfig, runnerImport, type Plugin } from "vite-plus";
+
+import type { BookRecord } from "./src/types";
 
 const resolve = { alias: { "@": path.resolve(import.meta.dirname, "./src") } };
+
+// Markdown already provides the full text for the reader and library search.
+function bookMetadata(book: BookRecord): BookRecord {
+	const { id, title, author, category, summary, authorBiography } = book;
+	const { firstPublicationOrPerformance } = book.edition;
+	const { literaryType, form, genre } = book.classification;
+	const { quote, quotePdfPage, question } = book.oralExam;
+
+	return {
+		id,
+		title,
+		author,
+		category,
+		summary,
+		authorBiography,
+		edition: { firstPublicationOrPerformance },
+		classification: { literaryType, form, genre },
+		oralExam: { quote, quotePdfPage, question },
+	};
+}
+
+const bookMetadataPlugin: Plugin = {
+	name: "book-metadata",
+	enforce: "pre",
+	transform(code, id) {
+		if (!id.endsWith(".json?book")) return;
+
+		const metadata = bookMetadata(JSON.parse(code));
+		return { code: `export default ${JSON.stringify(metadata)};`, moduleType: "js" };
+	},
+};
 
 export default defineConfig({
 	plugins: [
 		react({ compiler: true }),
 		tailwindcss(),
+		bookMetadataPlugin,
 		{
 			name: "static-pages",
 			apply: "build",
@@ -18,7 +52,7 @@ export default defineConfig({
 
 				const { module } = await runnerImport<typeof import("./src/static-pages")>(
 					"./src/static-pages.tsx",
-					{ configFile: false, resolve },
+					{ configFile: false, resolve, plugins: [bookMetadataPlugin] },
 				);
 
 				await module.writePages(dir);

@@ -10,14 +10,20 @@ import type { PracticeProps, PracticeTopic, QuizLength, SessionProps } from "@/t
 
 export function Practice({ mode, marks }: PracticeProps) {
 	const onlyId = useId();
+	const lengthId = useId();
 	const [only, setOnly] = useState(false);
 	const [selectedTopic, setTopic] = useState<PracticeTopic>("all");
 	const [selectedLength, setLength] = useState<QuizLength>(quizLengths[0]);
 	const topic = mode === "oral-exam" ? "books" : selectedTopic;
 	const pool = topic === "books" && only ? books.filter((b) => marks.includes(b.id)) : books;
-	const exceedsPool = (length: QuizLength) =>
-		topic === "books" && length !== "all" && length > pool.length;
-	const quizLength = exceedsPool(selectedLength) ? "all" : selectedLength;
+	const lengths = quizLengths.filter(
+		(length) => topic !== "books" || length === "all" || length <= pool.length,
+	);
+	const quizLength = lengths.includes(selectedLength) ? selectedLength : "all";
+	const lengthIndex = lengths.indexOf(quizLength);
+	const lastIndex = lengths.length - 1;
+	const progress = lastIndex ? (lengthIndex / lastIndex) * 100 : 0;
+	const lengthLabel = quizLength === "all" ? "Všechny" : String(quizLength);
 
 	return (
 		<>
@@ -47,20 +53,34 @@ export function Practice({ mode, marks }: PracticeProps) {
 						))}
 					</div>
 					{mode === "quiz" && (
-						<label>
-							Počet otázek
-							<select
-								value={quizLength}
-								disabled={pool.length === 0}
-								onChange={(e) => setLength(quizLengths[e.currentTarget.selectedIndex])}
-							>
-								{quizLengths.map((length) => (
-									<option key={length} value={length} disabled={exceedsPool(length)}>
-										{length === "all" ? "Všechny" : length}
-									</option>
-								))}
-							</select>
-						</label>
+						<div className="quiz-length">
+							<label htmlFor={lengthId}>Počet otázek</label>
+							<span className="slider">
+								<span
+									className="slider-track"
+									aria-hidden="true"
+									style={{ backgroundSize: `${progress}% 100%` }}
+								>
+									{lengths.map((length) => (
+										<span key={length} />
+									))}
+								</span>
+								<input
+									id={lengthId}
+									type="range"
+									min={0}
+									max={lastIndex}
+									value={lengthIndex}
+									aria-valuetext={lengthLabel}
+									aria-describedby={lengthId + "-value"}
+									disabled={lastIndex === 0}
+									onChange={(e) => setLength(lengths[e.currentTarget.valueAsNumber])}
+								/>
+							</span>
+							<output id={lengthId + "-value"} htmlFor={lengthId}>
+								{lengthLabel}
+							</output>
+						</div>
 					)}
 				</div>
 			)}

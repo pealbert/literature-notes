@@ -2,11 +2,24 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { answers } from "@/constants/answers";
 import { sectionSlugs } from "@/constants/routes";
+import catalogue from "@/data/json/index.json";
 import { books, authors, bookUrl, fold, slug } from "@/lib/books";
 import { questions } from "@/lib/quiz";
 import { matchRoute } from "@/lib/routes";
 
 describe("studijní knihovna", () => {
+	it("zachovává údaje z katalogu bez duplicitního textu rozborů v JSON", () => {
+		expect(books).toHaveLength(catalogue.length);
+
+		for (const [index, book] of books.entries()) {
+			const { id, title, author, category, literaryType } = catalogue[index];
+			expect(book).toMatchObject({ id, title, author, category, classification: { literaryType } });
+			expect(book).not.toHaveProperty("content");
+			expect(book).not.toHaveProperty("characters");
+			expect(book).not.toHaveProperty("sources");
+		}
+	});
+
 	it("propojuje každý z dvaceti titulů s rozborem a odpovědí", () => {
 		expect(new Set(books.map((b) => b.id)).size).toBe(20);
 		expect(authors).toHaveLength(18);

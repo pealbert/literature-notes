@@ -7,6 +7,7 @@ import type { deviceFilters, deviceGroups } from "@/constants/devices";
 import type { genreFilters, genreGroups } from "@/constants/genres";
 import type { quizLengths } from "@/constants/practice";
 import type { tableViews } from "@/constants/tables";
+import type { matchRoute } from "@/lib/routes";
 
 interface BookEdition {
 	firstPublicationOrPerformance: string;
@@ -133,6 +134,10 @@ export interface QuizQuestion extends StudyCard {
 
 export interface NotFoundProps {
 	path?: string;
+}
+
+export interface PageSkeletonProps {
+	match: ReturnType<typeof matchRoute>;
 }
 
 export interface PracticeProps {

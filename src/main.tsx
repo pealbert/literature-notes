@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 
 import { Library } from "@/components/Library";
 import { NotFound } from "@/components/NotFound";
+import { PageSkeleton } from "@/components/PageSkeleton";
 import { nav, notFoundTitle, siteTitle } from "@/constants/navigation";
 import { readMarks, readPref, savePref } from "@/lib/books";
 import { matchRoute } from "@/lib/routes";
@@ -146,7 +147,7 @@ function App() {
 				</div>
 			</header>
 			<main id="main" tabIndex={-1} className="shell" aria-label={title}>
-				<Suspense fallback={<p role="status">Načítání…</p>}>
+				<Suspense fallback={<PageSkeleton match={match} />}>
 					{page === "" || page === "saved" ? (
 						<Library key={page} saved={page === "saved"} marks={marks} toggle={toggle} />
 					) : page === "tables" ? (

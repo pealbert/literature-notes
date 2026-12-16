@@ -12,10 +12,12 @@ export function slug(value: string) {
 		.replace(/^-|-$/g, "");
 }
 
-const records = import.meta.glob<BookRecord>("@/data/json/*.json", {
+const records = import.meta.glob<BookRecord>(["@/data/json/*.json", "!@/data/json/index.json"], {
 	eager: true,
+	query: "?book",
 	import: "default",
 });
+
 const texts = import.meta.glob<string>("@/data/md/*.md", {
 	eager: true,
 	query: "?raw",
