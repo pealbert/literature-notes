@@ -1,4 +1,5 @@
 import type { Button as ButtonPrimitive } from "@base-ui/react/button";
+import type { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import type { VariantProps } from "class-variance-authority";
 import type { LucideIcon } from "lucide-react";
 
@@ -31,7 +32,6 @@ export interface BookRecord {
 	author: string;
 	category: string;
 	summary: string;
-	authorBiography: string;
 	edition: BookEdition;
 	classification: BookClassification;
 	oralExam: OralExam;
@@ -145,11 +145,34 @@ export interface PracticeProps {
 	marks: readonly string[];
 }
 
+export interface BookmarkNotice {
+	id: string;
+	title: string;
+	added: boolean;
+	undo: () => void;
+}
+
+export interface BookmarkToasterProps {
+	notice: BookmarkNotice;
+	dark: boolean;
+}
+
+export interface GlobalSearchProps {
+	onClose: () => void;
+	onNavigate: (href: string) => void;
+}
+
+export interface TablesProps {
+	search: string;
+}
+
 export interface SessionProps {
 	mode: Mode;
 	topic: PracticeTopic;
 	quizLength: QuizLength;
 	pool: readonly Book[];
+	onProgress: (started: boolean) => void;
+	onRestart: (action: () => void) => void;
 }
 
 export interface CoverProps {
@@ -184,3 +207,12 @@ export interface ReaderProps {
 }
 
 export interface ButtonProps extends ButtonPrimitive.Props, VariantProps<typeof buttonVariants> {}
+
+export interface TableProps extends React.ComponentProps<"table"> {
+	containerClassName?: string;
+}
+
+export interface TooltipContentProps
+	extends
+		TooltipPrimitive.Popup.Props,
+		Pick<TooltipPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset"> {}

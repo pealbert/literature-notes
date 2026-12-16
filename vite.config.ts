@@ -10,7 +10,7 @@ const resolve = { alias: { "@": path.resolve(import.meta.dirname, "./src") } };
 
 // Markdown already provides the full text for the reader and library search.
 function bookMetadata(book: BookRecord): BookRecord {
-	const { id, title, author, category, summary, authorBiography } = book;
+	const { id, title, author, category, summary } = book;
 	const { firstPublicationOrPerformance } = book.edition;
 	const { literaryType, form, genre } = book.classification;
 	const { quote, quotePdfPage, question } = book.oralExam;
@@ -21,7 +21,6 @@ function bookMetadata(book: BookRecord): BookRecord {
 		author,
 		category,
 		summary,
-		authorBiography,
 		edition: { firstPublicationOrPerformance },
 		classification: { literaryType, form, genre },
 		oralExam: { quote, quotePdfPage, question },

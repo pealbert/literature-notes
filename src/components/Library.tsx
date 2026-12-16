@@ -2,6 +2,16 @@ import { ArrowUpRight, Bookmark, BookOpen, Flower2, Search, Theater, X } from "l
 import { useId, useRef, useState } from "react";
 
 import { SearchStatus } from "@/components/SearchStatus";
+import { Empty, EmptyTitle, EmptyContent } from "@/components/ui/empty";
+import {
+	InputGroup,
+	InputGroupAddon,
+	InputGroupButton,
+	InputGroupInput,
+} from "@/components/ui/input-group";
+import { Toggle } from "@/components/ui/toggle";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { actions, coverStyles } from "@/constants/library";
 import { books, authors, bookUrl, fold } from "@/lib/books";
 import type { CoverProps, LibraryProps } from "@/types";
@@ -122,35 +132,45 @@ export function Library({ marks, toggle, saved }: LibraryProps) {
 					</span>
 				</div>
 				<SearchStatus label="Počet nalezených děl" count={matches.length} />
-				<search className="searchbox">
-					<Search size={18} />
-					<label className="sr-only" htmlFor={searchId}>
-						{saved ? "Hledat v uložených dílech" : "Hledat v rozborech"}
-					</label>
-					<span id={searchId + "-hint"} hidden>
-						Zadej název díla, autora nebo pojem. Diakritiku můžeš vynechat.
-					</span>
-					<input
-						id={searchId}
-						ref={searchInput}
-						aria-describedby={searchId + "-hint"}
-						placeholder="Hledat dílo, autora nebo pojem v rozborech…"
-						value={query}
-						onChange={(e) => search(e.target.value)}
-					/>
-					{query && (
-						<button aria-label="Vymazat hledání" onClick={clearSearch}>
-							<X size={16} />
-						</button>
-					)}
+				<search>
+					<InputGroup>
+						<InputGroupAddon>
+							<Search size={18} />
+						</InputGroupAddon>
+						<label className="sr-only" htmlFor={searchId}>
+							{saved ? "Hledat v uložených dílech" : "Hledat v rozborech"}
+						</label>
+						<span id={searchId + "-hint"} hidden>
+							Zadej název díla, autora nebo pojem. Diakritiku můžeš vynechat.
+						</span>
+						<InputGroupInput
+							id={searchId}
+							ref={searchInput}
+							aria-describedby={searchId + "-hint"}
+							placeholder="Hledat dílo, autora nebo pojem v rozborech…"
+							value={query}
+							onChange={(e) => search(e.target.value)}
+						/>
+						{query && (
+							<InputGroupButton aria-label="Vymazat hledání" onClick={clearSearch}>
+								<X size={16} />
+							</InputGroupButton>
+						)}
+					</InputGroup>
 				</search>
-				<div className="filterbar" role="group" aria-label="Literární druh">
+				<ToggleGroup
+					aria-label="Literární druh"
+					value={[kind]}
+					onValueChange={([next]) => {
+						if (next) setKind(next);
+					}}
+				>
 					{genres.map((g) => (
-						<button key={g} aria-pressed={kind === g} onClick={() => setKind(g)}>
+						<ToggleGroupItem key={g} value={g}>
 							{g === "Vše" ? "Všechna díla" : g}
-						</button>
+						</ToggleGroupItem>
 					))}
-				</div>
+				</ToggleGroup>
 				<div className="book-grid">
 					{matches.map(({ b, sections }) => (
 						<article className="book-card" key={b.id}>
@@ -162,15 +182,20 @@ export function Library({ marks, toggle, saved }: LibraryProps) {
 									<span>{b.author}</span>
 								</div>
 							</a>
-							<button
-								aria-pressed={marks.includes(b.id)}
-								aria-label={"K zopakování: " + b.title}
-								title="K zopakování"
-								className="bookmark"
-								onClick={() => toggle(b.id)}
-							>
-								<Bookmark size={17} fill={marks.includes(b.id) ? "currentColor" : "none"} />
-							</button>
+							<Tooltip>
+								<TooltipTrigger
+									render={
+										<Toggle pressed={marks.includes(b.id)} onPressedChange={() => toggle(b.id)} />
+									}
+									aria-label={"K zopakování: " + b.title}
+									className="bookmark"
+								>
+									<Bookmark size={17} fill={marks.includes(b.id) ? "currentColor" : "none"} />
+								</TooltipTrigger>
+								<TooltipContent>
+									{marks.includes(b.id) ? "Odebrat z opakování" : "Přidat k zopakování"}
+								</TooltipContent>
+							</Tooltip>
 							{sections.length > 0 && (
 								<div className="hit-links">
 									{sections.map((s) => (
@@ -184,26 +209,30 @@ export function Library({ marks, toggle, saved }: LibraryProps) {
 					))}
 				</div>
 				{!matches.length && (
-					<div className="empty">
-						<BookOpen />
-						<h3>
-							{saved && !marks.length
-								? "Zatím nemáš označené žádné dílo."
-								: "Žádné dílo neodpovídá výběru."}
-						</h3>
-						{saved && !marks.length ? (
-							<a href="/">Přejít do knihovny →</a>
-						) : (
-							<button
-								onClick={() => {
-									clearSearch();
-									setKind("Vše");
-								}}
-							>
-								Zrušit filtry
-							</button>
-						)}
-					</div>
+					<Empty>
+						<EmptyTitle>
+							<BookOpen />
+							<h3>
+								{saved && !marks.length
+									? "Zatím nemáš označené žádné dílo."
+									: "Žádné dílo neodpovídá výběru."}
+							</h3>
+						</EmptyTitle>
+						<EmptyContent>
+							{saved && !marks.length ? (
+								<a href="/">Přejít do knihovny →</a>
+							) : (
+								<button
+									onClick={() => {
+										clearSearch();
+										setKind("Vše");
+									}}
+								>
+									Zrušit filtry
+								</button>
+							)}
+						</EmptyContent>
+					</Empty>
 				)}
 			</section>
 		</>

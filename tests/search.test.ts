@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vite-plus/test";
+
+import { biographies } from "@/lib/biographies";
+import { authors } from "@/lib/books";
+import { searchDevices } from "@/lib/devices";
+import { searchGenres } from "@/lib/genres";
+import { matchRoute } from "@/lib/routes";
+import { searchGroups, searchScore, searchResults } from "@/lib/search";
+
+describe("hledání na webu", () => {
+	it("najde pro každého autora životopis v tabulkách", () => {
+		expect([...biographies.keys()]).toEqual(authors);
+		for (const text of biographies.values()) expect(text.trim()).not.toBe("");
+	});
+
+	it("zvýhodňuje celý název a hledá bez diakritiky", () => {
+		expect(searchScore("Malý princ", "  MALY PRINC ")).toBe(1);
+		expect(searchScore("Román", "roman")).toBeGreaterThan(searchScore("Romaneto", "roman"));
+		expect(searchScore("Bílá nemoc", "capek", ["Karel Čapek"])).toBeGreaterThan(0);
+		expect(searchScore("Metafora", "capek")).toBe(0);
+		expect(searchResults("capek")[0].items[0].name).toBe("Karel Čapek");
+		expect(searchResults("maly princ")[0].items[0].href).toBe("/books/maly-princ");
+		expect(searchResults("zzzzzz")).toEqual([]);
+	});
+
+	it("odkazuje na existující knihy a odpovídající položky tabulek", () => {
+		expect(searchGroups.map((group) => group.items.length)).toEqual([20, 18, 34, 41]);
+		const items = searchGroups.flatMap((group) => group.items);
+		expect(new Set(items.map((item) => item.href)).size).toBe(items.length);
+		for (const { name, href } of items) {
+			const { pathname, searchParams } = new URL(href, "https://example.test");
+			const route = matchRoute(pathname);
+			if (route?.page === "books") {
+				expect(route.book.title).toBe(name);
+				continue;
+			}
+			expect(route?.page).toBe("tables");
+			expect(searchParams.get("q")).toBe(name);
+			const view = searchParams.get("view");
+			if (view === "authors") expect(authors).toContain(name);
+			else {
+				expect(["genres", "devices"]).toContain(view);
+				const rows = view === "genres" ? searchGenres(name) : searchDevices(name);
+				expect(rows.some((row) => row.name === name)).toBe(true);
+			}
+		}
+	});
+});

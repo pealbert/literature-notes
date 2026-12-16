@@ -3,41 +3,53 @@ import { useId, useState } from "react";
 
 import { MarkedExample } from "@/components/MarkedExample";
 import { SearchStatus } from "@/components/SearchStatus";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Empty } from "@/components/ui/empty";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import {
+	Table,
+	TableHeader,
+	TableBody,
+	TableCaption,
+	TableCell,
+	TableRow,
+	TableHead,
+} from "@/components/ui/table";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { deviceFilters, deviceGroups } from "@/constants/devices";
 import { genreFilters } from "@/constants/genres";
 import { tableSearch, tableViews } from "@/constants/tables";
+import { biographies } from "@/lib/biographies";
 import { authors, books, bookUrl, fold } from "@/lib/books";
 import { searchDevices } from "@/lib/devices";
 import { searchGenres } from "@/lib/genres";
-import type { TableFilters, TableView } from "@/types";
+import type { Genre, LiteraryDevice, TableFilters, TableView, TablesProps } from "@/types";
 
-export function Tables() {
+export function Tables({ search }: TablesProps) {
 	const searchId = useId();
 	const captionId = useId();
-	const [view, setView] = useState<TableView>(tableViews[0]);
-	const [queries, setQueries] = useState({ books: "", genres: "", devices: "" });
+	const params = new URLSearchParams(search);
+	const [view, setView] = useState<TableView>(
+		() => tableViews.find((item) => item.id === params.get("view")) ?? tableViews[0],
+	);
+	const searchKey = view.id === "authors" ? "books" : view.id;
+	const [queries, setQueries] = useState(() => ({
+		books: "",
+		genres: "",
+		devices: "",
+		[searchKey]: params.get("q") ?? "",
+	}));
 	const [filters, setFilters] = useState<TableFilters>({
 		genre: "Vše",
 		device: "all",
 		onlyWithExamples: false,
 	});
-	const searchKey = view.id === "authors" ? "books" : view.id;
 	const query = queries[searchKey];
 	const rows = tableRows(view.id, query, filters);
 
-	return (
+	const content = (
 		<>
-			<header className="page-heading">
-				<h1>Rychlé tabulky</h1>
-				<p>Zopakuj si literární teorii a objev další užitečné souvislosti.</p>
-			</header>
-			<div className="tabs" role="group" aria-label="Zobrazená tabulka">
-				{tableViews.map((t) => (
-					<button key={t.id} aria-pressed={view.id === t.id} onClick={() => setView(t)}>
-						{t.label}
-					</button>
-				))}
-			</div>
 			{view.id === "genres" && (
 				<dl className="table-guide">
 					<div>
@@ -90,85 +102,118 @@ export function Tables() {
 					</div>
 				</dl>
 			)}
-			<search className="searchbox">
-				<Search size={18} />
-				<label className="sr-only" htmlFor={searchId}>
-					Filtrovat tabulku {view.genitive}
-				</label>
-				<span id={searchId + "-hint"} hidden>
-					{tableSearch[searchKey].hint} Diakritiku můžeš vynechat.
-				</span>
-				<input
-					id={searchId}
-					aria-describedby={searchId + "-hint"}
-					placeholder={tableSearch[searchKey].placeholder}
-					value={query}
-					onChange={(e) => setQueries({ ...queries, [searchKey]: e.target.value })}
-				/>
+			<search>
+				<InputGroup>
+					<InputGroupAddon>
+						<Search size={18} />
+					</InputGroupAddon>
+					<label className="sr-only" htmlFor={searchId}>
+						Filtrovat tabulku {view.genitive}
+					</label>
+					<span id={searchId + "-hint"} hidden>
+						{tableSearch[searchKey].hint} Diakritiku můžeš vynechat.
+					</span>
+					<InputGroupInput
+						id={searchId}
+						aria-describedby={searchId + "-hint"}
+						placeholder={tableSearch[searchKey].placeholder}
+						value={query}
+						onChange={(e) => setQueries({ ...queries, [searchKey]: e.target.value })}
+					/>
+				</InputGroup>
 			</search>
 			{view.id === "genres" && (
 				<div className="genre-filters">
-					<div className="filterbar" role="group" aria-label="Literární druh">
+					<ToggleGroup
+						aria-label="Literární druh"
+						value={[filters.genre]}
+						onValueChange={([genre]) => {
+							if (genre) setFilters({ ...filters, genre });
+						}}
+					>
 						{genreFilters.map((label) => (
-							<button
-								key={label}
-								aria-pressed={filters.genre === label}
-								onClick={() => setFilters({ ...filters, genre: label })}
-							>
+							<ToggleGroupItem key={label} value={label}>
 								{label}
-							</button>
+							</ToggleGroupItem>
 						))}
-					</div>
+					</ToggleGroup>
 					<label className="check">
-						<input
-							type="checkbox"
+						<Checkbox
 							checked={filters.onlyWithExamples}
-							onChange={(e) => setFilters({ ...filters, onlyWithExamples: e.target.checked })}
+							onCheckedChange={(onlyWithExamples) => setFilters({ ...filters, onlyWithExamples })}
 						/>
 						Pouze žánry s příklady děl
 					</label>
 				</div>
 			)}
 			{view.id === "devices" && (
-				<div className="filterbar" role="group" aria-label="Druh jazykového prostředku">
+				<ToggleGroup
+					aria-label="Druh jazykového prostředku"
+					value={[filters.device]}
+					onValueChange={([device]) => {
+						if (device) setFilters({ ...filters, device });
+					}}
+				>
 					{deviceFilters.map(({ id, label }) => (
-						<button
-							key={id}
-							aria-pressed={filters.device === id}
-							onClick={() => setFilters({ ...filters, device: id })}
-						>
+						<ToggleGroupItem key={id} value={id}>
 							{label}
-						</button>
+						</ToggleGroupItem>
 					))}
-				</div>
+				</ToggleGroup>
 			)}
 			<SearchStatus label={`Počet nalezených ${view.genitive}`} count={rows.length} />
 			{!rows.length ? (
-				<p className="empty">Žádný výsledek.</p>
+				<Empty>Žádný výsledek.</Empty>
 			) : (
-				<div
-					className="table-scroll data-table"
-					tabIndex={0}
-					role="region"
+				<Table
+					containerClassName="data-table"
 					aria-labelledby={captionId}
+					className={view.id === "devices" || view.id === "books" ? "min-w-220" : undefined}
 				>
-					<table className={view.id === "devices" || view.id === "books" ? "min-w-220" : undefined}>
-						<caption id={captionId} className="sr-only">
-							{view.caption}
-						</caption>
-						<thead className={view.id === "genres" ? "genre-head" : undefined}>
-							<tr>
-								{view.headings.map((h) => (
-									<th key={h} scope="col">
-										{h}
-									</th>
-								))}
-							</tr>
-						</thead>
-						<tbody>{rows}</tbody>
-					</table>
-				</div>
+					<TableCaption id={captionId} className="sr-only">
+						{view.caption}
+					</TableCaption>
+					<TableHeader className={view.id === "genres" ? "genre-head" : undefined}>
+						<TableRow>
+							{view.headings.map((h) => (
+								<TableHead key={h} scope="col">
+									{h}
+								</TableHead>
+							))}
+						</TableRow>
+					</TableHeader>
+					<TableBody>{rows}</TableBody>
+				</Table>
 			)}
+		</>
+	);
+
+	return (
+		<>
+			<header className="page-heading">
+				<h1>Rychlé tabulky</h1>
+				<p>Zopakuj si literární teorii a objev další užitečné souvislosti.</p>
+			</header>
+			<Tabs
+				value={view.id}
+				onValueChange={(id) => {
+					const next = tableViews.find((item) => item.id === id);
+					if (next) setView(next);
+				}}
+			>
+				<TabsList aria-label="Zobrazená tabulka" activateOnFocus>
+					{tableViews.map((t) => (
+						<TabsTrigger key={t.id} value={t.id}>
+							{t.label}
+						</TabsTrigger>
+					))}
+				</TabsList>
+				{tableViews.map(({ id }) => (
+					<TabsContent key={id} value={id} keepMounted>
+						{id === view.id ? content : null}
+					</TabsContent>
+				))}
+			</Tabs>
 		</>
 	);
 }
@@ -187,45 +232,52 @@ function rowLabel(name: string) {
 }
 
 function tableRows(view: TableView["id"], query: string, filters: TableFilters) {
+	const term = fold(query.trim());
+	const exactFirst = (a: Genre | LiteraryDevice, b: Genre | LiteraryDevice) =>
+		Number(fold(b.name) === term) - Number(fold(a.name) === term);
+
 	if (view === "devices") {
-		return searchDevices(query, filters.device).map((device) => (
-			<tr key={device.name}>
-				<th scope="row">{rowLabel(device.name)}</th>
-				<td>{deviceGroups[device.group]}</td>
-				<td>{device.description}</td>
-				<td>
-					<MarkedExample text={device.example} />
-				</td>
-				<td>{device.effect}</td>
-			</tr>
-		));
+		return searchDevices(query, filters.device)
+			.sort(exactFirst)
+			.map((device) => (
+				<TableRow key={device.name}>
+					<TableHead scope="row">{rowLabel(device.name)}</TableHead>
+					<TableCell>{deviceGroups[device.group]}</TableCell>
+					<TableCell>{device.description}</TableCell>
+					<TableCell>
+						<MarkedExample text={device.example} />
+					</TableCell>
+					<TableCell>{device.effect}</TableCell>
+				</TableRow>
+			));
 	}
 
 	if (view === "genres") {
-		return searchGenres(query, filters.genre, filters.onlyWithExamples).map((genre) => (
-			<tr key={genre.name}>
-				<th scope="row">{rowLabel(genre.name)}</th>
-				<td>{genre.literaryType}</td>
-				<td>{genre.features}</td>
-				<td>
-					{genre.examples.length === 0 && "—"}
-					{genre.examples.map((title) => {
-						const book = books.find((b) => b.title === title);
+		return searchGenres(query, filters.genre, filters.onlyWithExamples)
+			.sort(exactFirst)
+			.map((genre) => (
+				<TableRow key={genre.name}>
+					<TableHead scope="row">{rowLabel(genre.name)}</TableHead>
+					<TableCell>{genre.literaryType}</TableCell>
+					<TableCell>{genre.features}</TableCell>
+					<TableCell>
+						{genre.examples.length === 0 && "—"}
+						{genre.examples.map((title) => {
+							const book = books.find((b) => b.title === title);
 
-						return book ? (
-							<a className="block" key={title} href={bookUrl(book)}>
-								{title}
-							</a>
-						) : (
-							<div key={title}>{title}</div>
-						);
-					})}
-				</td>
-			</tr>
-		));
+							return book ? (
+								<a className="block" key={title} href={bookUrl(book)}>
+									{title}
+								</a>
+							) : (
+								<div key={title}>{title}</div>
+							);
+						})}
+					</TableCell>
+				</TableRow>
+			));
 	}
 
-	const term = fold(query.trim());
 	const matches = books.filter((b) =>
 		fold(b.title + " " + b.author + " " + b.classification.genre).includes(term),
 	);
@@ -237,31 +289,31 @@ function tableRows(view: TableView["id"], query: string, filters: TableFilters) 
 			const works = books.filter((b) => b.author === name);
 
 			return (
-				<tr key={name}>
-					<th scope="row">{rowLabel(name)}</th>
-					<td>{works[0].authorBiography}</td>
-					<td>
+				<TableRow key={name}>
+					<TableHead scope="row">{rowLabel(name)}</TableHead>
+					<TableCell>{biographies.get(name)}</TableCell>
+					<TableCell>
 						{works.map((b) => (
 							<a className="block" key={b.id} href={bookUrl(b)}>
 								{b.title}
 							</a>
 						))}
-					</td>
-				</tr>
+					</TableCell>
+				</TableRow>
 			);
 		});
 	}
 
 	return matches.map((b) => (
-		<tr key={b.id}>
-			<th scope="row">
+		<TableRow key={b.id}>
+			<TableHead scope="row">
 				<a href={bookUrl(b)}>{rowLabel(b.title)}</a>
-			</th>
-			<td>{b.author}</td>
-			<td>{b.edition.firstPublicationOrPerformance}</td>
-			<td>{b.classification.literaryType}</td>
-			<td>{b.classification.form}</td>
-			<td>{b.classification.genre}</td>
-		</tr>
+			</TableHead>
+			<TableCell>{b.author}</TableCell>
+			<TableCell>{b.edition.firstPublicationOrPerformance}</TableCell>
+			<TableCell>{b.classification.literaryType}</TableCell>
+			<TableCell>{b.classification.form}</TableCell>
+			<TableCell>{b.classification.genre}</TableCell>
+		</TableRow>
 	));
 }

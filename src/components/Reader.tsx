@@ -1,7 +1,24 @@
 import { ArrowLeft, Bookmark, List } from "lucide-react";
-import { Fragment, useEffect } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
+import {
+	Sheet,
+	SheetTrigger,
+	SheetContent,
+	SheetTitle,
+	SheetDescription,
+} from "@/components/ui/sheet";
+import {
+	Table,
+	TableHeader,
+	TableBody,
+	TableCell,
+	TableRow,
+	TableHead,
+} from "@/components/ui/table";
+import { Toggle } from "@/components/ui/toggle";
+import { buttonVariants } from "@/constants/button";
 import { bookUrl } from "@/lib/books";
 import type { BodyProps, ReaderProps } from "@/types";
 
@@ -48,40 +65,32 @@ function Body({ text, sectionId }: BodyProps) {
 					.map((x) => x.trim());
 
 			return (
-				<div
-					key={i}
-					className="table-scroll"
-					tabIndex={0}
-					role="region"
-					aria-labelledby={sectionId}
-				>
-					<table aria-labelledby={sectionId}>
-						<thead>
-							<tr>
-								{cells(lines[0]).map((c) => (
-									<th key={c} scope="col">
-										{inline(c)}
-									</th>
-								))}
-							</tr>
-						</thead>
-						<tbody>
-							{lines.slice(2).map((row) => (
-								<tr key={row}>
-									{cells(row).map((c, j) =>
-										j === 0 ? (
-											<th key={j} scope="row">
-												{inline(c)}
-											</th>
-										) : (
-											<td key={j}>{inline(c)}</td>
-										),
-									)}
-								</tr>
+				<Table key={i} aria-labelledby={sectionId}>
+					<TableHeader>
+						<TableRow>
+							{cells(lines[0]).map((c) => (
+								<TableHead key={c} scope="col">
+									{inline(c)}
+								</TableHead>
 							))}
-						</tbody>
-					</table>
-				</div>
+						</TableRow>
+					</TableHeader>
+					<TableBody>
+						{lines.slice(2).map((row) => (
+							<TableRow key={row}>
+								{cells(row).map((c, j) =>
+									j === 0 ? (
+										<TableHead key={j} scope="row">
+											{inline(c)}
+										</TableHead>
+									) : (
+										<TableCell key={j}>{inline(c)}</TableCell>
+									),
+								)}
+							</TableRow>
+						))}
+					</TableBody>
+				</Table>
 			);
 		}
 
@@ -106,6 +115,28 @@ function Body({ text, sectionId }: BodyProps) {
 }
 
 export function Reader({ book, section, marked, toggle }: ReaderProps) {
+	const [sheetOpen, setSheetOpen] = useState(false);
+	const target = useRef<string | null>(null);
+	const contents = (
+		<nav aria-label="Obsah rozboru">
+			{book.sections.map((s) => (
+				<a
+					key={s.id}
+					onClick={(event) => {
+						if (!sheetOpen || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+							return;
+						target.current = s.id;
+						setSheetOpen(false);
+					}}
+					href={bookUrl(book, s.id)}
+					aria-current={section === s.id ? "location" : undefined}
+				>
+					{s.title}
+				</a>
+			))}
+		</nav>
+	);
+
 	useEffect(() => {
 		const heading = section ? document.getElementById(section) : null;
 
@@ -126,30 +157,46 @@ export function Reader({ book, section, marked, toggle }: ReaderProps) {
 				</div>
 				<h1>{book.title}</h1>
 				<p className="lead">{book.summary}</p>
-				<Button
-					variant="outline"
+				<Toggle
+					className={buttonVariants({ variant: "outline" })}
 					aria-label={"K zopakování: " + book.title}
-					aria-pressed={marked}
-					onClick={toggle}
+					pressed={marked}
+					onPressedChange={toggle}
 				>
 					<Bookmark fill={marked ? "currentColor" : "none"} />K zopakování
-				</Button>
-				<details className="reader-contents">
-					<summary>
+				</Toggle>
+				<Sheet
+					open={sheetOpen}
+					onOpenChange={(open) => {
+						if (open) target.current = null;
+						setSheetOpen(open);
+					}}
+					onOpenChangeComplete={(open) => {
+						if (!open && target.current) {
+							const heading = document.getElementById(target.current);
+							heading?.focus({ preventScroll: true });
+							heading?.scrollIntoView();
+						}
+					}}
+				>
+					<SheetTrigger className="mobile-contents">
+						<List size={17} />
+						Obsah rozboru
+					</SheetTrigger>
+					<SheetContent
+						finalFocus={() => (target.current ? document.getElementById(target.current) : true)}
+					>
+						<SheetTitle>Obsah rozboru</SheetTitle>
+						<SheetDescription>{book.title}</SheetDescription>
+						{contents}
+					</SheetContent>
+				</Sheet>
+				<Collapsible className="reader-contents">
+					<CollapsibleTrigger>
 						<List size={17} /> Obsah rozboru
-					</summary>
-					<nav aria-label="Obsah rozboru">
-						{book.sections.map((s) => (
-							<a
-								key={s.id}
-								href={bookUrl(book, s.id)}
-								aria-current={section === s.id ? "location" : undefined}
-							>
-								{s.title}
-							</a>
-						))}
-					</nav>
-				</details>
+					</CollapsibleTrigger>
+					<CollapsibleContent>{contents}</CollapsibleContent>
+				</Collapsible>
 				{book.sections.map((s) => (
 					<Fragment key={s.id}>
 						<h2 id={s.id} tabIndex={-1}>

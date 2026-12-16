@@ -1,23 +1,34 @@
-import { Moon, Sun } from "lucide-react";
+import { Moon, Search, Sun } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 import { Library } from "@/components/Library";
 import { NotFound } from "@/components/NotFound";
 import { PageSkeleton } from "@/components/PageSkeleton";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { nav, notFoundTitle, siteTitle } from "@/constants/navigation";
-import { readMarks, readPref, savePref } from "@/lib/books";
+import { books, readMarks, readPref, savePref } from "@/lib/books";
 import { matchRoute } from "@/lib/routes";
+import type { BookmarkNotice } from "@/types";
 
 import "@/index.css";
 
 const Reader = lazy(() => import("@/components/Reader").then((m) => ({ default: m.Reader })));
 const Practice = lazy(() => import("@/components/Practice").then((m) => ({ default: m.Practice })));
 const Tables = lazy(() => import("@/components/Tables").then((m) => ({ default: m.Tables })));
+const GlobalSearch = lazy(() => import("@/components/GlobalSearch"));
+const Toaster = lazy(() => import("@/components/ui/sonner"));
+
+function currentRoute() {
+	return location.pathname + location.search;
+}
 
 function App() {
-	const [route, setRoute] = useState(location.pathname),
+	const [route, setRoute] = useState(currentRoute),
 		[marks, setMarks] = useState(readMarks);
+	const [notice, setNotice] = useState<BookmarkNotice | null>(null);
+	const [searchOpen, setSearchOpen] = useState(false);
+	const [searchRevision, setSearchRevision] = useState(0);
 	const [dark, setDark] = useState(() =>
 		readPref("theme")
 			? readPref("theme") === "dark"
@@ -25,7 +36,9 @@ function App() {
 	);
 
 	const previousRoute = useRef(route);
-	const match = matchRoute(route);
+	const themeLabel = dark ? "Zapnout světlý režim" : "Zapnout tmavý režim";
+	const [pathname, search = ""] = route.split("?");
+	const match = matchRoute(pathname);
 	const page = match?.page;
 	const section = match?.page === "books" ? match.section : undefined;
 	const activePage = page === "books" ? "" : page;
@@ -35,7 +48,25 @@ function App() {
 			: (nav.find((n) => n.id === page)?.name ?? notFoundTitle);
 
 	useEffect(() => {
-		const change = () => setRoute(location.pathname);
+		const change = () => {
+			setSearchOpen(false);
+			setRoute(currentRoute());
+		};
+
+		function shortcut(event: KeyboardEvent) {
+			if (
+				event.key.toLowerCase() !== "k" ||
+				!(event.ctrlKey || event.metaKey) ||
+				event.altKey ||
+				event.repeat ||
+				event.isComposing
+			)
+				return;
+			event.preventDefault();
+			if (!document.querySelector('[role="alertdialog"], [data-slot="sheet-content"]')) {
+				setSearchOpen((open) => !open);
+			}
+		}
 
 		function navigate(event: MouseEvent) {
 			if (
@@ -68,10 +99,12 @@ function App() {
 		}
 
 		document.addEventListener("click", navigate);
+		document.addEventListener("keydown", shortcut);
 		window.addEventListener("popstate", change);
 
 		return () => {
 			document.removeEventListener("click", navigate);
+			document.removeEventListener("keydown", shortcut);
 			window.removeEventListener("popstate", change);
 		};
 	}, []);
@@ -92,10 +125,25 @@ function App() {
 		previousRoute.current = route;
 	}, [route, page, section, title]);
 
+	useEffect(() => {
+		if (notice) savePref("marks", JSON.stringify(marks));
+	}, [marks, notice]);
+
 	function toggle(target: string) {
-		const next = marks.includes(target) ? marks.filter((x) => x !== target) : [...marks, target];
-		setMarks(next);
-		savePref("marks", JSON.stringify(next));
+		const book = books.find((item) => item.id === target);
+		if (!book) return;
+		const added = !marks.includes(target);
+		function update(include: boolean) {
+			setMarks((current) =>
+				current.includes(target) === include
+					? current
+					: include
+						? [...current, target]
+						: current.filter((id) => id !== target),
+			);
+		}
+		update(added);
+		setNotice({ id: target, title: book.title, added, undo: () => update(!added) });
 	}
 
 	return (
@@ -134,16 +182,31 @@ function App() {
 							</a>
 						))}
 					</nav>
-					<button
-						className="theme"
-						aria-label={dark ? "Zapnout světlý režim" : "Zapnout tmavý režim"}
-						onClick={() => {
-							setDark(!dark);
-							savePref("theme", dark ? "light" : "dark");
-						}}
-					>
-						{dark ? <Sun size={18} /> : <Moon size={18} />}
-					</button>
+					<div className="header-actions">
+						<button
+							className="open-search"
+							aria-label="Hledat na webu"
+							aria-haspopup="dialog"
+							aria-keyshortcuts="Control+k Meta+k"
+							onClick={() => setSearchOpen(true)}
+						>
+							<Search size={17} />
+							<kbd>Ctrl K</kbd>
+						</button>
+						<Tooltip>
+							<TooltipTrigger
+								className="theme"
+								aria-label={themeLabel}
+								onClick={() => {
+									setDark(!dark);
+									savePref("theme", dark ? "light" : "dark");
+								}}
+							>
+								{dark ? <Sun size={18} /> : <Moon size={18} />}
+							</TooltipTrigger>
+							<TooltipContent side="bottom">{themeLabel}</TooltipContent>
+						</Tooltip>
+					</div>
 				</div>
 			</header>
 			<main id="main" tabIndex={-1} className="shell" aria-label={title}>
@@ -151,7 +214,7 @@ function App() {
 					{page === "" || page === "saved" ? (
 						<Library key={page} saved={page === "saved"} marks={marks} toggle={toggle} />
 					) : page === "tables" ? (
-						<Tables />
+						<Tables key={searchRevision + route} search={search} />
 					) : match?.page === "practice" ? (
 						<Practice mode={match.mode} marks={marks} />
 					) : match?.page === "books" ? (
@@ -162,12 +225,34 @@ function App() {
 							toggle={() => toggle(match.book.id)}
 						/>
 					) : (
-						<NotFound path={route} />
+						<NotFound path={pathname} />
 					)}
 				</Suspense>
 			</main>
+			<Suspense fallback={null}>
+				{searchOpen && (
+					<GlobalSearch
+						onClose={() => setSearchOpen(false)}
+						onNavigate={(href) => {
+							if (href !== currentRoute()) history.pushState(null, "", href);
+							else {
+								// Reapply a search even if the user changed filters at the same URL.
+								setSearchRevision((value) => value + 1);
+								window.scrollTo(0, 0);
+							}
+							setSearchOpen(false);
+							setRoute(currentRoute());
+						}}
+					/>
+				)}
+			</Suspense>
+			<Suspense fallback={null}>{notice && <Toaster notice={notice} dark={dark} />}</Suspense>
 		</>
 	);
 }
 
-createRoot(document.getElementById("app")!).render(<App />);
+createRoot(document.getElementById("app")!).render(
+	<TooltipProvider>
+		<App />
+	</TooltipProvider>,
+);
