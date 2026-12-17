@@ -3,11 +3,21 @@ import { describe, expect, it } from "vite-plus/test";
 import { answers } from "@/constants/answers";
 import { sectionSlugs } from "@/constants/routes";
 import catalogue from "@/data/json/index.json";
-import { books, authors, bookUrl, fold, slug } from "@/lib/books";
+import { books, booksByTitle, authors, bookUrl, fold, slug } from "@/lib/books";
 import { questions } from "@/lib/quiz";
 import { matchRoute } from "@/lib/routes";
 
 describe("studijní knihovna", () => {
+	it("řadí všechna i uložená díla podle české abecedy", () => {
+		const titles = catalogue.map((book) => book.title).sort(new Intl.Collator("cs").compare);
+		expect(booksByTitle.map((book) => book.title)).toEqual(titles);
+
+		const saved = ["romeo-a-julie", "hamlet", "bila-nemoc"];
+		expect(
+			booksByTitle.filter((book) => saved.includes(book.id)).map((book) => book.title),
+		).toEqual(["Bílá nemoc", "Hamlet", "Romeo a Julie"]);
+	});
+
 	it("zachovává údaje z katalogu bez duplicitního textu rozborů v JSON", () => {
 		expect(books).toHaveLength(catalogue.length);
 
@@ -81,7 +91,6 @@ describe("adresy stránek", () => {
 		["/practice/", "quiz"],
 		["/practice/quiz", "quiz"],
 		["/practice/flashcards", "flashcards"],
-		["/practice/oral-exam", "oral-exam"],
 	])("rozpozná režim procvičování na %s", (path, mode) => {
 		expect(matchRoute(path)).toMatchObject({ page: "practice", mode });
 	});
@@ -92,6 +101,8 @@ describe("adresy stránek", () => {
 		"/saved/extra",
 		"/tables/extra",
 		"/practice/unknown",
+		"/practice/oral-exam",
+		"/practice/oral-exam/",
 		"/practice/quiz/extra",
 		"/practice//quiz",
 		"/books",

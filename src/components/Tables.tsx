@@ -1,9 +1,8 @@
-import { AlignLeft, BookOpen, Repeat2, Search, Sparkles } from "lucide-react";
+import { Search } from "lucide-react";
 import { useId, useState } from "react";
 
 import { MarkedExample } from "@/components/MarkedExample";
 import { SearchStatus } from "@/components/SearchStatus";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Empty } from "@/components/ui/empty";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import {
@@ -21,7 +20,7 @@ import { deviceFilters, deviceGroups } from "@/constants/devices";
 import { genreFilters } from "@/constants/genres";
 import { tableSearch, tableViews } from "@/constants/tables";
 import { biographies } from "@/lib/biographies";
-import { authors, books, bookUrl, fold } from "@/lib/books";
+import { authors, books, booksByTitle, bookUrl, fold } from "@/lib/books";
 import { searchDevices } from "@/lib/devices";
 import { searchGenres } from "@/lib/genres";
 import type { Genre, LiteraryDevice, TableFilters, TableView, TablesProps } from "@/types";
@@ -43,65 +42,12 @@ export function Tables({ search }: TablesProps) {
 	const [filters, setFilters] = useState<TableFilters>({
 		genre: "Vše",
 		device: "all",
-		onlyWithExamples: false,
 	});
 	const query = queries[searchKey];
 	const rows = tableRows(view.id, query, filters);
 
 	const content = (
 		<>
-			{view.id === "genres" && (
-				<dl className="table-guide">
-					<div>
-						<dt>
-							<BookOpen size={17} aria-hidden="true" />
-							Literární druhy
-						</dt>
-						<dd>
-							<strong>Epika</strong> vypráví příběh, <strong>lyrika</strong> vyjadřuje pocity a{" "}
-							<strong>drama</strong> předvádí děj řečí a jednáním postav. Lyricko-epická díla
-							spojují příběh s prožitky a náladami.
-						</dd>
-					</div>
-					<div>
-						<dt>
-							<AlignLeft size={17} aria-hidden="true" />
-							Literární formy
-						</dt>
-						<dd>
-							<strong>Próza</strong> se člení na věty a odstavce, <strong>poezie</strong> obvykle na
-							verše a sloky. <em>Hamlet</em> je tragédie převážně ve verších, <em>Bílá nemoc</em> je
-							tragédie v próze.
-						</dd>
-					</div>
-				</dl>
-			)}
-			{view.id === "devices" && (
-				<dl className="table-guide">
-					<div>
-						<dt>
-							<Sparkles size={17} aria-hidden="true" />
-							Tropy
-						</dt>
-						<dd>
-							Vytvářejí obrazná pojmenování. V metafoře <em>moře lidí</em> vystihuje slovo{" "}
-							<strong>moře</strong> velikost davu.
-						</dd>
-					</div>
-					<div>
-						<dt>
-							<Repeat2 size={17} aria-hidden="true" />
-							Figury
-						</dt>
-						<dd>
-							Pracují se zvukem a stavbou výpovědi. Anafora opakuje stejný začátek vět, třeba{" "}
-							<em>
-								„<strong>Čekám</strong> ráno. <strong>Čekám</strong> večer.“
-							</em>
-						</dd>
-					</div>
-				</dl>
-			)}
 			<search>
 				<InputGroup>
 					<InputGroupAddon>
@@ -123,28 +69,19 @@ export function Tables({ search }: TablesProps) {
 				</InputGroup>
 			</search>
 			{view.id === "genres" && (
-				<div className="genre-filters">
-					<ToggleGroup
-						aria-label="Literární druh"
-						value={[filters.genre]}
-						onValueChange={([genre]) => {
-							if (genre) setFilters({ ...filters, genre });
-						}}
-					>
-						{genreFilters.map((label) => (
-							<ToggleGroupItem key={label} value={label}>
-								{label}
-							</ToggleGroupItem>
-						))}
-					</ToggleGroup>
-					<label className="check">
-						<Checkbox
-							checked={filters.onlyWithExamples}
-							onCheckedChange={(onlyWithExamples) => setFilters({ ...filters, onlyWithExamples })}
-						/>
-						Pouze žánry s příklady děl
-					</label>
-				</div>
+				<ToggleGroup
+					aria-label="Literární druh"
+					value={[filters.genre]}
+					onValueChange={([genre]) => {
+						if (genre) setFilters({ ...filters, genre });
+					}}
+				>
+					{genreFilters.map((label) => (
+						<ToggleGroupItem key={label} value={label}>
+							{label}
+						</ToggleGroupItem>
+					))}
+				</ToggleGroup>
 			)}
 			{view.id === "devices" && (
 				<ToggleGroup
@@ -175,8 +112,8 @@ export function Tables({ search }: TablesProps) {
 					</TableCaption>
 					<TableHeader className={view.id === "genres" ? "genre-head" : undefined}>
 						<TableRow>
-							{view.headings.map((h) => (
-								<TableHead key={h} scope="col">
+							{view.headings.map((h, index) => (
+								<TableHead key={h} scope="col" aria-sort={index === 0 ? "ascending" : undefined}>
 									{h}
 								</TableHead>
 							))}
@@ -231,14 +168,21 @@ function rowLabel(name: string) {
 	);
 }
 
-function tableRows(view: TableView["id"], query: string, filters: TableFilters) {
-	const term = fold(query.trim());
-	const exactFirst = (a: Genre | LiteraryDevice, b: Genre | LiteraryDevice) =>
-		Number(fold(b.name) === term) - Number(fold(a.name) === term);
+function compareByName(a: Genre | LiteraryDevice, b: Genre | LiteraryDevice) {
+	return a.name.localeCompare(b.name, "cs");
+}
 
+function authorSurname(name: string) {
+	// Borovský je přízvisko podle rodiště.
+	if (name === "Karel Havlíček Borovský") return "Havlíček";
+
+	return name.slice(name.lastIndexOf(" ") + 1);
+}
+
+function tableRows(view: TableView["id"], query: string, filters: TableFilters) {
 	if (view === "devices") {
 		return searchDevices(query, filters.device)
-			.sort(exactFirst)
+			.sort(compareByName)
 			.map((device) => (
 				<TableRow key={device.name}>
 					<TableHead scope="row">{rowLabel(device.name)}</TableHead>
@@ -253,15 +197,14 @@ function tableRows(view: TableView["id"], query: string, filters: TableFilters) 
 	}
 
 	if (view === "genres") {
-		return searchGenres(query, filters.genre, filters.onlyWithExamples)
-			.sort(exactFirst)
+		return searchGenres(query, filters.genre)
+			.sort(compareByName)
 			.map((genre) => (
 				<TableRow key={genre.name}>
 					<TableHead scope="row">{rowLabel(genre.name)}</TableHead>
 					<TableCell>{genre.literaryType}</TableCell>
 					<TableCell>{genre.features}</TableCell>
 					<TableCell>
-						{genre.examples.length === 0 && "—"}
 						{genre.examples.map((title) => {
 							const book = books.find((b) => b.title === title);
 
@@ -278,12 +221,18 @@ function tableRows(view: TableView["id"], query: string, filters: TableFilters) 
 			));
 	}
 
-	const matches = books.filter((b) =>
+	const term = fold(query.trim());
+	const matches = booksByTitle.filter((b) =>
 		fold(b.title + " " + b.author + " " + b.classification.genre).includes(term),
 	);
 
 	if (view === "authors") {
-		const matchingAuthors = authors.filter((name) => matches.some((b) => b.author === name));
+		const matchingAuthors = authors
+			.filter((name) => matches.some((b) => b.author === name))
+			.sort(
+				(a, b) =>
+					authorSurname(a).localeCompare(authorSurname(b), "cs") || a.localeCompare(b, "cs"),
+			);
 
 		return matchingAuthors.map((name) => {
 			const works = books.filter((b) => b.author === name);
@@ -312,7 +261,9 @@ function tableRows(view: TableView["id"], query: string, filters: TableFilters) 
 			<TableCell>{b.author}</TableCell>
 			<TableCell>{b.edition.firstPublicationOrPerformance}</TableCell>
 			<TableCell>{b.classification.literaryType}</TableCell>
-			<TableCell>{b.classification.form}</TableCell>
+			<TableCell>
+				{b.classification.form.charAt(0).toLocaleUpperCase("cs") + b.classification.form.slice(1)}
+			</TableCell>
 			<TableCell>{b.classification.genre}</TableCell>
 		</TableRow>
 	));

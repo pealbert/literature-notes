@@ -9,6 +9,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { nav, notFoundTitle, siteTitle } from "@/constants/navigation";
 import { books, readMarks, readPref, savePref } from "@/lib/books";
 import { matchRoute } from "@/lib/routes";
+import { useFlashcardStars } from "@/lib/starred";
 import type { BookmarkNotice } from "@/types";
 
 import "@/index.css";
@@ -27,6 +28,8 @@ function App() {
 	const [route, setRoute] = useState(currentRoute),
 		[marks, setMarks] = useState(readMarks);
 	const [notice, setNotice] = useState<BookmarkNotice | null>(null);
+	const stars = useFlashcardStars();
+	const savedCount = marks.length + stars.ids.size;
 	const [searchOpen, setSearchOpen] = useState(false);
 	const [searchRevision, setSearchRevision] = useState(0);
 	const [dark, setDark] = useState(() =>
@@ -173,10 +176,10 @@ function App() {
 							>
 								<Icon size={16} />
 								{name}
-								{n === "saved" && marks.length > 0 && (
+								{n === "saved" && savedCount > 0 && (
 									<b>
-										<span className="sr-only">Počet uložených děl: </span>
-										{marks.length}
+										<span className="sr-only">Počet uložených děl a kartiček: </span>
+										{savedCount}
 									</b>
 								)}
 							</a>
@@ -212,11 +215,17 @@ function App() {
 			<main id="main" tabIndex={-1} className="shell" aria-label={title}>
 				<Suspense fallback={<PageSkeleton match={match} />}>
 					{page === "" || page === "saved" ? (
-						<Library key={page} saved={page === "saved"} marks={marks} toggle={toggle} />
+						<Library
+							key={page}
+							saved={page === "saved"}
+							marks={marks}
+							toggle={toggle}
+							stars={stars}
+						/>
 					) : page === "tables" ? (
 						<Tables key={searchRevision + route} search={search} />
 					) : match?.page === "practice" ? (
-						<Practice mode={match.mode} marks={marks} />
+						<Practice mode={match.mode} marks={marks} stars={stars} />
 					) : match?.page === "books" ? (
 						<Reader
 							book={match.book}

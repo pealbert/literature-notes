@@ -13,7 +13,7 @@ function bookMetadata(book: BookRecord): BookRecord {
 	const { id, title, author, category, summary } = book;
 	const { firstPublicationOrPerformance } = book.edition;
 	const { literaryType, form, genre } = book.classification;
-	const { quote, quotePdfPage, question } = book.oralExam;
+	const { question } = book.oralExam;
 
 	return {
 		id,
@@ -23,7 +23,7 @@ function bookMetadata(book: BookRecord): BookRecord {
 		summary,
 		edition: { firstPublicationOrPerformance },
 		classification: { literaryType, form, genre },
-		oralExam: { quote, quotePdfPage, question },
+		oralExam: { question },
 	};
 }
 

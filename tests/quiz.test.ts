@@ -3,13 +3,25 @@ import { describe, expect, it } from "vite-plus/test";
 import { answers } from "@/constants/answers";
 import { devices } from "@/constants/devices";
 import { genres } from "@/constants/genres";
-import { overlappingTerms } from "@/constants/quiz";
+import { topics } from "@/constants/practice";
+import { basicDefinitions, overlappingTerms } from "@/constants/quiz";
 import { books } from "@/lib/books";
 import { flashcards, questions } from "@/lib/quiz";
 
+const definitions = [
+	...basicDefinitions,
+	...devices,
+	...genres.map(({ name, features, examples }) => ({
+		name,
+		description: features,
+		example: examples[0],
+	})),
+];
+const theoryCount = genres.length + devices.length + definitions.length;
+
 describe("počet otázek v rychlém testu", () => {
 	it.each([5, 10, 15, 20] as const)("nabídne %i různých otázek v každém tématu", (length) => {
-		for (const topic of ["all", "books", "genres", "tropes", "figures"] as const) {
+		for (const { id: topic } of topics) {
 			const quiz = questions(books, topic, length);
 
 			expect(quiz).toHaveLength(length);
@@ -17,7 +29,7 @@ describe("počet otázek v rychlém testu", () => {
 		}
 
 		const mixed = questions(books, "all", length);
-		const counts = ["genres", "tropes", "figures"] as const;
+		const counts = ["genres", "tropes", "figures", "definitions"] as const;
 		const sizes = counts.map((topic) => {
 			const names = new Set(flashcards([], topic).map((card) => card.correct));
 			return mixed.filter((q) => names.has(q.correct)).length;
@@ -28,11 +40,12 @@ describe("počet otázek v rychlém testu", () => {
 	});
 
 	it.each([
-		["all", 95],
+		["all", books.length + theoryCount],
+		["definitions", definitions.length],
 		["books", 20],
 		["genres", 34],
-		["tropes", 21],
-		["figures", 20],
+		["tropes", devices.filter((device) => device.group === "trope").length],
+		["figures", devices.filter((device) => device.group !== "trope").length],
 	] as const)("při volbě Všechny pokryje celé téma %s", (topic, total) => {
 		const quiz = questions(books, topic, "all");
 
@@ -49,7 +62,7 @@ describe("počet otázek v rychlém testu", () => {
 
 		expect(questions(pool, "books", 15)).toHaveLength(3);
 		expect(questions(pool, "books", "all")).toHaveLength(3);
-		expect(questions(pool, "all", "all")).toHaveLength(78);
+		expect(questions(pool, "all", "all")).toHaveLength(pool.length + theoryCount);
 		const mixed = questions(pool, "all", 20);
 		expect(mixed).toHaveLength(20);
 		expect(mixed.filter((q) => !q.explanation)).toHaveLength(3);
@@ -57,33 +70,39 @@ describe("počet otázek v rychlém testu", () => {
 });
 
 describe("procvičování všech témat", () => {
-	it("zamíchá každou knihu i každý pojem právě jednou", () => {
+	it("zamíchá každou knihu, ukázku i definici právě jednou", () => {
 		const deck = flashcards(books, "all");
 
-		expect(deck).toHaveLength(95);
+		expect(deck).toHaveLength(books.length + theoryCount);
 		expect(deck.flatMap((card) => card.book?.id ?? []).sort()).toEqual(
 			books.map((book) => book.id).sort(),
 		);
 		expect(
 			deck
-				.filter((card) => !card.book)
+				.filter((card) => !card.book && !card.definitionGroup)
 				.map((card) => card.correct)
 				.sort(),
 		).toEqual([...genres, ...devices].map((entry) => entry.name).sort());
+		expect(
+			deck
+				.filter((card) => card.definitionGroup)
+				.map((card) => card.correct)
+				.sort(),
+		).toEqual(definitions.map((entry) => entry.description).sort());
 	});
 
-	it("v pěti otázkách vystřídá všechna čtyři témata", () => {
+	it("v pěti otázkách vystřídá všech pět témat", () => {
 		const quiz = questions(books, "all");
 
 		expect(quiz).toHaveLength(5);
 		expect(new Set(quiz.map((q) => q.prompt + q.detail)).size).toBe(5);
 		expect(quiz.some((q) => !q.explanation)).toBe(true);
 
-		for (const topic of ["genres", "tropes", "figures"] as const) {
+		for (const topic of ["genres", "tropes", "figures", "definitions"] as const) {
 			const answers = new Set(flashcards([], topic).map((card) => card.correct));
 			const matches = quiz.filter((q) => answers.has(q.correct));
 
-			expect(matches.length).toBeGreaterThan(0);
+			expect(matches).toHaveLength(1);
 			expect(matches.every((q) => q.options.every((option) => answers.has(option)))).toBe(true);
 		}
 
@@ -103,7 +122,102 @@ describe("procvičování všech témat", () => {
 	});
 });
 
+describe("procvičování definic", () => {
+	it("mezi 90 definicemi procvičí všech 34 žánrů s možnostmi z tabulky žánrů", () => {
+		const quiz = questions([], "definitions", "all");
+		const genreQuestions = quiz.filter((question) => question.definitionGroup === "genres");
+		const features = new Set(genres.map((genre) => genre.features));
+
+		expect(quiz).toHaveLength(90);
+		expect(genreQuestions).toHaveLength(34);
+		expect(new Set(genreQuestions.map((q) => q.correct))).toEqual(features);
+		for (const question of genreQuestions) {
+			expect(question.options.every((option) => features.has(option))).toBe(true);
+		}
+	});
+
+	it("zahrnuje všechny rychlé definice i doplněné tropy a figury", () => {
+		const quiz = questions([], "definitions", "all");
+		const terms = quiz.map((q) => q.detail);
+
+		expect(
+			quiz
+				.filter((q) => q.definitionGroup === "basics")
+				.map((q) => q.detail)
+				.sort(),
+		).toEqual(
+			[
+				"Epika",
+				"Lyrika",
+				"Drama",
+				"Lyricko-epické dílo",
+				"Próza",
+				"Poezie",
+				"Tropus",
+				"Figura",
+			].sort(),
+		);
+		expect(terms).toEqual(
+			expect.arrayContaining([
+				"Eufonie",
+				"Kakofonie",
+				"Zvukomalba",
+				"Paronomázie",
+				"Opakování",
+				"Apoziopeze",
+				"Parabola",
+				"Kakofemismus",
+				"Dysfemismus",
+			]),
+		);
+		expect(new Set(terms).size).toBe(terms.length);
+	});
+
+	it("ověří u každého pojmu správnou definici i příklad v testu a na kartičce", () => {
+		const cards = flashcards([], "definitions");
+		const quiz = questions([], "definitions", "all");
+
+		for (const entry of definitions) {
+			const term = entry.name.split(" (")[0];
+			const card = cards.find((item) => item.detail === term);
+			const question = quiz.find((item) => item.detail === term);
+
+			expect(card?.correct).toBe(entry.description);
+			expect(card?.explanation).toContain(entry.name);
+			expect(card?.explanation).toContain(entry.example.replaceAll("**", ""));
+			expect(question).toMatchObject(card!);
+			expect(question?.options).toContain(entry.description);
+		}
+	});
+
+	it("vybírá možnosti ze stejné skupiny a vynechá překrývající se pojmy", () => {
+		const quiz = questions([], "definitions", "all");
+
+		for (const q of quiz) {
+			const alternatives = quiz.filter((item) => item !== q && q.options.includes(item.correct));
+			expect(alternatives).toHaveLength(3);
+			for (const other of alternatives) {
+				expect(other.definitionGroup).toBe(q.definitionGroup);
+				expect(
+					overlappingTerms.some(
+						(group) => group.includes(q.detail) && group.includes(other.detail),
+					),
+				).toBe(false);
+			}
+		}
+	});
+});
+
 describe("procvičování literární teorie", () => {
+	it("používá jednotné číslo tropus a u každého žánru uvede příklad", () => {
+		for (const card of flashcards([], "tropes")) expect(card.prompt).toContain("tropus");
+		for (const card of flashcards([], "genres")) {
+			const genre = genres.find((entry) => entry.name === card.correct)!;
+			expect(card.explanation).toContain(genre.examples[0]);
+			expect(card.explanation).not.toContain("ze školní četby");
+		}
+	});
+
 	it.each([
 		["genres", genres],
 		["tropes", devices.filter((d) => d.group === "trope")],
@@ -153,7 +267,13 @@ describe("procvičování literární teorie", () => {
 	it("zachovává otázky, ukázky a odpovědi jen z vybraných knih", () => {
 		const book = books[0];
 		expect(flashcards([book], "books")).toEqual([
-			{ book, prompt: book.title, detail: book.author, correct: answers[book.id] },
+			{
+				id: "books/" + book.id,
+				book,
+				prompt: book.title,
+				detail: book.author,
+				correct: answers[book.id],
+			},
 		]);
 		expect(questions([], "books")).toEqual([]);
 	});

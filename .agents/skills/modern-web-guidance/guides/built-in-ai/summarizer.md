@@ -116,7 +116,7 @@ responsive UI.
 ```javascript
 const stream = summarizer.summarizeStreaming(longText);
 for await (const chunk of stream) {
-  console.log(chunk);
+	console.log(chunk);
 }
 ```
 

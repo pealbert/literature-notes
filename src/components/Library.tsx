@@ -1,5 +1,5 @@
 import { ArrowUpRight, Bookmark, BookOpen, Flower2, Search, Theater, X } from "lucide-react";
-import { useId, useRef, useState } from "react";
+import { lazy, Suspense, useId, useRef, useState } from "react";
 
 import { SearchStatus } from "@/components/SearchStatus";
 import { Empty, EmptyTitle, EmptyContent } from "@/components/ui/empty";
@@ -9,12 +9,16 @@ import {
 	InputGroupButton,
 	InputGroupInput,
 } from "@/components/ui/input-group";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { actions, coverStyles } from "@/constants/library";
-import { books, authors, bookUrl, fold } from "@/lib/books";
+import { books, booksByTitle, authors, bookUrl, fold } from "@/lib/books";
 import type { CoverProps, LibraryProps } from "@/types";
+
+const QuickDefinitions = lazy(() => import("@/components/QuickDefinitions"));
+const SavedFlashcards = lazy(() => import("@/components/SavedFlashcards"));
 
 function Cover({ b }: CoverProps) {
 	const { Icon, color } = coverStyles[books.indexOf(b) % coverStyles.length];
@@ -62,7 +66,7 @@ function Hero() {
 	);
 }
 
-export function Library({ marks, toggle, saved }: LibraryProps) {
+export function Library({ marks, toggle, saved, stars }: LibraryProps) {
 	const searchId = useId();
 	const searchInput = useRef<HTMLInputElement>(null);
 	const [query, search] = useState(""),
@@ -76,7 +80,7 @@ export function Library({ marks, toggle, saved }: LibraryProps) {
 	const needle = fold(query.trim());
 	const genres = ["Vše", ...new Set(books.map((b) => b.classification.literaryType))];
 
-	const matches = books
+	const matches = booksByTitle
 		.filter(
 			(b) =>
 				(!saved || marks.includes(b.id)) &&
@@ -119,10 +123,18 @@ export function Library({ marks, toggle, saved }: LibraryProps) {
 					</div>
 				</>
 			) : (
-				<header className="page-heading">
-					<h1>K zopakování</h1>
-					<p>Knihy označené záložkou pro další přípravu.</p>
-				</header>
+				<>
+					<header className="page-heading">
+						<h1>K zopakování</h1>
+						<p>Připomeň si základní pojmy a vrať se k označeným kartičkám a uloženým dílům.</p>
+					</header>
+					<Suspense fallback={<Skeleton className="mb-6 h-7 w-48" />}>
+						<QuickDefinitions defaultOpen={!marks.length && !stars.ids.size} />
+					</Suspense>
+					<Suspense fallback={<Skeleton className="mb-6 h-7 w-56" />}>
+						<SavedFlashcards {...stars} />
+					</Suspense>
+				</>
 			)}
 			<section>
 				<div className="catalog-heading">

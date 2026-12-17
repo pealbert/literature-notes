@@ -7,7 +7,7 @@ export const deviceFilters = [
 ] as const;
 
 export const deviceGroups = {
-	trope: "Trop",
+	trope: "Tropus",
 	sound: "Figura zvuková",
 	syntax: "Figura syntaktická",
 	order: "Figura slovosledná a syntaktickovýznamová",
@@ -15,7 +15,7 @@ export const deviceGroups = {
 	thought: "Figura myšlenková, řečnická a hodnotící",
 } as const;
 
-// Členění podle příručky Literatura v kostce, s. 11–13. Dvojice ** vyznačují části příkladu.
+// Základní členění podle příručky Literatura v kostce, s. 11–13. Dvojice ** vyznačují části příkladu.
 export const devices: readonly LiteraryDevice[] = [
 	{
 		name: "Epiteton (básnický přívlastek)",
@@ -149,6 +149,13 @@ export const devices: readonly LiteraryDevice[] = [
 		effect: "Dává najevo podráždění a pohrdání.",
 	},
 	{
+		name: "Kakofemismus",
+		group: "trope",
+		description: "Mluvčí použije zdánlivou nadávku jako něžné oslovení.",
+		example: "„Ty můj **darebáčku**,“ usmála se babička a objala vnuka.",
+		effect: "Laskavý tón a objetí ukazují, že babička má z vnuka radost.",
+	},
+	{
 		name: "Perifráze (opis)",
 		group: "trope",
 		description: "Místo přímého názvu uvádí typické znaky osoby nebo věci.",
@@ -171,11 +178,48 @@ export const devices: readonly LiteraryDevice[] = [
 	},
 
 	{
+		name: "Eufonie (libozvuk)",
+		group: "sound",
+		description: "Hlásky se ve verši nebo větě skládají do libozvučného celku.",
+		example: "**Luna se líně houpala nad údolím.**",
+		effect: "Dlouhé samohlásky a opakované l navozují klid večera.",
+	},
+	{
+		name: "Kakofonie (nelibozvuk)",
+		group: "sound",
+		description: "Záměrné hromadění obtížně vyslovitelných skupin hlásek působí nelibozvučně.",
+		example: "**Skrz změť trnů strhl strážný vězně k zemi.**",
+		effect: "Shluky souhlásek zadrhávají rytmus a podtrhují drsnost výjevu.",
+	},
+	{
+		name: "Zvukomalba (onomatopoie, zvukosled)",
+		group: "sound",
+		description: "Výběr a uspořádání hlásek napodobují skutečný zvuk.",
+		example: "Na plechovou střechu dopadly první kapky. **Ťuk, ťuk, ťuk.**",
+		effect: "Krátké úderné slabiky připomínají zvuk deště na plechu.",
+	},
+	{
+		name: "Paronomázie",
+		group: "sound",
+		description: "Staví vedle sebe podobně znějící slova, často odvozená od stejného základu.",
+		example: "**Snílek** si **vysnil** krásný **sen**.",
+		effect: "Zvuková hra se slovy zdůrazňuje, jak moc je postava ponořená do snění.",
+	},
+	{
 		name: "Aliterace (náslovný rým)",
 		group: "sound",
 		description: "Na začátku blízkých slov se opakuje stejná hláska.",
 		example: "**S**uché **s**eno **s**labě **s**yčí.",
 		effect: "Opakované s napodobuje šustění sena.",
+	},
+	{
+		name: "Opakování (repetice)",
+		group: "sound",
+		description:
+			"Slovo nebo slovní spojení se v textu záměrně vrací. Může se objevit na různých místech.",
+		example:
+			"Ve dveřích stála **máma**. Myslel jsem, že se mi to zdá. Moje **máma** se přece jen vrátila.",
+		effect: "Návrat stejného slova vyjadřuje překvapení a radost ze shledání.",
 	},
 	{
 		name: "Anafora",
@@ -280,7 +324,7 @@ export const devices: readonly LiteraryDevice[] = [
 		effect: "Vypuštění slov „si dala“ zkracuje výpověď.",
 	},
 	{
-		name: "Apoziopeze (nedokončená výpověď)",
+		name: "Apoziopeze (aposiopese, nedokončená výpověď)",
 		group: "ellipsis",
 		description:
 			"Mluvčí přeruší větu, často před tím nejdůležitějším. Přerušení značí pomlčka nebo tři tečky.",
@@ -288,6 +332,13 @@ export const devices: readonly LiteraryDevice[] = [
 		effect: "Nechává hrozbu nevyřčenou a zvyšuje napětí.",
 	},
 
+	{
+		name: "Parabola (podobenství)",
+		group: "thought",
+		description: "Na krátkém příběhu ukazuje obecnou pravdu nebo mravní zásadu.",
+		example: "**Dva sousedé se přeli, komu patří studna. Než se dohodli, oběma uschla úroda.**",
+		effect: "Na osudu sousedů ukazuje, jak může spor o majetek připravit obě strany o užitek.",
+	},
 	{
 		name: "Apostrofa (básnické oslovení)",
 		group: "thought",

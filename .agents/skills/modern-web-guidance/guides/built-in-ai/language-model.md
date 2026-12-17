@@ -203,7 +203,7 @@ By combining structured outputs with robust session management, developers can b
 
 ### Dos and Don'ts
 
-For the full detailed list of dos and don'ts, see https://developer.chrome.com/docs/ai/built-in-ai-dos-donts.md.txt. Below is the gist:
+For the full detailed list of dos and don'ts, see <https://developer.chrome.com/docs/ai/built-in-ai-dos-donts.md.txt>. Below is the gist:
 
 #### Prepare the model at a reasonable time
 

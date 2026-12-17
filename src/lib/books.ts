@@ -51,6 +51,9 @@ export const books: Book[] = catalogue.map((row) => {
 	return { ...data, sections };
 });
 
+export const booksByTitle: readonly Book[] = books.toSorted((a, b) =>
+	a.title.localeCompare(b.title, "cs"),
+);
 export const authors = Array.from(new Set(books.map((b) => b.author)));
 export const bookUrl = (b: Book, section = "") => "/books/" + b.id + (section ? "/" + section : "");
 

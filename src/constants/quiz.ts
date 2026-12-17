@@ -1,5 +1,49 @@
 import type { QuestionFormat } from "@/types";
 
+export const basicDefinitions = [
+	{
+		name: "Epika",
+		description: "Literární druh, v němž vypravěč vypráví příběh.",
+		example: "V Malém princi vypráví pilot o setkání s chlapcem z jiné planety.",
+	},
+	{
+		name: "Lyrika",
+		description: "Literární druh, v němž jsou v popředí pocity, nálady a myšlenky.",
+		example: "V milostné básni může mluvčí vyjádřit stesk po milované osobě.",
+	},
+	{
+		name: "Drama",
+		description: "Literární druh, v němž se děj odvíjí prostřednictvím promluv a jednání postav.",
+		example: "V Bílé nemoci sledujeme střet doktora Galéna s Maršálem přímo v jejich rozhovoru.",
+	},
+	{
+		name: "Lyricko-epické dílo",
+		description: "Dílo, které spojuje vyprávění příběhu s vyjádřením nálad a prožitků.",
+		example: "V Erbenově Polednici se příběh matky a dítěte prolíná s pocitem úzkosti.",
+	},
+	{
+		name: "Próza",
+		description: "Výrazová forma, v níž se text obvykle člení na věty a odstavce.",
+		example: "Čapkova Bílá nemoc je drama psané v próze.",
+	},
+	{
+		name: "Poezie",
+		description: "Výrazová forma, v níž se text obvykle člení na verše a sloky.",
+		example: "Básně v Erbenově Kytici jsou psané ve verších.",
+	},
+	{
+		name: "Tropus",
+		description: "Jazykový prostředek, který přenáší význam slov a vytváří obrazné pojmenování.",
+		example: "V metafoře „moře lidí“ vyjadřuje slovo „moře“ velikost davu.",
+	},
+	{
+		name: "Figura",
+		description: "Jazykový prostředek, který využívá zvuk nebo stavbu výpovědi.",
+		example:
+			"Ve větách „Čekám ráno. Čekám večer.“ se na začátku opakuje stejné slovo. Jde o anaforu.",
+	},
+] as const;
+
 // U jedné ukázky mohou platit obecný pojem i jeho podtyp nebo příbuzný prostředek.
 export const overlappingTerms = [
 	["Novela", "Romaneto", "Povídka"],
@@ -26,7 +70,11 @@ export const overlappingTerms = [
 	["Eufemismus", "Perifráze", "Metafora", "Klasická metafora"],
 	["Litotes", "Ironie"],
 	["Ironie", "Sarkasmus"],
+	["Kakofemismus", "Dysfemismus", "Ironie"],
 	["Kontrast", "Oxymóron"],
+	["Eufonie", "Kakofonie", "Zvukomalba", "Paronomázie", "Aliterace"],
+	["Opakování", "Anafora", "Epifora", "Epanastrofa", "Epizeuxis", "Polysyndeton", "Paralelismus"],
+	["Zvukomalba", "Opakování", "Epizeuxis"],
 	["Inverze", "Anastrofa"],
 	["Gradace", "Klimax", "Antiklimax"],
 	["Asyndeton", "Klimax", "Antiklimax", "Gradace", "Epizeuxis", "Antiteze"],

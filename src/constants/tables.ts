@@ -1,17 +1,10 @@
 export const tableViews = [
 	{
-		id: "genres",
-		label: "Žánry",
-		genitive: "žánrů",
-		caption: "Literární žánry, jejich znaky a příklady děl",
-		headings: ["Žánr", "Literární druh", "Charakteristické znaky", "Příklady děl"],
-	},
-	{
-		id: "devices",
-		label: "Tropy a figury",
-		genitive: "tropů a figur",
-		caption: "Tropy a figury, jejich charakteristika, příklady a funkce v textu",
-		headings: ["Prostředek", "Zařazení", "Charakteristika", "Příklad", "Funkce v textu"],
+		id: "authors",
+		label: "Autoři",
+		genitive: "autorů",
+		caption: "Autoři seřazení podle příjmení, jejich život a tvorba",
+		headings: ["Autor", "Život a tvorba", "Díla v knihovně"],
 	},
 	{
 		id: "books",
@@ -23,16 +16,23 @@ export const tableViews = [
 			"Autor",
 			"První vydání nebo uvedení",
 			"Literární druh",
-			"Literární forma",
+			"Výrazová forma",
 			"Žánr",
 		],
 	},
 	{
-		id: "authors",
-		label: "Autoři",
-		genitive: "autorů",
-		caption: "Autoři, jejich život a tvorba",
-		headings: ["Autor", "Život a tvorba", "Díla v knihovně"],
+		id: "devices",
+		label: "Tropy a figury",
+		genitive: "tropů a figur",
+		caption: "Tropy a figury, jejich charakteristika, příklady a funkce v textu",
+		headings: ["Prostředek", "Zařazení", "Charakteristika", "Příklad", "Funkce v textu"],
+	},
+	{
+		id: "genres",
+		label: "Žánry",
+		genitive: "žánrů",
+		caption: "Literární žánry, jejich znaky a příklady děl",
+		headings: ["Žánr", "Literární druh", "Charakteristické znaky", "Příklady děl"],
 	},
 ] as const;
 

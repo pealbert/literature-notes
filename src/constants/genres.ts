@@ -13,14 +13,14 @@ export const genreGroups = {
 export const genreFilters = ["Vše", ...new Set(Object.values(genreGroups))] as const;
 
 // Členění podle příručky Literatura v kostce, s. 9–11.
-// Příklady pouze ze Skolni-seznam-2027.docx. Prázdné pole znamená, že nemáme vhodný titul.
+// Žánry bez příkladu ze školního seznamu doplňují známá díla a lidová slovesnost.
 export const genres: readonly Genre[] = [
 	{
 		name: "Anekdota",
 		clue: "Učitel se ptá, proč žák přišel pozdě. Žák odpoví: „Před školou je přece značka Zpomal!“",
 		literaryType: "Malá epika",
 		features: "Krátká humorná příhoda. Nečekaná pointa často zesměšní lidskou vlastnost.",
-		examples: [],
+		examples: ["Vtipy o Pepíčkovi"],
 	},
 	{
 		name: "Bajka",
@@ -34,7 +34,7 @@ export const genres: readonly Genre[] = [
 		clue: "„Nemá nohy, přesto běží. Nemá ústa, přesto šumí. Co je to?“",
 		literaryType: "Malá epika",
 		features: "Nepřímo popisuje věc nebo jev. Posluchač má podle nápovědy uhodnout řešení.",
-		examples: [],
+		examples: ["Čtyři rohy, žádné nohy… (peřina)"],
 	},
 
 	{
@@ -50,14 +50,14 @@ export const genres: readonly Genre[] = [
 		clue: "Vypravěč líčí život světce, jeho mučednickou smrt i zázraky u jeho hrobu.",
 		literaryType: "Střední epika",
 		features: "Vypráví o životě, zázracích a často i mučednické smrti světce.",
-		examples: [],
+		examples: ["Legenda o svaté Kateřině"],
 	},
 	{
 		name: "Evangelium",
 		clue: "Novozákonní text vypráví o Ježíšových skutcích, podobenstvích, smrti a vzkříšení.",
 		literaryType: "Střední epika",
 		features: "Líčí život a učení Ježíše Krista, jeho smrt a zmrtvýchvstání.",
-		examples: [],
+		examples: ["Evangelium podle Matouše"],
 	},
 	{
 		name: "Apokryf",
@@ -65,7 +65,7 @@ export const genres: readonly Genre[] = [
 		literaryType: "Střední epika",
 		features:
 			"Původně náboženský spis mimo biblický kánon. V literatuře podává známý příběh z nového, často ironického pohledu.",
-		examples: [],
+		examples: ["Kniha apokryfů (Karel Čapek)"],
 	},
 	{
 		name: "Pověst",
@@ -89,14 +89,14 @@ export const genres: readonly Genre[] = [
 		literaryType: "Střední epika",
 		features:
 			"Ruská hrdinská píseň oslavuje činy bohatýra, který brání svou zemi nebo napravuje křivdy.",
-		examples: [],
+		examples: ["Ilja Muromec a Slavík loupežník"],
 	},
 	{
 		name: "Hrdinský zpěv (junácký zpěv)",
 		clue: "Jihoslovanský pěvec opěvuje statečnost kralevice Marka v souboji se silnějším protivníkem.",
 		literaryType: "Střední epika",
 		features: "Zejména u jižních Slovanů opěvuje statečnost hrdinů v bojích a osobních střetech.",
-		examples: [],
+		examples: ["Kralevič Marko a loupežník Musa"],
 	},
 	{
 		name: "Povídka",
@@ -150,7 +150,7 @@ export const genres: readonly Genre[] = [
 		literaryType: "Velká epika",
 		features:
 			"Zachycuje události v časovém pořadí, často jako souvislé vyprávění o dějinách země či obce.",
-		examples: [],
+		examples: ["Kosmova kronika česká"],
 	},
 	{
 		name: "Letopisy (anály)",
@@ -158,7 +158,7 @@ export const genres: readonly Genre[] = [
 		literaryType: "Velká epika",
 		features:
 			"Stručné záznamy řazené podle jednotlivých let. Každý zápis uvádí, co se v daném roce stalo.",
-		examples: [],
+		examples: ["Staré letopisy české"],
 	},
 
 	{
@@ -173,14 +173,14 @@ export const genres: readonly Genre[] = [
 		clue: "Básník slavnostním tónem oslavuje svobodu a obrací se k ní s obdivem.",
 		literaryType: "Lyrika",
 		features: "Slavnostním tónem vyjadřuje obdiv k člověku, myšlence, vlasti nebo přírodě.",
-		examples: [],
+		examples: ["Óda na radost (Friedrich Schiller)"],
 	},
 	{
 		name: "Elegie (žalozpěv)",
 		clue: "Básník vzpomíná na ztracený domov. Celou básní prostupuje teskná nálada a lítost.",
 		literaryType: "Lyrika",
 		features: "Vyjadřuje smutek, stesk nebo lítost nad ztrátou blízkého člověka či domova.",
-		examples: [],
+		examples: ["Elegie (Jiří Orten)"],
 	},
 	{
 		name: "Epitaf",
@@ -188,7 +188,7 @@ export const genres: readonly Genre[] = [
 		literaryType: "Lyrika",
 		features:
 			"Krátký náhrobní nápis ve verších nebo próze. Připomíná zemřelého nebo oslovuje živé.",
-		examples: [],
+		examples: ["Epitaf (Jiří Wolker)"],
 	},
 	{
 		name: "Satira",
@@ -258,7 +258,7 @@ export const genres: readonly Genre[] = [
 		literaryType: "Drama",
 		features:
 			"Spojuje vážné a komické prvky. Konflikty vyrůstají z povah postav, jejich vztahů a společenských poměrů.",
-		examples: [],
+		examples: ["Nora (Henrik Ibsen)"],
 	},
 
 	{
@@ -267,7 +267,7 @@ export const genres: readonly Genre[] = [
 		literaryType: "Literatura faktu a publicistika",
 		features:
 			"Zachycuje skutečnou událost očima svědka. Ověřitelná fakta doplňuje osobními dojmy a živými popisy.",
-		examples: [],
+		examples: ["Reportáž, psaná na oprátce (Julius Fučík)"],
 	},
 	{
 		name: "Fejeton",
@@ -275,7 +275,7 @@ export const genres: readonly Genre[] = [
 		literaryType: "Literatura faktu a publicistika",
 		features:
 			"Krátký publicistický text, který s vtipem a nadhledem komentuje běžnou situaci nebo aktuální téma.",
-		examples: [],
+		examples: ["Kam s ním? (Jan Neruda)"],
 	},
 	{
 		name: "Esej",
@@ -283,6 +283,6 @@ export const genres: readonly Genre[] = [
 		literaryType: "Literatura faktu a publicistika",
 		features:
 			"Autor osobitě rozvíjí úvahu o odborné, kulturní či společenské otázce. Spojuje argumenty s působivým jazykem.",
-		examples: [],
+		examples: ["Bojové meditace (F. X. Šalda)"],
 	},
 ];

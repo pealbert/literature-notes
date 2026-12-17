@@ -102,7 +102,7 @@ console.log(result);
 ```javascript
 const stream = translator.translateStreaming(longText);
 for await (const chunk of stream) {
-  console.log(chunk);
+	console.log(chunk);
 }
 ```
 

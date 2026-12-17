@@ -2,8 +2,8 @@ import { answers } from "@/constants/answers";
 import { devices } from "@/constants/devices";
 import { genres } from "@/constants/genres";
 import { quizLengths, singleTopics } from "@/constants/practice";
-import { overlappingTerms, questionFormats } from "@/constants/quiz";
-import { books, shuffle } from "@/lib/books";
+import { basicDefinitions, overlappingTerms, questionFormats } from "@/constants/quiz";
+import { books, shuffle, slug } from "@/lib/books";
 import type {
 	Book,
 	Flashcard,
@@ -14,9 +14,28 @@ import type {
 	StudyCard,
 } from "@/types";
 
+function definitionCard(
+	name: string,
+	description: string,
+	example: string,
+	definitionGroup: NonNullable<StudyCard["definitionGroup"]>,
+): Flashcard {
+	const term = name.split(" (")[0];
+
+	return {
+		id: "definitions/" + slug(term),
+		prompt: "Co znamená tento pojem?",
+		detail: term,
+		correct: description,
+		explanation: name + " – " + example.replaceAll("**", ""),
+		definitionGroup,
+	};
+}
+
 function topicCards(pool: readonly Book[], topic: SingleTopic): Flashcard[] {
 	if (topic === "books") {
 		return pool.map((book) => ({
+			id: "books/" + book.id,
 			book,
 			prompt: book.title,
 			detail: book.author,
@@ -26,13 +45,26 @@ function topicCards(pool: readonly Book[], topic: SingleTopic): Flashcard[] {
 
 	if (topic === "genres") {
 		return genres.map((genre) => ({
+			id: "genres/" + slug(genre.name.split(" (")[0]),
 			prompt: "Který žánr nejlépe odpovídá popisu?",
 			detail: genre.clue,
 			correct: genre.name,
-			explanation:
-				genre.features +
-				(genre.examples.length ? " Příklad ze školní četby: " + genre.examples[0] + "." : ""),
+			explanation: genre.features + " Příklad: " + genre.examples[0],
 		}));
+	}
+
+	if (topic === "definitions") {
+		return [
+			...basicDefinitions.map(({ name, description, example }) =>
+				definitionCard(name, description, example, "basics"),
+			),
+			...genres.map(({ name, features, examples }) =>
+				definitionCard(name, features, examples[0], "genres"),
+			),
+			...devices.map(({ name, description, example, group }) =>
+				definitionCard(name, description, example, group === "trope" ? "tropes" : "figures"),
+			),
+		];
 	}
 
 	const tropes = topic === "tropes";
@@ -40,7 +72,8 @@ function topicCards(pool: readonly Book[], topic: SingleTopic): Flashcard[] {
 	return devices
 		.filter((device) => (device.group === "trope") === tropes)
 		.map((device) => ({
-			prompt: tropes ? "Který trop poznáš v ukázce?" : "Kterou figuru poznáš v ukázce?",
+			id: topic + "/" + slug(device.name.split(" (")[0]),
+			prompt: tropes ? "Který tropus poznáš v ukázce?" : "Kterou figuru poznáš v ukázce?",
 			detail: device.example,
 			correct: device.name,
 			explanation: device.description + " " + device.effect,
@@ -53,12 +86,28 @@ export function flashcards(pool: readonly Book[], topic: PracticeTopic): Flashca
 	return shuffle(selected.flatMap((id) => topicCards(pool, id)));
 }
 
+export function savedFlashcards(ids: ReadonlySet<string>): Flashcard[] {
+	const cards = singleTopics.flatMap((topic) => topicCards(books, topic));
+	const byId = new Map(cards.map((card) => [card.id, card]));
+
+	return [...ids].reverse().flatMap((id) => byId.get(id) ?? []);
+}
+
+function theoryTerm(card: StudyCard) {
+	return card.definitionGroup ? card.detail : card.correct.split(" (")[0];
+}
+
 function theoryOptions(card: StudyCard, cards: readonly StudyCard[]) {
-	const term = card.correct.split(" (")[0];
+	const term = theoryTerm(card);
 	const excluded = new Set(overlappingTerms.filter((group) => group.includes(term)).flat());
 	const alternatives = cards
-		.map((other) => other.correct)
-		.filter((name) => name !== card.correct && !excluded.has(name.split(" (")[0]));
+		.filter(
+			(other) =>
+				other.definitionGroup === card.definitionGroup &&
+				other.correct !== card.correct &&
+				!excluded.has(theoryTerm(other)),
+		)
+		.map((other) => other.correct);
 
 	return shuffle([card.correct, ...shuffle(alternatives).slice(0, 3)]);
 }

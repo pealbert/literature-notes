@@ -970,12 +970,195 @@
 		}
 	}
 
-	.answer,
-	blockquote {
-		@apply mx-0 my-4.5 rounded-lg bg-muted px-5 py-3.75;
+	.flashcards {
+		@apply max-w-205;
+
+		.track {
+			@apply mt-4 mb-0 overflow-hidden rounded-full bg-border;
+		}
 	}
 
-	.answer,
+	.saved-cards {
+		@apply grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3;
+
+		.card-stage {
+			@apply min-w-0;
+
+			&::before {
+				@apply hidden;
+			}
+		}
+
+		.flashcard,
+		.card-turn {
+			@apply h-full;
+		}
+
+		.card-side {
+			@apply min-h-60 rounded-xl px-5 pt-15 pb-12;
+
+			.eyebrow {
+				@apply left-4;
+			}
+		}
+
+		.card-caption,
+		.card-notes {
+			@apply text-sm;
+		}
+
+		.card-main {
+			@apply text-base;
+		}
+
+		.card-flip-hint {
+			@apply bottom-4;
+		}
+	}
+
+	.card-stage {
+		@apply relative isolate;
+
+		&::before {
+			@apply absolute inset-x-3 top-6 -bottom-1.5 -z-1 rounded-2xl border border-border bg-muted content-[''];
+		}
+	}
+
+	.flashcard {
+		@apply relative block w-full touch-pan-y touch-pinch-zoom rounded-2xl text-center select-none perspective-distant;
+
+		&:hover .card-flip-hint {
+			@apply text-primary;
+		}
+	}
+
+	.card-turn {
+		@apply grid rounded-2xl transform-3d;
+
+		@media (prefers-reduced-motion: no-preference) {
+			@apply transition-transform duration-300 ease-in-out;
+		}
+
+		&[data-flipped="true"] {
+			transform: rotateX(180deg);
+		}
+	}
+
+	.card-side {
+		@apply relative col-start-1 row-start-1 flex min-w-0 items-center justify-center rounded-2xl border border-border bg-background px-12 py-18 backface-hidden;
+		min-height: clamp(18rem, 40svh, 24rem);
+		box-shadow: var(--shadow);
+
+		.eyebrow {
+			@apply absolute top-5 left-6;
+		}
+
+		@media (max-width: 600px) {
+			@apply px-5 py-15;
+
+			.eyebrow {
+				@apply left-4;
+			}
+		}
+	}
+
+	.card-back {
+		@apply border-primary/40;
+		transform: rotateX(180deg);
+	}
+
+	.card-content {
+		@apply flex max-w-2xl flex-col items-center gap-3 text-balance;
+		overflow-wrap: anywhere;
+	}
+
+	.card-caption,
+	.card-notes {
+		@apply text-sm leading-relaxed text-muted-foreground sm:text-base;
+	}
+
+	.card-main {
+		@apply text-xl leading-snug font-semibold tracking-tight sm:text-2xl;
+	}
+
+	.card-flip-hint {
+		@apply pointer-events-none absolute inset-x-0 bottom-5 flex items-center justify-center gap-2 text-xs font-medium text-muted-foreground;
+	}
+
+	.card-tools {
+		@apply absolute top-2.5 right-3 flex items-center gap-1 text-muted-foreground;
+
+		a {
+			@apply flex h-9 items-center gap-1.5 rounded-lg px-2 text-xs font-medium;
+		}
+
+		a:hover,
+		button:hover,
+		button[aria-pressed="true"] {
+			@apply bg-muted text-primary;
+		}
+	}
+
+	.card-controls {
+		@apply mt-7 grid grid-cols-[1fr_auto_1fr] items-center gap-2;
+
+		> button {
+			@apply text-muted-foreground;
+
+			&:first-child {
+				@apply justify-self-start;
+			}
+
+			&:last-child {
+				@apply justify-self-end;
+			}
+
+			&[aria-pressed="true"] {
+				@apply bg-muted text-primary;
+			}
+
+			span {
+				@media (max-width: 600px) {
+					@apply hidden;
+				}
+			}
+		}
+	}
+
+	.card-navigation {
+		@apply flex items-center gap-2 sm:gap-4;
+
+		> span {
+			@apply min-w-17 text-center text-sm font-semibold tabular-nums;
+		}
+	}
+
+	.card-shortcuts {
+		@apply mt-5 flex items-center justify-center gap-5 text-xs text-muted-foreground;
+
+		span {
+			@apply flex items-center gap-1.5;
+		}
+
+		kbd {
+			@apply rounded-md border border-border bg-background px-1.5 py-0.5 font-sans;
+		}
+
+		.swipe-hint {
+			@apply hidden;
+		}
+
+		@media (pointer: coarse) {
+			span {
+				@apply hidden;
+			}
+
+			.swipe-hint {
+				@apply block;
+			}
+		}
+	}
+
 	.reader,
 	.data-table,
 	.empty {
@@ -985,7 +1168,7 @@
 	}
 
 	blockquote {
-		@apply border-l-3 border-l-primary;
+		@apply mx-0 my-4.5 rounded-lg border-l-3 border-l-primary bg-muted px-5 py-3.75;
 
 		small {
 			@apply mt-2 block text-muted-foreground;
@@ -1080,8 +1263,8 @@
 		}
 	}
 
-	.table-guide {
-		@apply mb-6 grid grid-cols-2 gap-6 text-sm;
+	.quick-definitions {
+		@apply mt-3.5 grid grid-cols-2 gap-6 text-sm;
 
 		@media (max-width: 700px) {
 			@apply grid-cols-1 gap-3 text-[13px];
@@ -1105,18 +1288,6 @@
 
 		strong {
 			@apply font-semibold text-foreground;
-		}
-	}
-
-	.genre-filters {
-		@apply mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2;
-
-		.filterbar {
-			@apply m-0;
-		}
-
-		.check {
-			@apply m-0 min-h-8 cursor-pointer text-[13px];
 		}
 	}
 

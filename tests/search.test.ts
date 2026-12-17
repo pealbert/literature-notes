@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
+import { devices } from "@/constants/devices";
+import { tableViews } from "@/constants/tables";
 import { biographies } from "@/lib/biographies";
 import { authors } from "@/lib/books";
 import { searchDevices } from "@/lib/devices";
@@ -8,6 +10,12 @@ import { matchRoute } from "@/lib/routes";
 import { searchGroups, searchScore, searchResults } from "@/lib/search";
 
 describe("hledání na webu", () => {
+	it("řadí tabulky podle české abecedy a najde prostředek i pod druhým názvem", () => {
+		const labels = tableViews.map((view) => view.label);
+		expect(labels).toEqual([...labels].sort((a, b) => a.localeCompare(b, "cs")));
+		expect(searchResults("aposiopese")[0].items[0].name).toContain("Apoziopeze");
+	});
+
 	it("najde pro každého autora životopis v tabulkách", () => {
 		expect([...biographies.keys()]).toEqual(authors);
 		for (const text of biographies.values()) expect(text.trim()).not.toBe("");
@@ -24,7 +32,7 @@ describe("hledání na webu", () => {
 	});
 
 	it("odkazuje na existující knihy a odpovídající položky tabulek", () => {
-		expect(searchGroups.map((group) => group.items.length)).toEqual([20, 18, 34, 41]);
+		expect(searchGroups.map((group) => group.items.length)).toEqual([20, 18, 34, devices.length]);
 		const items = searchGroups.flatMap((group) => group.items);
 		expect(new Set(items.map((item) => item.href)).size).toBe(items.length);
 		for (const { name, href } of items) {

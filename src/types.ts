@@ -21,8 +21,6 @@ interface BookClassification {
 }
 
 interface OralExam {
-	quote: string;
-	quotePdfPage: number;
 	question: string;
 }
 
@@ -56,7 +54,7 @@ export interface Genre {
 	clue: string;
 	literaryType: keyof typeof genreGroups;
 	features: string;
-	examples: readonly string[];
+	examples: readonly [string, ...string[]];
 }
 
 export type DeviceFilter = (typeof deviceFilters)[number]["id"];
@@ -64,7 +62,10 @@ export type DeviceFilter = (typeof deviceFilters)[number]["id"];
 export interface TableFilters {
 	genre: GenreFilter;
 	device: DeviceFilter;
-	onlyWithExamples: boolean;
+}
+
+export interface QuickDefinitionsProps {
+	defaultOpen: boolean;
 }
 
 export interface LiteraryDevice {
@@ -75,9 +76,9 @@ export interface LiteraryDevice {
 	effect: string;
 }
 
-export type Mode = "quiz" | "flashcards" | "oral-exam";
+export type Mode = "quiz" | "flashcards";
 
-export type PracticeTopic = "all" | "books" | "genres" | "tropes" | "figures";
+export type PracticeTopic = "all" | "books" | "genres" | "tropes" | "figures" | "definitions";
 export type SingleTopic = Exclude<PracticeTopic, "all">;
 export type QuizLength = (typeof quizLengths)[number];
 
@@ -122,10 +123,27 @@ export interface StudyCard {
 	detail: string;
 	correct: string;
 	explanation?: string;
+	definitionGroup?: "basics" | "genres" | "tropes" | "figures";
 }
 
 export interface Flashcard extends StudyCard {
+	id: string;
 	book?: Book;
+}
+
+export interface FlashcardStars {
+	ids: ReadonlySet<string>;
+	toggle: (id: string) => void;
+}
+
+export interface FlashcardStageProps {
+	card: Flashcard;
+	flipped: boolean;
+	starred: boolean;
+	onFlip: () => void;
+	onToggleStar: () => void;
+	onSwipe?: (direction: -1 | 1) => void;
+	ref?: React.Ref<HTMLButtonElement>;
 }
 
 export interface QuizQuestion extends StudyCard {
@@ -143,6 +161,7 @@ export interface PageSkeletonProps {
 export interface PracticeProps {
 	mode: Mode;
 	marks: readonly string[];
+	stars: FlashcardStars;
 }
 
 export interface BookmarkNotice {
@@ -166,11 +185,17 @@ export interface TablesProps {
 	search: string;
 }
 
-export interface SessionProps {
-	mode: Mode;
+export interface StudySessionProps {
 	topic: PracticeTopic;
-	quizLength: QuizLength;
 	pool: readonly Book[];
+}
+
+export interface FlashcardsProps extends StudySessionProps {
+	stars: FlashcardStars;
+}
+
+export interface QuizSessionProps extends StudySessionProps {
+	quizLength: QuizLength;
 	onProgress: (started: boolean) => void;
 	onRestart: (action: () => void) => void;
 }
@@ -183,6 +208,7 @@ export interface LibraryProps {
 	marks: readonly string[];
 	toggle: (id: string) => void;
 	saved: boolean;
+	stars: FlashcardStars;
 }
 
 export interface BodyProps {

@@ -8,11 +8,21 @@ describe("tabulka tropů a figur", () => {
 		const tropes = searchDevices("", "tropes");
 		const figures = searchDevices("", "figures");
 
-		expect(tropes).toHaveLength(21);
-		expect(figures).toHaveLength(20);
+		expect(tropes).toHaveLength(22);
+		expect(figures).toHaveLength(26);
 		expect(new Set(figures.map((d) => d.group)).size).toBe(5);
 		expect([...tropes, ...figures]).toEqual(searchDevices("  ", "all"));
-		expect(new Set(devices.map((d) => d.name)).size).toBe(41);
+		expect(new Set(devices.map((d) => d.name)).size).toBe(devices.length);
+	});
+
+	it("vyhledá alternativní názvy bez duplicit a zachová zařazení podle příručky", () => {
+		expect(searchDevices("aposiopese", "figures")).toHaveLength(1);
+		expect(searchDevices("aposiopese")).toEqual(searchDevices("apoziopeze"));
+		expect(searchDevices("zvukosled", "figures")).toHaveLength(1);
+		expect(searchDevices("onomatopoie")).toEqual(searchDevices("zvukosled"));
+		expect(searchDevices("repetice", "figures")).toHaveLength(1);
+		expect(searchDevices("dysfemismus", "tropes")).toHaveLength(1);
+		expect(searchDevices("Tropus")).toEqual(searchDevices("", "tropes"));
 	});
 
 	it("u každého příkladu zvýrazňuje alespoň jednu část a popisuje její účinek", () => {
@@ -29,6 +39,11 @@ describe("tabulka tropů a figur", () => {
 	it.each([
 		["  ZOSOBNENI ", "Personifikace (zosobnění)"],
 		["figura zvukova", "Anafora"],
+		["libozvuk", "Eufonie (libozvuk)"],
+		["nelibozvuk", "Kakofonie (nelibozvuk)"],
+		["paronomazie", "Paronomázie"],
+		["podobenstvi", "Parabola (podobenství)"],
+		["darebacku", "Kakofemismus"],
 		["vecne souvislosti", "Metonymie"],
 		["ctu capka", "Metonymie"],
 		["zrychluje tempo", "Asyndeton (bezespoječné spojení)"],

@@ -1,6 +1,7 @@
-import { ArrowRight, Check, Shuffle, RotateCcw } from "lucide-react";
+import { ArrowRight, Check, RotateCcw } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 
+import { Flashcards } from "@/components/Flashcards";
 import { MarkedExample } from "@/components/MarkedExample";
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import {
@@ -18,20 +19,19 @@ import { Progress } from "@/components/ui/progress";
 import { Slider } from "@/components/ui/slider";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { modes, quizLengths, topics } from "@/constants/practice";
-import { books, bookUrl } from "@/lib/books";
-import { flashcards, questions } from "@/lib/quiz";
-import type { PracticeProps, PracticeTopic, QuizLength, SessionProps } from "@/types";
+import { books } from "@/lib/books";
+import { questions } from "@/lib/quiz";
+import type { PracticeProps, PracticeTopic, QuizLength, QuizSessionProps } from "@/types";
 
-export function Practice({ mode, marks }: PracticeProps) {
+export function Practice({ mode, marks, stars }: PracticeProps) {
 	const onlyId = useId();
 	const lengthId = useId();
 	const [only, setOnly] = useState(false);
-	const [selectedTopic, setTopic] = useState<PracticeTopic>("all");
+	const [topic, setTopic] = useState<PracticeTopic>("all");
 	const [selectedLength, setLength] = useState<QuizLength>(quizLengths[0]);
 	const [previewIndex, setPreviewIndex] = useState<number | null>(null);
 	const [started, setStarted] = useState(false);
 	const [pending, setPending] = useState<(() => void) | null>(null);
-	const topic = mode === "oral-exam" ? "books" : selectedTopic;
 	const pool = topic === "books" && only ? books.filter((b) => marks.includes(b.id)) : books;
 	const lengths = quizLengths.filter(
 		(length) => topic !== "books" || length === "all" || length <= pool.length,
@@ -51,7 +51,7 @@ export function Practice({ mode, marks }: PracticeProps) {
 		<>
 			<header className="page-heading">
 				<h1>Procvičování</h1>
-				<p>Procvič si četbu a literární teorii nebo si vyzkoušej odpověď nahlas.</p>
+				<p>Ověř si znalosti v testu nebo si zopakuj četbu a literární teorii na kartičkách.</p>
 			</header>
 			<nav className="tabs" aria-label="Způsob procvičování">
 				{modes.map((m) => (
@@ -65,49 +65,47 @@ export function Practice({ mode, marks }: PracticeProps) {
 					</a>
 				))}
 			</nav>
-			{mode !== "oral-exam" && (
-				<div className="practice-controls">
-					<ToggleGroup
-						aria-label="Téma procvičování"
-						value={[topic]}
-						onValueChange={([next]) => {
-							if (next && next !== topic) requestRestart(() => setTopic(next));
-						}}
-					>
-						{topics.map(({ id, label }) => (
-							<ToggleGroupItem key={id} value={id}>
-								{label}
-							</ToggleGroupItem>
-						))}
-					</ToggleGroup>
-					{mode === "quiz" && (
-						<div className="quiz-length">
-							<span id={lengthId}>Počet otázek</span>
-							<Slider
-								aria-labelledby={lengthId}
-								aria-valuetext={lengthLabel}
-								aria-describedby={lengthId + "-value"}
-								min={0}
-								max={Math.max(1, lastIndex)}
-								value={previewIndex ?? lengthIndex}
-								disabled={lastIndex === 0}
-								onValueChange={setPreviewIndex}
-								onValueCommitted={(index) => {
-									setPreviewIndex(null);
-									if (index !== lengthIndex) requestRestart(() => setLength(lengths[index]));
-								}}
-							>
-								<span className="slider-marks" aria-hidden="true">
-									{lengths.map((length) => (
-										<span key={length} />
-									))}
-								</span>
-							</Slider>
-							<output id={lengthId + "-value"}>{lengthLabel}</output>
-						</div>
-					)}
-				</div>
-			)}
+			<div className="practice-controls">
+				<ToggleGroup
+					aria-label="Téma procvičování"
+					value={[topic]}
+					onValueChange={([next]) => {
+						if (next && next !== topic) requestRestart(() => setTopic(next));
+					}}
+				>
+					{topics.map(({ id, label }) => (
+						<ToggleGroupItem key={id} value={id}>
+							{label}
+						</ToggleGroupItem>
+					))}
+				</ToggleGroup>
+				{mode === "quiz" && (
+					<div className="quiz-length">
+						<span id={lengthId}>Počet otázek</span>
+						<Slider
+							aria-labelledby={lengthId}
+							aria-valuetext={lengthLabel}
+							aria-describedby={lengthId + "-value"}
+							min={0}
+							max={Math.max(1, lastIndex)}
+							value={previewIndex ?? lengthIndex}
+							disabled={lastIndex === 0}
+							onValueChange={setPreviewIndex}
+							onValueCommitted={(index) => {
+								setPreviewIndex(null);
+								if (index !== lengthIndex) requestRestart(() => setLength(lengths[index]));
+							}}
+						>
+							<span className="slider-marks" aria-hidden="true">
+								{lengths.map((length) => (
+									<span key={length} />
+								))}
+							</span>
+						</Slider>
+						<output id={lengthId + "-value"}>{lengthLabel}</output>
+					</div>
+				)}
+			</div>
 			{topic === "books" && (
 				<label className="check" htmlFor={onlyId}>
 					<Checkbox
@@ -118,17 +116,7 @@ export function Practice({ mode, marks }: PracticeProps) {
 					Pouze knihy k zopakování ({marks.length})
 				</label>
 			)}
-			{topic !== "books" || pool.length ? (
-				<Session
-					key={[mode, topic, only, pool.length, quizLength].join("-")}
-					mode={mode}
-					topic={topic}
-					quizLength={quizLength}
-					pool={pool}
-					onProgress={setStarted}
-					onRestart={requestRestart}
-				/>
-			) : (
+			{topic === "books" && !pool.length ? (
 				<Empty>
 					<EmptyTitle>
 						<h2>Zatím tu nejsou žádné knihy.</h2>
@@ -137,6 +125,22 @@ export function Practice({ mode, marks }: PracticeProps) {
 						<a href="/">Označit knihy v knihovně →</a>
 					</EmptyContent>
 				</Empty>
+			) : mode === "flashcards" ? (
+				<Flashcards
+					key={[topic, only, pool.length].join("-")}
+					topic={topic}
+					pool={pool}
+					stars={stars}
+				/>
+			) : (
+				<QuizSession
+					key={[topic, only, pool.length, quizLength].join("-")}
+					topic={topic}
+					quizLength={quizLength}
+					pool={pool}
+					onProgress={setStarted}
+					onRestart={requestRestart}
+				/>
 			)}
 			<AlertDialog
 				open={pending !== null}
@@ -166,27 +170,23 @@ export function Practice({ mode, marks }: PracticeProps) {
 	);
 }
 
-function Session({ mode, topic, quizLength, pool, onProgress, onRestart }: SessionProps) {
+function QuizSession({ topic, quizLength, pool, onProgress, onRestart }: QuizSessionProps) {
 	const progressId = useId();
 	const promptId = useId();
 	const detailId = useId();
 	const feedbackId = useId();
 	const heading = useRef<HTMLHeadingElement>(null);
-	const answer = useRef<HTMLDivElement>(null);
 	const continueButton = useRef<HTMLButtonElement>(null);
 	const previousIndex = useRef(0);
 
-	const test = mode === "quiz";
-	const oral = mode === "oral-exam";
-	const createDeck = () => (test ? questions(pool, topic, quizLength) : flashcards(pool, topic));
+	const createDeck = () => questions(pool, topic, quizLength);
 	const [deck, setDeck] = useState(createDeck),
 		[index, setIndex] = useState(0),
 		[choice, setChoice] = useState(""),
-		[score, setScore] = useState(0),
-		[shown, reveal] = useState(false);
+		[score, setScore] = useState(0);
 
 	const total = deck.length;
-	const started = test && index < total && (index > 0 || !!choice);
+	const started = index < total && (index > 0 || !!choice);
 
 	useEffect(() => {
 		onProgress(started);
@@ -195,23 +195,20 @@ function Session({ mode, topic, quizLength, pool, onProgress, onRestart }: Sessi
 
 	useEffect(() => {
 		if (choice) continueButton.current?.focus();
-		else if (shown) answer.current?.focus();
 		else if (previousIndex.current !== index) heading.current?.focus();
 
 		previousIndex.current = index;
-	}, [choice, shown, index]);
+	}, [choice, index]);
 
 	const next = () => {
 		setIndex(index + 1);
 		setChoice("");
-		reveal(false);
 	};
 
 	const reset = () => {
 		setIndex(0);
 		setScore(0);
 		setChoice("");
-		reveal(false);
 		setDeck(createDeck());
 		requestAnimationFrame(() => heading.current?.focus());
 	};
@@ -221,10 +218,10 @@ function Session({ mode, topic, quizLength, pool, onProgress, onRestart }: Sessi
 			<section className="study-panel">
 				<Check className="accent" />
 				<h2 ref={heading} tabIndex={-1} aria-describedby={feedbackId}>
-					{test ? "Výsledek testu" : "Procvičování dokončeno"}
+					Výsledek testu
 				</h2>
 				<p id={feedbackId}>
-					{test ? "Správné odpovědi: " + score + " z " + total : "Prošel jsi celý vybraný seznam."}
+					Správné odpovědi: {score} z {total}
 				</p>
 				<Button onClick={reset}>
 					<RotateCcw /> Začít znovu
@@ -233,19 +230,15 @@ function Session({ mode, topic, quizLength, pool, onProgress, onRestart }: Sessi
 		);
 
 	const q = deck[index];
-	const book = "book" in q ? q.book : undefined;
 
 	return (
 		<section className="study-panel">
-			{test && (
-				<button className="restart-quiz" onClick={() => onRestart(reset)}>
-					<RotateCcw size={14} /> Začít znovu
-				</button>
-			)}
+			<button className="restart-quiz" onClick={() => onRestart(reset)}>
+				<RotateCcw size={14} /> Začít znovu
+			</button>
 			<div className="eyebrow" id={progressId}>
 				<span>
-					{test ? "Otázka" : oral ? "Vylosovaná kniha" : "Kartička"} {index + 1}{" "}
-					<span aria-hidden="true">/</span>
+					Otázka {index + 1} <span aria-hidden="true">/</span>
 					<span className="sr-only">z</span> {total}
 				</span>
 			</div>
@@ -264,89 +257,46 @@ function Session({ mode, topic, quizLength, pool, onProgress, onRestart }: Sessi
 				{q.prompt}
 			</h2>
 			{q.detail && (
-				<p id={detailId} className={book ? "muted" : undefined}>
-					<MarkedExample text={q.detail} />
+				<p id={detailId}>
+					{q.definitionGroup ? <strong>{q.detail}</strong> : <MarkedExample text={q.detail} />}
 				</p>
 			)}
-			{"options" in q ? (
-				<>
-					<div
-						className="options"
-						role="group"
-						aria-labelledby={promptId}
-						aria-describedby={q.detail ? detailId : undefined}
+			<div
+				className="options"
+				role="group"
+				aria-labelledby={promptId}
+				aria-describedby={q.detail ? detailId : undefined}
+			>
+				{q.options.map((o, i) => (
+					<button
+						key={o}
+						disabled={!!choice}
+						className={choice ? (o === q.correct ? "correct" : o === choice ? "wrong" : "") : ""}
+						onClick={() => {
+							setChoice(o);
+							if (o === q.correct) setScore(score + 1);
+						}}
 					>
-						{q.options.map((o, i) => (
-							<button
-								key={o}
-								disabled={!!choice}
-								className={
-									choice ? (o === q.correct ? "correct" : o === choice ? "wrong" : "") : ""
-								}
-								onClick={() => {
-									setChoice(o);
-									if (o === q.correct) setScore(score + 1);
-								}}
-							>
-								<b>{"ABCD"[i]}</b>
-								{o}
-							</button>
-						))}
-					</div>
-					{choice && (
-						<div>
-							<Alert id={feedbackId}>
-								<AlertTitle>
-									{choice === q.correct ? "Správně." : "Správná odpověď: " + q.correct + "."}
-								</AlertTitle>
-								{q.explanation && <AlertDescription> {q.explanation}</AlertDescription>}
-							</Alert>
-							<Button ref={continueButton} aria-describedby={feedbackId} onClick={next}>
-								{index + 1 === total ? "Zobrazit výsledek" : "Další otázka"}
-								<ArrowRight />
-							</Button>
-						</div>
-					)}
-				</>
-			) : (
-				<>
-					{oral && book && (
-						<blockquote>
-							{book.oralExam.quote}
-							<small>Studijní vydání · str. {book.oralExam.quotePdfPage} PDF</small>
-						</blockquote>
-					)}
-					{book && <h3 id={promptId + "-book"}>{book.oralExam.question}</h3>}
-					{shown ? (
-						<div
-							className="answer"
-							ref={answer}
-							tabIndex={-1}
-							role="group"
-							aria-labelledby={feedbackId}
-							aria-describedby={feedbackId + "-text"}
-						>
-							<strong id={feedbackId}>{book ? "Možná odpověď" : q.correct}</strong>
-							<p id={feedbackId + "-text"}>{book ? q.correct : q.explanation}</p>
-							{book && (
-								<a href={bookUrl(book)} aria-label={"Otevřít celý rozbor – " + book.title}>
-									Otevřít celý rozbor →
-								</a>
-							)}
-						</div>
-					) : (
-						<Button
-							aria-describedby={book ? promptId + "-book" : detailId}
-							onClick={() => reveal(true)}
-						>
-							Odkrýt odpověď
-						</Button>
-					)}
-					<Button variant="outline" onClick={next}>
-						{oral ? <Shuffle /> : <ArrowRight />}
-						{index + 1 === total ? "Dokončit" : oral ? "Losovat další knihu" : "Další kartička"}
+						<b>{"ABCD"[i]}</b>
+						{o}
+					</button>
+				))}
+			</div>
+			{choice && (
+				<div>
+					<Alert id={feedbackId}>
+						<AlertTitle>
+							{choice === q.correct
+								? "Správně."
+								: "Správná odpověď: " + q.correct.replace(/\.?$/, ".")}
+						</AlertTitle>
+						{q.explanation && <AlertDescription> {q.explanation}</AlertDescription>}
+					</Alert>
+					<Button ref={continueButton} aria-describedby={feedbackId} onClick={next}>
+						{index + 1 === total ? "Zobrazit výsledek" : "Další otázka"}
+						<ArrowRight />
 					</Button>
-				</>
+				</div>
 			)}
 		</section>
 	);
