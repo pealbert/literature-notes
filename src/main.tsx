@@ -5,8 +5,9 @@ import { createRoot } from "react-dom/client";
 import { Library } from "@/components/Library";
 import { NotFound } from "@/components/NotFound";
 import { PageSkeleton } from "@/components/PageSkeleton";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { nav, notFoundTitle, siteTitle } from "@/constants/navigation";
+import { mobileHeaderQuery, nav, notFoundTitle, siteTitle } from "@/constants/navigation";
 import { books, readMarks, readPref, savePref } from "@/lib/books";
 import { matchRoute } from "@/lib/routes";
 import { useFlashcardStars } from "@/lib/starred";
@@ -18,7 +19,9 @@ const Reader = lazy(() => import("@/components/Reader").then((m) => ({ default: 
 const Practice = lazy(() => import("@/components/Practice").then((m) => ({ default: m.Practice })));
 const Tables = lazy(() => import("@/components/Tables").then((m) => ({ default: m.Tables })));
 const GlobalSearch = lazy(() => import("@/components/GlobalSearch"));
+const MobileMenu = lazy(() => import("@/components/MobileMenu"));
 const Toaster = lazy(() => import("@/components/ui/sonner"));
+const mobileHeader = matchMedia(mobileHeaderQuery);
 
 function currentRoute() {
 	return location.pathname + location.search;
@@ -30,6 +33,8 @@ function App() {
 	const [notice, setNotice] = useState<BookmarkNotice | null>(null);
 	const stars = useFlashcardStars();
 	const savedCount = marks.length + stars.ids.size;
+	const [mobile, setMobile] = useState(mobileHeader.matches);
+	const [menuOpen, setMenuOpen] = useState(false);
 	const [searchOpen, setSearchOpen] = useState(false);
 	const [searchRevision, setSearchRevision] = useState(0);
 	const [dark, setDark] = useState(() =>
@@ -51,7 +56,13 @@ function App() {
 			: (nav.find((n) => n.id === page)?.name ?? notFoundTitle);
 
 	useEffect(() => {
+		function resizeHeader() {
+			setMobile(mobileHeader.matches);
+			setMenuOpen(false);
+		}
+
 		const change = () => {
+			setMenuOpen(false);
 			setSearchOpen(false);
 			setRoute(currentRoute());
 		};
@@ -101,11 +112,13 @@ function App() {
 			change();
 		}
 
+		mobileHeader.addEventListener("change", resizeHeader);
 		document.addEventListener("click", navigate);
 		document.addEventListener("keydown", shortcut);
 		window.addEventListener("popstate", change);
 
 		return () => {
+			mobileHeader.removeEventListener("change", resizeHeader);
 			document.removeEventListener("click", navigate);
 			document.removeEventListener("keydown", shortcut);
 			window.removeEventListener("popstate", change);
@@ -149,6 +162,27 @@ function App() {
 		setNotice({ id: target, title: book.title, added, undo: () => update(!added) });
 	}
 
+	const navigation = (
+		<nav aria-label="Hlavní navigace" className="site-nav">
+			{nav.map(({ id, name, Icon }) => (
+				<a
+					key={id}
+					aria-current={activePage === id ? (match?.id ? "location" : "page") : undefined}
+					href={"/" + id}
+				>
+					<Icon size={16} />
+					{name}
+					{id === "saved" && savedCount > 0 && (
+						<b>
+							<span className="sr-only">Počet uložených děl a kartiček: </span>
+							{savedCount}
+						</b>
+					)}
+				</a>
+			))}
+		</nav>
+	);
+
 	return (
 		<>
 			<a
@@ -161,30 +195,14 @@ function App() {
 			>
 				Přejít na obsah
 			</a>
+			<ScrollProgress />
 			<header className="site-header">
 				<div className="shell top">
 					<a className="brand" href="/" aria-label="Maturitní četba – úvodní stránka">
 						<img src="/favicon.svg" width={37} height={37} alt="" />
 						Maturitní četba
 					</a>
-					<nav aria-label="Hlavní navigace">
-						{nav.map(({ id: n, name, Icon }) => (
-							<a
-								key={n}
-								aria-current={activePage === n ? (match?.id ? "location" : "page") : undefined}
-								href={"/" + n}
-							>
-								<Icon size={16} />
-								{name}
-								{n === "saved" && savedCount > 0 && (
-									<b>
-										<span className="sr-only">Počet uložených děl a kartiček: </span>
-										{savedCount}
-									</b>
-								)}
-							</a>
-						))}
-					</nav>
+					{!mobile && navigation}
 					<div className="header-actions">
 						<button
 							className="open-search"
@@ -209,6 +227,13 @@ function App() {
 							</TooltipTrigger>
 							<TooltipContent side="bottom">{themeLabel}</TooltipContent>
 						</Tooltip>
+						{mobile && (
+							<Suspense fallback={<span className="size-8.75" />}>
+								<MobileMenu open={menuOpen} onOpenChange={setMenuOpen}>
+									{navigation}
+								</MobileMenu>
+							</Suspense>
+						)}
 					</div>
 				</div>
 			</header>

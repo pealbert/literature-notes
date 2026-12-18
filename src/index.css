@@ -148,6 +148,29 @@
 }
 
 @layer components {
+	@keyframes page-scroll {
+		from {
+			transform: scaleY(0);
+		}
+		to {
+			transform: scaleY(1);
+		}
+	}
+
+	.scroll-progress {
+		@apply pointer-events-none fixed inset-y-0 right-0 z-40 hidden w-1.25 origin-top bg-primary md:block;
+		transform: scaleY(0);
+
+		@supports (animation-timeline: scroll(root)) {
+			animation: page-scroll linear;
+			animation-timeline: scroll(root);
+		}
+
+		@media (prefers-contrast: more), (forced-colors: active), print {
+			@apply hidden;
+		}
+	}
+
 	.shell {
 		@apply mx-auto;
 		width: min(1160px, calc(100% - 88px));
@@ -172,59 +195,39 @@
 			@apply gap-3.75;
 		}
 
-		@media (max-width: 800px) {
-			@apply flex-wrap gap-x-1.25 gap-y-1.75 pt-3;
+		@media (max-width: 830px) {
+			@apply gap-2;
 		}
 
-		nav {
-			@apply ml-auto flex items-center gap-1.25;
+		@media (max-width: 800px) {
+			@apply min-h-16;
+		}
 
-			@media (max-width: 800px) {
-				@apply order-3 w-full justify-between;
-				margin: 0 0 6px;
-			}
+		.site-nav {
+			@apply ml-auto flex items-center gap-1.25 whitespace-nowrap;
 
-			@media (max-width: 500px) {
-				@apply grid gap-0.5;
-				grid-template-columns: repeat(4, minmax(max-content, 1fr));
+			@media (max-width: 830px) {
+				@apply gap-0.75;
 			}
 
 			a {
 				@apply flex items-center gap-1.75 rounded-lg px-3.25 py-2.25 text-[13px] font-[570] text-muted-foreground;
 
-				@media (max-width: 900px) {
+				@media (max-width: 930px) {
 					@apply p-2;
 				}
-
-				@media (max-width: 800px) {
-					@apply gap-1 px-1.25 py-1.75 text-[11px];
-				}
-
-				@media (max-width: 500px) {
-					@apply min-h-11 min-w-11 flex-col justify-center gap-0.5 px-1.25 whitespace-nowrap;
-				}
-
-				svg {
-					@media (max-width: 800px) {
-						@apply w-3.5 shrink-0;
-					}
-				}
-
-				b {
-					@media (max-width: 500px) {
-						@apply sr-only;
-					}
-				}
-
-				&[aria-current],
-				&:hover {
-					@apply bg-muted text-primary;
-				}
 			}
+		}
+	}
 
-			b {
-				@apply rounded-lg bg-muted px-1.75 py-px text-[12px] text-primary;
-			}
+	.site-nav {
+		a[aria-current],
+		a:hover {
+			@apply bg-muted text-primary;
+		}
+
+		b {
+			@apply rounded-lg bg-muted px-1.75 py-px text-xs text-primary;
 		}
 	}
 
@@ -233,6 +236,14 @@
 
 		@media (max-width: 800px) {
 			@apply text-[17px];
+		}
+
+		@media (max-width: 350px) {
+			@apply gap-2 text-base;
+
+			img {
+				@apply size-8;
+			}
 		}
 
 		img {
@@ -248,7 +259,8 @@
 	}
 
 	.theme,
-	.open-search {
+	.open-search,
+	.open-menu {
 		@apply flex h-8.75 min-w-8.75 items-center justify-center gap-2 rounded-full border border-border;
 
 		&:hover {
@@ -346,6 +358,26 @@
 		@apply fixed inset-y-0 right-0 z-50 w-[min(90%,23rem)] overflow-y-auto overscroll-contain border-l border-border bg-background p-5 text-foreground shadow-xl;
 		@apply data-ending-style:translate-x-full data-starting-style:translate-x-full motion-safe:transition-transform motion-safe:duration-200;
 		padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+
+		&[data-navigation] {
+			@apply w-[min(86%,20rem)];
+		}
+
+		.site-nav {
+			@apply grid gap-1;
+
+			a {
+				@apply flex min-h-12 items-center gap-3 text-[15px] font-[570];
+			}
+
+			svg {
+				@apply size-5;
+			}
+
+			b {
+				@apply ml-auto;
+			}
+		}
 
 		nav {
 			@apply mt-5 border-t border-border pt-3;

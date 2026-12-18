@@ -1,4 +1,5 @@
 import type { Button as ButtonPrimitive } from "@base-ui/react/button";
+import type { Dialog } from "@base-ui/react/dialog";
 import type { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import type { VariantProps } from "class-variance-authority";
 import type { LucideIcon } from "lucide-react";
@@ -97,6 +98,26 @@ export interface NavigationItem {
 	id: string;
 	name: string;
 	Icon: LucideIcon;
+}
+
+export interface MobileMenuProps {
+	open: boolean;
+	onOpenChange: (open: boolean) => void;
+	children: React.ReactNode;
+}
+
+export interface SheetContentProps extends Dialog.Popup.Props {
+	closeLabel?: string;
+	backdropRef?: React.Ref<HTMLDivElement>;
+}
+
+export interface MenuDrag {
+	start: Pick<Touch, "clientX" | "clientY" | "identifier">;
+	wasOpen: boolean;
+	width: number;
+	lastX: number;
+	lastTime: number;
+	velocity: number;
 }
 
 export interface CoverStyle {

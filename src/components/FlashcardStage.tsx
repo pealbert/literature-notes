@@ -29,6 +29,12 @@ export function FlashcardStage({
 		if (Math.abs(dx) < 50 || Math.abs(dx) <= Math.abs(dy)) return;
 
 		swiped.current = true;
+		// Leave swipes starting in the right margin to the mobile menu.
+		if (
+			from.pointerType === "touch" &&
+			from.clientX > event.currentTarget.getBoundingClientRect().right
+		)
+			return;
 		onSwipe(dx < 0 ? 1 : -1);
 	}
 
