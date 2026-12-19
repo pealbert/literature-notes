@@ -1,8 +1,11 @@
+export const tableLayoutKey = "tableLayout";
+
 export const tableViews = [
 	{
 		id: "authors",
 		label: "Autoři",
 		genitive: "autorů",
+		countLabels: ["autor", "autoři", "autorů"],
 		caption: "Autoři seřazení podle příjmení, jejich život a tvorba",
 		headings: ["Autor", "Život a tvorba", "Díla v knihovně"],
 	},
@@ -10,6 +13,7 @@ export const tableViews = [
 		id: "books",
 		label: "Díla",
 		genitive: "děl",
+		countLabels: ["dílo", "díla", "děl"],
 		caption: "Díla, jejich vydání a literární zařazení",
 		headings: [
 			"Dílo",
@@ -24,6 +28,7 @@ export const tableViews = [
 		id: "devices",
 		label: "Tropy a figury",
 		genitive: "tropů a figur",
+		countLabels: ["pojem", "pojmy", "pojmů"],
 		caption: "Tropy a figury, jejich charakteristika, příklady a funkce v textu",
 		headings: ["Prostředek", "Zařazení", "Charakteristika", "Příklad", "Funkce v textu"],
 	},
@@ -31,6 +36,7 @@ export const tableViews = [
 		id: "genres",
 		label: "Žánry",
 		genitive: "žánrů",
+		countLabels: ["žánr", "žánry", "žánrů"],
 		caption: "Literární žánry, jejich znaky a příklady děl",
 		headings: ["Žánr", "Literární druh", "Charakteristické znaky", "Příklady děl"],
 	},

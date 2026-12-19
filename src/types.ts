@@ -48,6 +48,24 @@ export interface Book extends BookRecord {
 
 export type TableView = (typeof tableViews)[number];
 
+export type TableLayout = "list" | "table";
+
+export interface TableEntry {
+	name: string;
+	href?: string;
+	category?: string;
+	summary: React.ReactNode;
+	detailLabel: string;
+	detail: React.ReactNode;
+	cells: React.ReactNode[];
+}
+
+export interface TableCardProps {
+	entry: TableEntry;
+	open: boolean;
+	onOpenChange: (open: boolean) => void;
+}
+
 export type GenreFilter = (typeof genreFilters)[number];
 
 export interface Genre {
@@ -204,6 +222,7 @@ export interface GlobalSearchProps {
 
 export interface TablesProps {
 	search: string;
+	mobile: boolean;
 }
 
 export interface StudySessionProps {

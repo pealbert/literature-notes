@@ -1,8 +1,10 @@
-import { Search } from "lucide-react";
+import { ChevronDown, ChevronsDownUp, ChevronsUpDown, List, Search, Table2 } from "lucide-react";
 import { useId, useState } from "react";
 
 import { MarkedExample } from "@/components/MarkedExample";
 import { SearchStatus } from "@/components/SearchStatus";
+import { Button } from "@/components/ui/button";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Empty } from "@/components/ui/empty";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import {
@@ -18,20 +20,35 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { deviceFilters, deviceGroups } from "@/constants/devices";
 import { genreFilters } from "@/constants/genres";
-import { tableSearch, tableViews } from "@/constants/tables";
+import { tableLayoutKey, tableSearch, tableViews } from "@/constants/tables";
 import { biographies } from "@/lib/biographies";
-import { authors, books, booksByTitle, bookUrl, fold } from "@/lib/books";
+import { authors, books, booksByTitle, bookUrl, fold, readPref, savePref } from "@/lib/books";
 import { searchDevices } from "@/lib/devices";
 import { searchGenres } from "@/lib/genres";
-import type { Genre, LiteraryDevice, TableFilters, TableView, TablesProps } from "@/types";
+import type {
+	Genre,
+	LiteraryDevice,
+	TableCardProps,
+	TableEntry,
+	TableFilters,
+	TableLayout,
+	TableView,
+	TablesProps,
+} from "@/types";
 
-export function Tables({ search }: TablesProps) {
+export function Tables({ search, mobile }: TablesProps) {
 	const searchId = useId();
 	const captionId = useId();
+	const listId = useId();
 	const params = new URLSearchParams(search);
 	const [view, setView] = useState<TableView>(
 		() => tableViews.find((item) => item.id === params.get("view")) ?? tableViews[0],
 	);
+	const [preferredLayout, setPreferredLayout] = useState<TableLayout | null>(() => {
+		const saved = readPref(tableLayoutKey);
+		return saved === "list" || saved === "table" ? saved : null;
+	});
+	const layout = preferredLayout ?? (mobile ? "list" : "table");
 	const searchKey = view.id === "authors" ? "books" : view.id;
 	const [queries, setQueries] = useState(() => ({
 		books: "",
@@ -43,8 +60,26 @@ export function Tables({ search }: TablesProps) {
 		genre: "Vše",
 		device: "all",
 	});
-	const query = queries[searchKey];
-	const rows = tableRows(view.id, query, filters);
+	const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set());
+	const rows = tableRows(view, queries[searchKey], filters);
+	const rowKey = (row: TableEntry) => view.id + "/" + (row.href ?? row.name);
+	const allOpen = rows.every((row) => expanded.has(rowKey(row)));
+	const ExpandIcon = allOpen ? ChevronsDownUp : ChevronsUpDown;
+	const countLabel =
+		view.countLabels[rows.length === 1 ? 0 : rows.length >= 2 && rows.length <= 4 ? 1 : 2];
+
+	function setRowsOpen(items: TableEntry[], open: boolean) {
+		setExpanded((current) => {
+			const next = new Set(current);
+
+			for (const item of items) {
+				if (open) next.add(rowKey(item));
+				else next.delete(rowKey(item));
+			}
+
+			return next;
+		});
+	}
 
 	const content = (
 		<>
@@ -54,7 +89,7 @@ export function Tables({ search }: TablesProps) {
 						<Search size={18} />
 					</InputGroupAddon>
 					<label className="sr-only" htmlFor={searchId}>
-						Filtrovat tabulku {view.genitive}
+						Filtrovat {layout === "list" ? "seznam" : "tabulku"} {view.genitive}
 					</label>
 					<span id={searchId + "-hint"} hidden>
 						{tableSearch[searchKey].hint} Diakritiku můžeš vynechat.
@@ -63,7 +98,7 @@ export function Tables({ search }: TablesProps) {
 						id={searchId}
 						aria-describedby={searchId + "-hint"}
 						placeholder={tableSearch[searchKey].placeholder}
-						value={query}
+						value={queries[searchKey]}
 						onChange={(e) => setQueries({ ...queries, [searchKey]: e.target.value })}
 					/>
 				</InputGroup>
@@ -98,9 +133,56 @@ export function Tables({ search }: TablesProps) {
 					))}
 				</ToggleGroup>
 			)}
-			<SearchStatus label={`Počet nalezených ${view.genitive}`} count={rows.length} />
+			<div className="table-options">
+				<ToggleGroup<TableLayout>
+					className="layout-switch"
+					aria-label="Způsob zobrazení"
+					value={[layout]}
+					onValueChange={([next]) => {
+						if (!next) return;
+						setPreferredLayout(next);
+						savePref(tableLayoutKey, next);
+					}}
+				>
+					<ToggleGroupItem value="list">
+						<List size={16} aria-hidden="true" /> Seznam
+					</ToggleGroupItem>
+					<ToggleGroupItem value="table">
+						<Table2 size={16} aria-hidden="true" /> Tabulka
+					</ToggleGroupItem>
+				</ToggleGroup>
+				<div className="table-actions">
+					<span aria-hidden="true">
+						{rows.length} {countLabel}
+					</span>
+					{layout === "list" && rows.length > 0 && (
+						<Button
+							variant="ghost"
+							size="sm"
+							className="h-10 text-primary"
+							aria-controls={listId}
+							onClick={() => setRowsOpen(rows, !allOpen)}
+						>
+							<ExpandIcon aria-hidden="true" />
+							{allOpen ? "Sbalit vše" : "Rozbalit vše"}
+						</Button>
+					)}
+				</div>
+				<SearchStatus label={`Počet nalezených ${view.genitive}`} count={rows.length} />
+			</div>
 			{!rows.length ? (
 				<Empty>Žádný výsledek.</Empty>
+			) : layout === "list" ? (
+				<ul id={listId} className="table-list" aria-label={view.caption}>
+					{rows.map((entry) => (
+						<TableCard
+							key={rowKey(entry)}
+							entry={entry}
+							open={expanded.has(rowKey(entry))}
+							onOpenChange={(open) => setRowsOpen([entry], open)}
+						/>
+					))}
+				</ul>
 			) : (
 				<Table
 					containerClassName="data-table"
@@ -119,7 +201,16 @@ export function Tables({ search }: TablesProps) {
 							))}
 						</TableRow>
 					</TableHeader>
-					<TableBody>{rows}</TableBody>
+					<TableBody>
+						{rows.map((entry) => (
+							<TableRow key={rowKey(entry)}>
+								<TableHead scope="row">{entryTitle(entry)}</TableHead>
+								{entry.cells.map((cell, index) => (
+									<TableCell key={view.headings[index + 1]}>{cell}</TableCell>
+								))}
+							</TableRow>
+						))}
+					</TableBody>
 				</Table>
 			)}
 		</>
@@ -179,46 +270,85 @@ function authorSurname(name: string) {
 	return name.slice(name.lastIndexOf(" ") + 1);
 }
 
-function tableRows(view: TableView["id"], query: string, filters: TableFilters) {
-	if (view === "devices") {
+function entryTitle({ name, href }: TableEntry) {
+	const title = rowLabel(name);
+
+	return href ? <a href={href}>{title}</a> : title;
+}
+
+function TableCard({ entry, open, onOpenChange }: TableCardProps) {
+	const { name, category, summary, detailLabel, detail } = entry;
+
+	return (
+		<li>
+			<header>
+				<h2>{entryTitle(entry)}</h2>
+				{category && <span>{category}</span>}
+			</header>
+			{summary}
+			<Collapsible open={open} onOpenChange={onOpenChange}>
+				<CollapsibleTrigger aria-label={detailLabel + " – " + name}>
+					{detailLabel}
+					<ChevronDown size={16} aria-hidden="true" />
+				</CollapsibleTrigger>
+				<CollapsibleContent>{detail}</CollapsibleContent>
+			</Collapsible>
+		</li>
+	);
+}
+
+function tableRows(view: TableView, query: string, filters: TableFilters): TableEntry[] {
+	if (view.id === "devices") {
 		return searchDevices(query, filters.device)
 			.sort(compareByName)
-			.map((device) => (
-				<TableRow key={device.name}>
-					<TableHead scope="row">{rowLabel(device.name)}</TableHead>
-					<TableCell>{deviceGroups[device.group]}</TableCell>
-					<TableCell>{device.description}</TableCell>
-					<TableCell>
-						<MarkedExample text={device.example} />
-					</TableCell>
-					<TableCell>{device.effect}</TableCell>
-				</TableRow>
-			));
+			.map((device) => {
+				const group = deviceGroups[device.group];
+				const example = <MarkedExample text={device.example} />;
+
+				return {
+					name: device.name,
+					category: group,
+					summary: (
+						<>
+							<p>{device.description}</p>
+							<blockquote>
+								<span>{view.headings[3]}</span>
+								{example}
+							</blockquote>
+						</>
+					),
+					detailLabel: view.headings[4],
+					detail: device.effect,
+					cells: [group, device.description, example, device.effect],
+				};
+			});
 	}
 
-	if (view === "genres") {
+	if (view.id === "genres") {
 		return searchGenres(query, filters.genre)
 			.sort(compareByName)
-			.map((genre) => (
-				<TableRow key={genre.name}>
-					<TableHead scope="row">{rowLabel(genre.name)}</TableHead>
-					<TableCell>{genre.literaryType}</TableCell>
-					<TableCell>{genre.features}</TableCell>
-					<TableCell>
-						{genre.examples.map((title) => {
-							const book = books.find((b) => b.title === title);
+			.map((genre) => {
+				const examples = genre.examples.map((title) => {
+					const book = books.find((b) => b.title === title);
 
-							return book ? (
-								<a className="block" key={title} href={bookUrl(book)}>
-									{title}
-								</a>
-							) : (
-								<div key={title}>{title}</div>
-							);
-						})}
-					</TableCell>
-				</TableRow>
-			));
+					return book ? (
+						<a className="block" key={title} href={bookUrl(book)}>
+							{title}
+						</a>
+					) : (
+						<div key={title}>{title}</div>
+					);
+				});
+
+				return {
+					name: genre.name,
+					category: genre.literaryType,
+					summary: <p>{genre.features}</p>,
+					detailLabel: view.headings[3],
+					detail: examples,
+					cells: [genre.literaryType, genre.features, examples],
+				};
+			});
 	}
 
 	const term = fold(query.trim());
@@ -226,7 +356,7 @@ function tableRows(view: TableView["id"], query: string, filters: TableFilters) 
 		fold(b.title + " " + b.author + " " + b.classification.genre).includes(term),
 	);
 
-	if (view === "authors") {
+	if (view.id === "authors") {
 		const matchingAuthors = authors
 			.filter((name) => matches.some((b) => b.author === name))
 			.sort(
@@ -235,36 +365,52 @@ function tableRows(view: TableView["id"], query: string, filters: TableFilters) 
 			);
 
 		return matchingAuthors.map((name) => {
-			const works = books.filter((b) => b.author === name);
+			const biography = biographies.get(name);
+			const works = books
+				.filter((b) => b.author === name)
+				.map((b) => (
+					<a className="block" key={b.id} href={bookUrl(b)}>
+						{b.title}
+					</a>
+				));
 
-			return (
-				<TableRow key={name}>
-					<TableHead scope="row">{rowLabel(name)}</TableHead>
-					<TableCell>{biographies.get(name)}</TableCell>
-					<TableCell>
-						{works.map((b) => (
-							<a className="block" key={b.id} href={bookUrl(b)}>
-								{b.title}
-							</a>
-						))}
-					</TableCell>
-				</TableRow>
-			);
+			return {
+				name,
+				summary: (
+					<div aria-label={view.headings[2]} role="group">
+						{works}
+					</div>
+				),
+				detailLabel: view.headings[1],
+				detail: biography,
+				cells: [biography, works],
+			};
 		});
 	}
 
-	return matches.map((b) => (
-		<TableRow key={b.id}>
-			<TableHead scope="row">
-				<a href={bookUrl(b)}>{rowLabel(b.title)}</a>
-			</TableHead>
-			<TableCell>{b.author}</TableCell>
-			<TableCell>{b.edition.firstPublicationOrPerformance}</TableCell>
-			<TableCell>{b.classification.literaryType}</TableCell>
-			<TableCell>
-				{b.classification.form.charAt(0).toLocaleUpperCase("cs") + b.classification.form.slice(1)}
-			</TableCell>
-			<TableCell>{b.classification.genre}</TableCell>
-		</TableRow>
-	));
+	return matches.map((book) => {
+		const { literaryType, form, genre } = book.classification;
+		const displayForm = form.charAt(0).toLocaleUpperCase("cs") + form.slice(1);
+		const publication = book.edition.firstPublicationOrPerformance;
+
+		return {
+			name: book.title,
+			href: bookUrl(book),
+			category: literaryType,
+			summary: (
+				<>
+					<p className="muted">{book.author}</p>
+					<dl>
+						<dt>{view.headings[4]}</dt>
+						<dd>{displayForm}</dd>
+						<dt>{view.headings[5]}</dt>
+						<dd>{genre}</dd>
+					</dl>
+				</>
+			),
+			detailLabel: view.headings[2],
+			detail: publication,
+			cells: [book.author, publication, literaryType, displayForm, genre],
+		};
+	});
 }

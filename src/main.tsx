@@ -248,7 +248,7 @@ function App() {
 							stars={stars}
 						/>
 					) : page === "tables" ? (
-						<Tables key={searchRevision + route} search={search} />
+						<Tables key={searchRevision + route} search={search} mobile={mobile} />
 					) : match?.page === "practice" ? (
 						<Practice mode={match.mode} marks={marks} stars={stars} />
 					) : match?.page === "books" ? (
