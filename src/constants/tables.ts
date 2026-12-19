@@ -1,5 +1,3 @@
-export const tableLayoutKey = "tableLayout";
-
 export const tableViews = [
 	{
 		id: "authors",
@@ -7,7 +5,8 @@ export const tableViews = [
 		genitive: "autorů",
 		countLabels: ["autor", "autoři", "autorů"],
 		caption: "Autoři seřazení podle příjmení, jejich život a tvorba",
-		headings: ["Autor", "Život a tvorba", "Díla v knihovně"],
+		rowHeading: "Autor",
+		columns: { biography: "Život a tvorba", works: "Díla v knihovně" },
 	},
 	{
 		id: "books",
@@ -15,14 +14,14 @@ export const tableViews = [
 		genitive: "děl",
 		countLabels: ["dílo", "díla", "děl"],
 		caption: "Díla, jejich vydání a literární zařazení",
-		headings: [
-			"Dílo",
-			"Autor",
-			"První vydání nebo uvedení",
-			"Literární druh",
-			"Výrazová forma",
-			"Žánr",
-		],
+		rowHeading: "Dílo",
+		columns: {
+			author: "Autor",
+			publication: "První vydání nebo uvedení",
+			literaryType: "Literární druh",
+			form: "Výrazová forma",
+			genre: "Žánr",
+		},
 	},
 	{
 		id: "devices",
@@ -30,7 +29,13 @@ export const tableViews = [
 		genitive: "tropů a figur",
 		countLabels: ["pojem", "pojmy", "pojmů"],
 		caption: "Tropy a figury, jejich charakteristika, příklady a funkce v textu",
-		headings: ["Prostředek", "Zařazení", "Charakteristika", "Příklad", "Funkce v textu"],
+		rowHeading: "Prostředek",
+		columns: {
+			group: "Zařazení",
+			description: "Charakteristika",
+			example: "Příklad",
+			effect: "Funkce v textu",
+		},
 	},
 	{
 		id: "genres",
@@ -38,7 +43,12 @@ export const tableViews = [
 		genitive: "žánrů",
 		countLabels: ["žánr", "žánry", "žánrů"],
 		caption: "Literární žánry, jejich znaky a příklady děl",
-		headings: ["Žánr", "Literární druh", "Charakteristické znaky", "Příklady děl"],
+		rowHeading: "Žánr",
+		columns: {
+			literaryType: "Literární druh",
+			features: "Charakteristické znaky",
+			examples: "Příklady děl",
+		},
 	},
 ] as const;
 

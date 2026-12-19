@@ -1,13 +1,13 @@
-import { useState } from "react";
+import { useEffect } from "react";
 
-import { readPref, savePref } from "@/lib/books";
+import { storageKeys } from "@/constants/storage";
+import { useSelection } from "@/lib/selection";
+import { readPref } from "@/lib/storage";
 import type { FlashcardStars } from "@/types";
 
-const storageKey = "starredCards";
-
-export function readStarredCards(): Set<string> {
+function storedIds(): Set<string> {
 	try {
-		const ids: unknown = JSON.parse(readPref(storageKey) ?? "[]");
+		const ids: unknown = JSON.parse(readPref(storageKeys.starredCards) ?? "[]");
 		if (Array.isArray(ids)) {
 			return new Set(ids.filter((id) => typeof id === "string" && /^[a-z]+\/[a-z0-9-]+$/.test(id)));
 		}
@@ -18,14 +18,30 @@ export function readStarredCards(): Set<string> {
 	return new Set();
 }
 
+export async function readStarredCards(ids = storedIds()): Promise<Set<string>> {
+	if (!ids.size) return ids;
+
+	const quiz = await import("@/lib/quiz").catch(() => null);
+	if (!quiz) return ids;
+	const { savedFlashcards } = quiz;
+	return new Set(
+		savedFlashcards(ids)
+			.reverse()
+			.map((card) => card.id),
+	);
+}
+
 export function useFlashcardStars(): FlashcardStars {
-	const [ids, setIds] = useState(readStarredCards);
+	const { ids, setIds, update } = useSelection(storageKeys.starredCards, storedIds);
+
+	useEffect(() => {
+		void readStarredCards(ids).then((valid) => {
+			if (valid.size !== ids.size) setIds((current) => (current === ids ? valid : current));
+		});
+	}, [ids, setIds]);
 
 	function toggle(id: string) {
-		const next = new Set(ids);
-		if (!next.delete(id)) next.add(id);
-		setIds(next);
-		savePref(storageKey, JSON.stringify([...next]));
+		update(id, !ids.has(id));
 	}
 
 	return { ids, toggle };

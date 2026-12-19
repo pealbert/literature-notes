@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { Tables } from "@/components/Tables";
+import { tableViews } from "@/constants/tables";
 
 describe("zobrazení rychlých tabulek", () => {
 	beforeEach(() => {
@@ -36,6 +37,28 @@ describe("zobrazení rychlých tabulek", () => {
 		expect(table).not.toContain("Rozbalit vše");
 		expect(list).not.toContain("<table ");
 		expect(table).not.toContain("<h2>");
+	});
+
+	it("přiřadí údaje Hamleta ke správným pojmenovaným sloupcům bez ohledu na pořadí", () => {
+		const books = tableViews.find((view) => view.id === "books")!;
+		const html = renderToStaticMarkup(<Tables mobile={false} search="view=books&q=hamlet" />);
+		const headings = Array.from(
+			html.matchAll(/<th[^>]*scope="col"[^>]*>(.*?)<\/th>/gs),
+			(match) => match[1],
+		);
+		const values = Array.from(html.matchAll(/<td[^>]*>(.*?)<\/td>/gs), (match) => match[1]);
+		const row = Object.fromEntries(
+			headings.slice(1).map((heading, index) => [heading, values[index]]),
+		);
+
+		expect(books.columns).toMatchObject({ form: "Výrazová forma", genre: "Žánr" });
+		expect(row).toEqual({
+			Autor: "William Shakespeare",
+			"První vydání nebo uvedení": expect.stringContaining("první tisk 1603"),
+			"Literární druh": "Drama",
+			"Výrazová forma": "Převážně veršovaná forma",
+			Žánr: "převážně veršovaná renesanční tragédie pomsty",
+		});
 	});
 
 	it("skryje hromadné rozbalení u prázdného seznamu", () => {

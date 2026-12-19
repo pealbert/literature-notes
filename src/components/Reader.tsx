@@ -114,6 +114,12 @@ function Body({ text, sectionId }: BodyProps) {
 	});
 }
 
+function focusSection(id: string) {
+	const heading = document.getElementById(id);
+	heading?.focus({ preventScroll: true });
+	heading?.scrollIntoView();
+}
+
 export function Reader({ book, section, marked, toggle }: ReaderProps) {
 	const [sheetOpen, setSheetOpen] = useState(false);
 	const target = useRef<string | null>(null);
@@ -123,10 +129,13 @@ export function Reader({ book, section, marked, toggle }: ReaderProps) {
 				<a
 					key={s.id}
 					onClick={(event) => {
-						if (!sheetOpen || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
-							return;
-						target.current = s.id;
-						setSheetOpen(false);
+						if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+						if (sheetOpen) {
+							target.current = s.id;
+							setSheetOpen(false);
+						} else if (section === s.id) {
+							focusSection(s.id);
+						}
 					}}
 					href={bookUrl(book, s.id)}
 					aria-current={section === s.id ? "location" : undefined}
@@ -138,12 +147,8 @@ export function Reader({ book, section, marked, toggle }: ReaderProps) {
 	);
 
 	useEffect(() => {
-		const heading = section ? document.getElementById(section) : null;
-
-		if (heading) {
-			heading.focus({ preventScroll: true });
-			heading.scrollIntoView();
-		} else window.scrollTo(0, 0);
+		if (section) focusSection(section);
+		else window.scrollTo(0, 0);
 	}, [section, book]);
 
 	return (
@@ -172,11 +177,7 @@ export function Reader({ book, section, marked, toggle }: ReaderProps) {
 						setSheetOpen(open);
 					}}
 					onOpenChangeComplete={(open) => {
-						if (!open && target.current) {
-							const heading = document.getElementById(target.current);
-							heading?.focus({ preventScroll: true });
-							heading?.scrollIntoView();
-						}
+						if (!open && target.current) focusSection(target.current);
 					}}
 				>
 					<SheetTrigger className="mobile-contents">

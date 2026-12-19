@@ -2,16 +2,19 @@ import { Moon, Search, Sun } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Library } from "@/components/Library";
 import { NotFound } from "@/components/NotFound";
 import { PageSkeleton } from "@/components/PageSkeleton";
-import { ScrollProgress } from "@/components/ScrollProgress";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { mobileHeaderQuery, nav, notFoundTitle, siteTitle } from "@/constants/navigation";
-import { books, readMarks, readPref, savePref } from "@/lib/books";
+import { storageKeys } from "@/constants/storage";
+import { books, readMarks } from "@/lib/books";
 import { matchRoute } from "@/lib/routes";
+import { useSelection } from "@/lib/selection";
 import { useFlashcardStars } from "@/lib/starred";
-import type { BookmarkNotice } from "@/types";
+import { savePref } from "@/lib/storage";
+import type { BookmarkNotice, LeaveQuiz } from "@/types";
 
 import "@/index.css";
 
@@ -27,9 +30,15 @@ function currentRoute() {
 	return location.pathname + location.search;
 }
 
+function leavesQuiz(path: string) {
+	const target = matchRoute(path);
+	return target?.page !== "practice" || target.mode !== "quiz";
+}
+
 function App() {
-	const [route, setRoute] = useState(currentRoute),
-		[marks, setMarks] = useState(readMarks);
+	const [route, setRoute] = useState(currentRoute);
+	const { ids, update } = useSelection(storageKeys.marks, readMarks);
+	const marks = [...ids];
 	const [notice, setNotice] = useState<BookmarkNotice | null>(null);
 	const stars = useFlashcardStars();
 	const savedCount = marks.length + stars.ids.size;
@@ -37,13 +46,11 @@ function App() {
 	const [menuOpen, setMenuOpen] = useState(false);
 	const [searchOpen, setSearchOpen] = useState(false);
 	const [searchRevision, setSearchRevision] = useState(0);
-	const [dark, setDark] = useState(() =>
-		readPref("theme")
-			? readPref("theme") === "dark"
-			: matchMedia("(prefers-color-scheme: dark)").matches,
-	);
+	const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
 
 	const previousRoute = useRef(route);
+	const leaveQuiz = useRef<LeaveQuiz | null>(null);
+	const position = useRef<number>(history.state?.position ?? 0);
 	const themeLabel = dark ? "Zapnout světlý režim" : "Zapnout tmavý režim";
 	const [pathname, search = ""] = route.split("?");
 	const match = matchRoute(pathname);
@@ -55,15 +62,48 @@ function App() {
 			? match.book.title
 			: (nav.find((n) => n.id === page)?.name ?? notFoundTitle);
 
+	function navigateTo(href: string, fromSearch = false) {
+		setMenuOpen(false);
+		setSearchOpen(false);
+		const destination = new URL(href, location.href);
+		function proceed() {
+			if (destination.href !== location.href) {
+				position.current++;
+				history.pushState({ position: position.current }, "", destination);
+			} else if (fromSearch) {
+				setSearchRevision((value) => value + 1);
+				window.scrollTo(0, 0);
+			}
+			setRoute(currentRoute());
+		}
+		if (leaveQuiz.current && leavesQuiz(destination.pathname)) {
+			leaveQuiz.current(proceed);
+		} else proceed();
+	}
+
 	useEffect(() => {
 		function resizeHeader() {
 			setMobile(mobileHeader.matches);
 			setMenuOpen(false);
 		}
 
+		let confirmed = false;
 		const change = () => {
 			setMenuOpen(false);
 			setSearchOpen(false);
+			const next: number = history.state?.position ?? 0;
+			const delta = next - position.current;
+			// popstate runs after the browser has already changed the address.
+			if (delta && !confirmed && leaveQuiz.current && leavesQuiz(location.pathname)) {
+				history.go(-delta);
+				leaveQuiz.current(() => {
+					confirmed = true;
+					history.go(delta);
+				});
+				return;
+			}
+			confirmed = false;
+			position.current = next;
 			setRoute(currentRoute());
 		};
 
@@ -108,8 +148,7 @@ function App() {
 
 			event.preventDefault();
 
-			if (link.href !== location.href) history.pushState(null, "", link.href);
-			change();
+			navigateTo(link.href);
 		}
 
 		mobileHeader.addEventListener("change", resizeHeader);
@@ -141,25 +180,12 @@ function App() {
 		previousRoute.current = route;
 	}, [route, page, section, title]);
 
-	useEffect(() => {
-		if (notice) savePref("marks", JSON.stringify(marks));
-	}, [marks, notice]);
-
 	function toggle(target: string) {
 		const book = books.find((item) => item.id === target);
 		if (!book) return;
 		const added = !marks.includes(target);
-		function update(include: boolean) {
-			setMarks((current) =>
-				current.includes(target) === include
-					? current
-					: include
-						? [...current, target]
-						: current.filter((id) => id !== target),
-			);
-		}
-		update(added);
-		setNotice({ id: target, title: book.title, added, undo: () => update(!added) });
+		update(target, added);
+		setNotice({ id: target, title: book.title, added, undo: () => update(target, !added) });
 	}
 
 	const navigation = (
@@ -195,7 +221,6 @@ function App() {
 			>
 				Přejít na obsah
 			</a>
-			<ScrollProgress />
 			<header className="site-header">
 				<div className="shell top">
 					<a className="brand" href="/" aria-label="Maturitní četba – úvodní stránka">
@@ -220,7 +245,7 @@ function App() {
 								aria-label={themeLabel}
 								onClick={() => {
 									setDark(!dark);
-									savePref("theme", dark ? "light" : "dark");
+									savePref(storageKeys.theme, dark ? "light" : "dark");
 								}}
 							>
 								{dark ? <Sun size={18} /> : <Moon size={18} />}
@@ -238,45 +263,38 @@ function App() {
 				</div>
 			</header>
 			<main id="main" tabIndex={-1} className="shell" aria-label={title}>
-				<Suspense fallback={<PageSkeleton match={match} />}>
-					{page === "" || page === "saved" ? (
-						<Library
-							key={page}
-							saved={page === "saved"}
-							marks={marks}
-							toggle={toggle}
-							stars={stars}
-						/>
-					) : page === "tables" ? (
-						<Tables key={searchRevision + route} search={search} mobile={mobile} />
-					) : match?.page === "practice" ? (
-						<Practice mode={match.mode} marks={marks} stars={stars} />
-					) : match?.page === "books" ? (
-						<Reader
-							book={match.book}
-							section={section}
-							marked={marks.includes(match.book.id)}
-							toggle={() => toggle(match.book.id)}
-						/>
-					) : (
-						<NotFound path={pathname} />
-					)}
-				</Suspense>
+				<ErrorBoundary key={page}>
+					<Suspense fallback={<PageSkeleton match={match} />}>
+						{page === "" || page === "saved" ? (
+							<Library
+								key={page}
+								saved={page === "saved"}
+								marks={marks}
+								toggle={toggle}
+								stars={stars}
+							/>
+						) : page === "tables" ? (
+							<Tables key={searchRevision + route} search={search} mobile={mobile} />
+						) : match?.page === "practice" ? (
+							<Practice mode={match.mode} marks={marks} stars={stars} leaveQuiz={leaveQuiz} />
+						) : match?.page === "books" ? (
+							<Reader
+								book={match.book}
+								section={section}
+								marked={marks.includes(match.book.id)}
+								toggle={() => toggle(match.book.id)}
+							/>
+						) : (
+							<NotFound path={pathname} />
+						)}
+					</Suspense>
+				</ErrorBoundary>
 			</main>
 			<Suspense fallback={null}>
 				{searchOpen && (
 					<GlobalSearch
 						onClose={() => setSearchOpen(false)}
-						onNavigate={(href) => {
-							if (href !== currentRoute()) history.pushState(null, "", href);
-							else {
-								// Reapply a search even if the user changed filters at the same URL.
-								setSearchRevision((value) => value + 1);
-								window.scrollTo(0, 0);
-							}
-							setSearchOpen(false);
-							setRoute(currentRoute());
-						}}
+						onNavigate={(href) => navigateTo(href, true)}
 					/>
 				)}
 			</Suspense>
@@ -287,6 +305,8 @@ function App() {
 
 createRoot(document.getElementById("app")!).render(
 	<TooltipProvider>
-		<App />
+		<ErrorBoundary>
+			<App />
+		</ErrorBoundary>
 	</TooltipProvider>,
 );

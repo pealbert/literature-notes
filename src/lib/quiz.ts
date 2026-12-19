@@ -3,7 +3,8 @@ import { devices } from "@/constants/devices";
 import { genres } from "@/constants/genres";
 import { quizLengths, singleTopics } from "@/constants/practice";
 import { basicDefinitions, overlappingTerms, questionFormats } from "@/constants/quiz";
-import { books, shuffle, slug } from "@/lib/books";
+import { books, slug } from "@/lib/books";
+import { shuffle } from "@/lib/shuffle";
 import type {
 	Book,
 	Flashcard,
@@ -78,6 +79,16 @@ function topicCards(pool: readonly Book[], topic: SingleTopic): Flashcard[] {
 			correct: device.name,
 			explanation: device.description + " " + device.effect,
 		}));
+}
+
+export function flashcardFront({ book, prompt, detail }: Flashcard) {
+	const question = book?.oralExam.question ?? detail;
+
+	return {
+		caption: book ? prompt + " · " + detail : prompt,
+		question,
+		plainQuestion: question.replaceAll("**", ""),
+	};
 }
 
 export function flashcards(pool: readonly Book[], topic: PracticeTopic): Flashcard[] {

@@ -1,5 +1,5 @@
 import { ArrowRight, Check, RotateCcw } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 import { Flashcards } from "@/components/Flashcards";
 import { MarkedExample } from "@/components/MarkedExample";
@@ -21,9 +21,15 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { modes, quizLengths, topics } from "@/constants/practice";
 import { books } from "@/lib/books";
 import { questions } from "@/lib/quiz";
-import type { PracticeProps, PracticeTopic, QuizLength, QuizSessionProps } from "@/types";
+import type {
+	PendingQuizAction,
+	PracticeProps,
+	PracticeTopic,
+	QuizLength,
+	QuizSessionProps,
+} from "@/types";
 
-export function Practice({ mode, marks, stars }: PracticeProps) {
+export function Practice({ mode, marks, stars, leaveQuiz }: PracticeProps) {
 	const onlyId = useId();
 	const lengthId = useId();
 	const [only, setOnly] = useState(false);
@@ -31,8 +37,11 @@ export function Practice({ mode, marks, stars }: PracticeProps) {
 	const [selectedLength, setLength] = useState<QuizLength>(quizLengths[0]);
 	const [previewIndex, setPreviewIndex] = useState<number | null>(null);
 	const [started, setStarted] = useState(false);
-	const [pending, setPending] = useState<(() => void) | null>(null);
-	const pool = topic === "books" && only ? books.filter((b) => marks.includes(b.id)) : books;
+	const [pending, setPending] = useState<PendingQuizAction | null>(null);
+	const [sessionMarks, setSessionMarks] = useState<readonly string[] | null>(null);
+	const selected = mode === "quiz" ? (sessionMarks ?? marks) : marks;
+	const pool = topic === "books" && only ? books.filter((b) => selected.includes(b.id)) : books;
+	const poolKey = only && topic === "books" ? pool.map((book) => book.id).join("/") : "";
 	const lengths = quizLengths.filter(
 		(length) => topic !== "books" || length === "all" || length <= pool.length,
 	);
@@ -42,9 +51,34 @@ export function Practice({ mode, marks, stars }: PracticeProps) {
 	const displayedLength = lengths[previewIndex ?? lengthIndex] ?? quizLength;
 	const lengthLabel = displayedLength === "all" ? "Všechny" : String(displayedLength);
 
+	useLayoutEffect(() => {
+		// Keep the same deck through scoring, even if another tab changes bookmarks.
+		if (started && only && topic === "books") setSessionMarks((current) => current ?? marks);
+	}, [started, only, topic, marks]);
+
+	useLayoutEffect(() => {
+		if (!started) return;
+		leaveQuiz.current = (action) => setPending({ action, leaving: true });
+
+		function warnBeforeUnload(event: BeforeUnloadEvent) {
+			event.preventDefault();
+			event.returnValue = true;
+		}
+
+		window.addEventListener("beforeunload", warnBeforeUnload);
+		return () => {
+			leaveQuiz.current = null;
+			window.removeEventListener("beforeunload", warnBeforeUnload);
+		};
+	}, [started, leaveQuiz]);
+
 	function requestRestart(action: () => void) {
-		if (started) setPending(() => action);
-		else action();
+		function restart() {
+			setSessionMarks(null);
+			action();
+		}
+		if (started) setPending({ action: restart });
+		else restart();
 	}
 
 	return (
@@ -127,14 +161,14 @@ export function Practice({ mode, marks, stars }: PracticeProps) {
 				</Empty>
 			) : mode === "flashcards" ? (
 				<Flashcards
-					key={[topic, only, pool.length].join("-")}
+					key={[topic, only, poolKey].join("-")}
 					topic={topic}
 					pool={pool}
 					stars={stars}
 				/>
 			) : (
 				<QuizSession
-					key={[topic, only, pool.length, quizLength].join("-")}
+					key={[topic, only, poolKey, quizLength].join("-")}
 					topic={topic}
 					quizLength={quizLength}
 					pool={pool}
@@ -149,7 +183,9 @@ export function Practice({ mode, marks, stars }: PracticeProps) {
 				}}
 			>
 				<AlertDialogContent>
-					<AlertDialogTitle>Začít test znovu?</AlertDialogTitle>
+					<AlertDialogTitle>
+						{pending?.leaving ? "Opustit test?" : "Začít test znovu?"}
+					</AlertDialogTitle>
 					<AlertDialogDescription>
 						Přijdeš o dosavadní odpovědi i skóre v tomto testu.
 					</AlertDialogDescription>
@@ -157,11 +193,12 @@ export function Practice({ mode, marks, stars }: PracticeProps) {
 						<AlertDialogCancel>Pokračovat v testu</AlertDialogCancel>
 						<AlertDialogAction
 							onClick={() => {
-								pending?.();
+								if (pending?.leaving) setSessionMarks(null);
+								pending?.action();
 								setPending(null);
 							}}
 						>
-							Začít znovu
+							{pending?.leaving ? "Opustit test" : "Začít znovu"}
 						</AlertDialogAction>
 					</div>
 				</AlertDialogContent>
@@ -188,7 +225,7 @@ function QuizSession({ topic, quizLength, pool, onProgress, onRestart }: QuizSes
 	const total = deck.length;
 	const started = index < total && (index > 0 || !!choice);
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		onProgress(started);
 		return () => onProgress(false);
 	}, [started, onProgress]);
@@ -223,7 +260,7 @@ function QuizSession({ topic, quizLength, pool, onProgress, onRestart }: QuizSes
 				<p id={feedbackId}>
 					Správné odpovědi: {score} z {total}
 				</p>
-				<Button onClick={reset}>
+				<Button onClick={() => onRestart(reset)}>
 					<RotateCcw /> Začít znovu
 				</Button>
 			</section>

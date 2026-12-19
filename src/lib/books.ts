@@ -1,5 +1,7 @@
 import { sectionSlugs } from "@/constants/routes";
+import { storageKeys } from "@/constants/storage";
 import catalogue from "@/data/json/index.json";
+import { readPref } from "@/lib/storage";
 import type { Book, BookRecord } from "@/types";
 
 export function fold(value: string) {
@@ -57,38 +59,13 @@ export const booksByTitle: readonly Book[] = books.toSorted((a, b) =>
 export const authors = Array.from(new Set(books.map((b) => b.author)));
 export const bookUrl = (b: Book, section = "") => "/books/" + b.id + (section ? "/" + section : "");
 
-export function shuffle<T>(values: readonly T[]) {
-	const items = [...values];
-
-	for (let i = items.length - 1; i > 0; i--) {
-		const j = Math.floor(Math.random() * (i + 1));
-		[items[i], items[j]] = [items[j], items[i]];
-	}
-
-	return items;
-}
-
-export function readPref(key: string) {
+export function readMarks(): Set<string> {
 	try {
-		return localStorage.getItem("cetba." + key);
+		const rows: unknown = JSON.parse(readPref(storageKeys.marks) ?? "[]");
+		return new Set(
+			Array.isArray(rows) ? books.filter((b) => rows.includes(b.id)).map((b) => b.id) : [],
+		);
 	} catch {
-		return null;
-	}
-}
-
-export function savePref(key: string, value: string) {
-	try {
-		localStorage.setItem("cetba." + key, value);
-	} catch {
-		/* Session state still works. */
-	}
-}
-
-export function readMarks(): string[] {
-	try {
-		const rows: unknown = JSON.parse(readPref("marks") ?? "[]");
-		return Array.isArray(rows) ? books.filter((b) => rows.includes(b.id)).map((b) => b.id) : [];
-	} catch {
-		return [];
+		return new Set();
 	}
 }

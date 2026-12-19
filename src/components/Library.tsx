@@ -1,5 +1,5 @@
 import { ArrowUpRight, Bookmark, BookOpen, Flower2, Search, Theater, X } from "lucide-react";
-import { lazy, Suspense, useId, useRef, useState } from "react";
+import { lazy, Suspense, useId, useLayoutEffect, useRef, useState } from "react";
 
 import { SearchStatus } from "@/components/SearchStatus";
 import { Empty, EmptyTitle, EmptyContent } from "@/components/ui/empty";
@@ -19,6 +19,24 @@ import type { CoverProps, LibraryProps } from "@/types";
 
 const QuickDefinitions = lazy(() => import("@/components/QuickDefinitions"));
 const SavedFlashcards = lazy(() => import("@/components/SavedFlashcards"));
+
+const catalogue = booksByTitle.map((book) => ({
+	book,
+	info: fold([book.title, book.author, book.summary, book.category].join(" ")),
+	sections: book.sections.map(({ id, title, text }) => ({
+		id,
+		title,
+		searchable: fold(
+			title +
+				" " +
+				text
+					.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+					.replace(/[*_]/g, "")
+					.replace(/^(?:#{3} |[->] |\d+\. )/gm, "")
+					.replace(/[|\s]+/g, " "),
+		),
+	})),
+}));
 
 function Cover({ b }: CoverProps) {
 	const { Icon, color } = coverStyles[books.indexOf(b) % coverStyles.length];
@@ -69,38 +87,46 @@ function Hero() {
 export function Library({ marks, toggle, saved, stars }: LibraryProps) {
 	const searchId = useId();
 	const searchInput = useRef<HTMLInputElement>(null);
+	const catalogueSection = useRef<HTMLElement>(null);
+	const removedIndex = useRef<number | null>(null);
 	const [query, search] = useState(""),
 		[kind, setKind] = useState("Vše");
+
+	useLayoutEffect(() => {
+		const index = removedIndex.current;
+		const section = catalogueSection.current;
+		removedIndex.current = null;
+		if (index === null || !section || document.activeElement !== document.body) return;
+		const buttons = section.querySelectorAll<HTMLButtonElement>(".bookmark");
+		const next =
+			buttons[index] ??
+			buttons[index - 1] ??
+			section.querySelector<HTMLElement>(".empty a, .empty button");
+		next?.focus();
+	}, [marks]);
 
 	function clearSearch() {
 		search("");
 		searchInput.current?.focus();
 	}
 
-	const needle = fold(query.trim());
+	const needle = fold(query.trim()).replace(/\s+/g, " ");
 	const genres = ["Vše", ...new Set(books.map((b) => b.classification.literaryType))];
 
-	const matches = booksByTitle
+	const matches = catalogue
 		.filter(
-			(b) =>
+			({ book: b }) =>
 				(!saved || marks.includes(b.id)) &&
 				(kind === "Vše" || b.classification.literaryType === kind),
 		)
-		.map((b) => {
-			const sections = needle
-				? b.sections.filter((s) => fold(s.title + " " + s.text).includes(needle))
-				: [];
+		.flatMap(({ book: b, info, sections: entries }) => {
+			const sections = needle ? entries.filter((s) => s.searchable.includes(needle)) : [];
+			if (needle && !info.includes(needle) && !sections.length) return [];
 
 			sections.sort((a, c) => Number(c.id === "characters") - Number(a.id === "characters"));
 
-			return { b, sections };
-		})
-		.filter(
-			({ b, sections }) =>
-				!needle ||
-				fold([b.title, b.author, b.summary, b.category].join(" ")).includes(needle) ||
-				sections.length,
-		);
+			return [{ b, sections }];
+		});
 
 	return (
 		<>
@@ -136,7 +162,7 @@ export function Library({ marks, toggle, saved, stars }: LibraryProps) {
 					</Suspense>
 				</>
 			)}
-			<section>
+			<section ref={catalogueSection}>
 				<div className="catalog-heading">
 					<h2>{saved ? "Uložená díla" : "Katalog děl"}</h2>
 					<span className="count" aria-hidden="true">
@@ -184,7 +210,7 @@ export function Library({ marks, toggle, saved, stars }: LibraryProps) {
 					))}
 				</ToggleGroup>
 				<div className="book-grid">
-					{matches.map(({ b, sections }) => (
+					{matches.map(({ b, sections }, index) => (
 						<article className="book-card" key={b.id}>
 							<a href={bookUrl(b)} className="book-link">
 								<Cover b={b} />
@@ -197,7 +223,13 @@ export function Library({ marks, toggle, saved, stars }: LibraryProps) {
 							<Tooltip>
 								<TooltipTrigger
 									render={
-										<Toggle pressed={marks.includes(b.id)} onPressedChange={() => toggle(b.id)} />
+										<Toggle
+											pressed={marks.includes(b.id)}
+											onPressedChange={() => {
+												if (saved) removedIndex.current = index;
+												toggle(b.id);
+											}}
+										/>
 									}
 									aria-label={"K zopakování: " + b.title}
 									className="bookmark"

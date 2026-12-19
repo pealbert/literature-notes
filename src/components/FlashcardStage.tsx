@@ -5,6 +5,7 @@ import { MarkedExample } from "@/components/MarkedExample";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { bookUrl } from "@/lib/books";
+import { flashcardFront } from "@/lib/quiz";
 import type { FlashcardStageProps } from "@/types";
 
 export function FlashcardStage({
@@ -38,9 +39,8 @@ export function FlashcardStage({
 		onSwipe(dx < 0 ? 1 : -1);
 	}
 
-	const { book, prompt, detail, correct, explanation } = card;
-	const caption = book ? prompt + " · " + detail : prompt;
-	const question = book?.oralExam.question ?? detail;
+	const { book, correct, explanation } = card;
+	const { caption, question, plainQuestion } = flashcardFront(card);
 	const starLabel = starred ? "Odebrat z označených" : "Označit k zopakování";
 
 	return (
@@ -100,9 +100,7 @@ export function FlashcardStage({
 					<TooltipTrigger
 						render={<Button size="icon-lg" variant="ghost" />}
 						aria-label={
-							onSwipe
-								? "Označit k zopakování"
-								: "Odebrat z označených – " + question.replaceAll("**", "")
+							onSwipe ? "Označit k zopakování" : "Odebrat z označených – " + plainQuestion
 						}
 						aria-pressed={onSwipe ? starred : undefined}
 						onClick={onToggleStar}

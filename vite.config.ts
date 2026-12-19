@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, runnerImport, type Plugin } from "vite-plus";
 
+import { storageKeys } from "./src/constants/storage";
 import type { BookRecord } from "./src/types";
 
 const resolve = { alias: { "@": path.resolve(import.meta.dirname, "./src") } };
@@ -39,6 +40,7 @@ const bookMetadataPlugin: Plugin = {
 };
 
 export default defineConfig({
+	define: { "import.meta.env.VITE_THEME_KEY": JSON.stringify(storageKeys.theme) },
 	plugins: [
 		react({ compiler: true }),
 		tailwindcss(),

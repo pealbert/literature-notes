@@ -4,6 +4,8 @@
 @source "./constants/button.ts";
 @source "./main.tsx";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @font-face {
 	font-family: Inter;
 	src: url("/fonts/inter-latin-ext.woff2") format("woff2");
@@ -130,47 +132,9 @@
 	h3 {
 		@apply font-[650];
 	}
-
-	/* Let the document scroll normally. Keep native controls for high contrast and wide tables. */
-	html {
-		@media not (prefers-contrast: more) {
-			@media (forced-colors: none) {
-				scrollbar-width: none;
-
-				@supports not (scrollbar-width: none) {
-					&::-webkit-scrollbar {
-						@apply hidden;
-					}
-				}
-			}
-		}
-	}
 }
 
 @layer components {
-	@keyframes page-scroll {
-		from {
-			transform: scaleY(0);
-		}
-		to {
-			transform: scaleY(1);
-		}
-	}
-
-	.scroll-progress {
-		@apply pointer-events-none fixed inset-y-0 right-0 z-40 hidden w-1.25 origin-top bg-primary md:block;
-		transform: scaleY(0);
-
-		@supports (animation-timeline: scroll(root)) {
-			animation: page-scroll linear;
-			animation-timeline: scroll(root);
-		}
-
-		@media (prefers-contrast: more), (forced-colors: active), print {
-			@apply hidden;
-		}
-	}
-
 	.shell {
 		@apply mx-auto;
 		width: min(1160px, calc(100% - 88px));

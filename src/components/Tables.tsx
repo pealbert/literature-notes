@@ -20,15 +20,18 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { deviceFilters, deviceGroups } from "@/constants/devices";
 import { genreFilters } from "@/constants/genres";
-import { tableLayoutKey, tableSearch, tableViews } from "@/constants/tables";
+import { storageKeys } from "@/constants/storage";
+import { tableSearch, tableViews } from "@/constants/tables";
 import { biographies } from "@/lib/biographies";
-import { authors, books, booksByTitle, bookUrl, fold, readPref, savePref } from "@/lib/books";
+import { authors, books, booksByTitle, bookUrl, fold } from "@/lib/books";
 import { searchDevices } from "@/lib/devices";
 import { searchGenres } from "@/lib/genres";
+import { readPref, savePref } from "@/lib/storage";
 import type {
 	Genre,
 	LiteraryDevice,
 	TableCardProps,
+	TableCells,
 	TableEntry,
 	TableFilters,
 	TableLayout,
@@ -45,7 +48,7 @@ export function Tables({ search, mobile }: TablesProps) {
 		() => tableViews.find((item) => item.id === params.get("view")) ?? tableViews[0],
 	);
 	const [preferredLayout, setPreferredLayout] = useState<TableLayout | null>(() => {
-		const saved = readPref(tableLayoutKey);
+		const saved = readPref(storageKeys.tableLayout);
 		return saved === "list" || saved === "table" ? saved : null;
 	});
 	const layout = preferredLayout ?? (mobile ? "list" : "table");
@@ -62,6 +65,7 @@ export function Tables({ search, mobile }: TablesProps) {
 	});
 	const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set());
 	const rows = tableRows(view, queries[searchKey], filters);
+	const columns = Object.entries(view.columns);
 	const rowKey = (row: TableEntry) => view.id + "/" + (row.href ?? row.name);
 	const allOpen = rows.every((row) => expanded.has(rowKey(row)));
 	const ExpandIcon = allOpen ? ChevronsDownUp : ChevronsUpDown;
@@ -141,7 +145,7 @@ export function Tables({ search, mobile }: TablesProps) {
 					onValueChange={([next]) => {
 						if (!next) return;
 						setPreferredLayout(next);
-						savePref(tableLayoutKey, next);
+						savePref(storageKeys.tableLayout, next);
 					}}
 				>
 					<ToggleGroupItem value="list">
@@ -194,9 +198,12 @@ export function Tables({ search, mobile }: TablesProps) {
 					</TableCaption>
 					<TableHeader className={view.id === "genres" ? "genre-head" : undefined}>
 						<TableRow>
-							{view.headings.map((h, index) => (
-								<TableHead key={h} scope="col" aria-sort={index === 0 ? "ascending" : undefined}>
-									{h}
+							<TableHead scope="col" aria-sort="ascending">
+								{view.rowHeading}
+							</TableHead>
+							{columns.map(([field, heading]) => (
+								<TableHead key={field} scope="col">
+									{heading}
 								</TableHead>
 							))}
 						</TableRow>
@@ -205,8 +212,8 @@ export function Tables({ search, mobile }: TablesProps) {
 						{rows.map((entry) => (
 							<TableRow key={rowKey(entry)}>
 								<TableHead scope="row">{entryTitle(entry)}</TableHead>
-								{entry.cells.map((cell, index) => (
-									<TableCell key={view.headings[index + 1]}>{cell}</TableCell>
+								{columns.map(([field]) => (
+									<TableCell key={field}>{entry.cells[field]}</TableCell>
 								))}
 							</TableRow>
 						))}
@@ -312,14 +319,19 @@ function tableRows(view: TableView, query: string, filters: TableFilters): Table
 						<>
 							<p>{device.description}</p>
 							<blockquote>
-								<span>{view.headings[3]}</span>
+								<span>{view.columns.example}</span>
 								{example}
 							</blockquote>
 						</>
 					),
-					detailLabel: view.headings[4],
+					detailLabel: view.columns.effect,
 					detail: device.effect,
-					cells: [group, device.description, example, device.effect],
+					cells: {
+						group,
+						description: device.description,
+						example,
+						effect: device.effect,
+					} satisfies TableCells<typeof view>,
 				};
 			});
 	}
@@ -344,9 +356,13 @@ function tableRows(view: TableView, query: string, filters: TableFilters): Table
 					name: genre.name,
 					category: genre.literaryType,
 					summary: <p>{genre.features}</p>,
-					detailLabel: view.headings[3],
+					detailLabel: view.columns.examples,
 					detail: examples,
-					cells: [genre.literaryType, genre.features, examples],
+					cells: {
+						literaryType: genre.literaryType,
+						features: genre.features,
+						examples,
+					} satisfies TableCells<typeof view>,
 				};
 			});
 	}
@@ -377,13 +393,13 @@ function tableRows(view: TableView, query: string, filters: TableFilters): Table
 			return {
 				name,
 				summary: (
-					<div aria-label={view.headings[2]} role="group">
+					<div aria-label={view.columns.works} role="group">
 						{works}
 					</div>
 				),
-				detailLabel: view.headings[1],
+				detailLabel: view.columns.biography,
 				detail: biography,
-				cells: [biography, works],
+				cells: { biography, works } satisfies TableCells<typeof view>,
 			};
 		});
 	}
@@ -401,16 +417,22 @@ function tableRows(view: TableView, query: string, filters: TableFilters): Table
 				<>
 					<p className="muted">{book.author}</p>
 					<dl>
-						<dt>{view.headings[4]}</dt>
+						<dt>{view.columns.form}</dt>
 						<dd>{displayForm}</dd>
-						<dt>{view.headings[5]}</dt>
+						<dt>{view.columns.genre}</dt>
 						<dd>{genre}</dd>
 					</dl>
 				</>
 			),
-			detailLabel: view.headings[2],
+			detailLabel: view.columns.publication,
 			detail: publication,
-			cells: [book.author, publication, literaryType, displayForm, genre],
+			cells: {
+				author: book.author,
+				publication,
+				literaryType,
+				form: displayForm,
+				genre,
+			} satisfies TableCells<typeof view>,
 		};
 	});
 }

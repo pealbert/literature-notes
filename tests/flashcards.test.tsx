@@ -7,10 +7,26 @@ import { answers } from "@/constants/answers";
 import { actions } from "@/constants/library";
 import { modes, singleTopics } from "@/constants/practice";
 import { books, bookUrl } from "@/lib/books";
-import { flashcards, savedFlashcards } from "@/lib/quiz";
+import { flashcardFront, flashcards, savedFlashcards } from "@/lib/quiz";
 import { readStarredCards } from "@/lib/starred";
 
 describe("kartičky", () => {
+	it("sjednotí otázku na líci a text pro čtečku u knih i ukázek", () => {
+		const [book, figure] = savedFlashcards(new Set(["figures/anafora", "books/hamlet"]));
+		const question = "Jak vražda Polonia komplikuje označení Hamleta za pouhého váhavce?";
+
+		expect(flashcardFront(book)).toEqual({
+			caption: "Hamlet · William Shakespeare",
+			question,
+			plainQuestion: question,
+		});
+		expect(flashcardFront(figure)).toEqual({
+			caption: "Kterou figuru poznáš v ukázce?",
+			question: "**Čekám** ráno. **Čekám** večer.",
+			plainQuestion: "Čekám ráno. Čekám večer.",
+		});
+	});
+
 	it("nabízí v knihovně i procvičování jen test a kartičky", () => {
 		const paths = ["/practice/quiz", "/practice/flashcards"];
 		expect(modes.map((mode) => "/practice/" + mode.id)).toEqual(paths);
@@ -42,7 +58,7 @@ describe("uložené kartičky", () => {
 		vi.unstubAllGlobals();
 	});
 
-	it("rozpozná tutéž kartičku v různých sadách i po zamíchání", () => {
+	it("rozpozná tutéž kartičku v různých sadách i po zamíchání", async () => {
 		const mixed = flashcards(books, "all");
 		const ids = new Set(mixed.map((card) => card.id));
 		const byTopic = singleTopics.flatMap((topic) => flashcards(books, topic));
@@ -50,24 +66,26 @@ describe("uložené kartičky", () => {
 		expect(ids.size).toBe(mixed.length);
 		expect(new Set(byTopic.map((card) => card.id))).toEqual(ids);
 		vi.stubGlobal("localStorage", { getItem: () => JSON.stringify([...ids]) });
-		expect(savedFlashcards(readStarredCards())).toEqual([...mixed].reverse());
+		expect(savedFlashcards(await readStarredCards())).toEqual([...mixed].reverse());
 	});
 
-	it("obnoví kartičky od nejnovější a nezamění definici s ukázkou", () => {
+	it("obnoví kartičky od nejnovější a nezamění definici s ukázkou", async () => {
 		const ids = ["genres/bajka", "definitions/bajka", "books/hamlet"];
 		const getItem = vi.fn(() =>
 			JSON.stringify([...ids, null, 2, "books/hamlet", "genres/neznamy"]),
 		);
 		vi.stubGlobal("localStorage", { getItem });
 
-		const cards = savedFlashcards(readStarredCards());
+		const selection = await readStarredCards();
+		const cards = savedFlashcards(selection);
+		expect(selection.size).toBe(3);
 		expect(getItem).toHaveBeenCalledWith("cetba.starredCards");
 		expect(cards.map((card) => card.id)).toEqual([...ids].reverse());
 		expect(cards[1].detail).toBe("Bajka");
 		expect(cards[2].correct).toBe("Bajka");
 	});
 
-	it("při nedostupném nebo poškozeném úložišti zobrazí prázdný výběr", () => {
+	it("při nedostupném nebo poškozeném úložišti zobrazí prázdný výběr", async () => {
 		const getItem = vi
 			.fn()
 			.mockReturnValueOnce("{")
@@ -76,7 +94,7 @@ describe("uložené kartičky", () => {
 				throw new Error("Úložiště je vypnuté");
 			});
 		vi.stubGlobal("localStorage", { getItem });
-		for (let i = 0; i < 3; i++) expect(readStarredCards().size).toBe(0);
+		for (let i = 0; i < 3; i++) expect((await readStarredCards()).size).toBe(0);
 	});
 
 	it("v uložených zobrazí výběr ze všech témat, v procvičování počítá jen aktuální sadu", () => {

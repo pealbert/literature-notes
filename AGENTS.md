@@ -1,10 +1,19 @@
+# Maturitní knihovna
+
+- **Content.** Write UI text in Czech. For literary terms, use the [glossary](GLOSSARY.md). For new books, genres, devices or questions, follow the [contribution guide](CONTRIBUTING.md).
+- **Code.** Keep components in `src/components`, logic in `src/lib` and shared constants in `src/constants`. Put named types and props in `src/types.ts`. Use `interface` for object shapes and `type` for unions and other aliases.
+- **UI.** Reuse the shadcn/ui components. In `src/index.css`, nest selectors and media queries, prefer `@apply` with named Tailwind utilities and use OKLCH for new colors. Check both themes at 320 px and desktop widths. Verify accessible names, keyboard navigation and focus after actions.
+- **URLs.** Keep Czech book slugs and English paths, as in `/books/maly-princ/characters`. When changing routes, check both [route matching](src/lib/routes.ts) and [generated pages](src/static-pages.tsx) so invalid paths still return 404.
+- **Verification.** Keep tests in `tests/`. Reproduce a bug with a failing test before fixing it. Follow the [validation steps](CONTRIBUTING.md#kontrola). For changes to shipped code, compare the initial JS size and gzip size before and after. Investigate growth near the 500 kB warning threshold.
+- **Scope.** Preserve existing edits and leave changes unstaged and uncommitted unless requested.
+
 <!--VITE PLUS START-->
 
-# Using Vite+, the Unified Toolchain for the Web
+## Using Vite+, the Unified Toolchain for the Web
 
 This project is using Vite+, a unified toolchain built on top of Vite, Rolldown, Vitest, tsdown, Oxlint, Oxfmt, and Vite Task. Vite+ wraps runtime management, package management, and frontend tooling in a single global CLI called `vp`. Vite+ is distinct from Vite, and it invokes Vite through `vp dev` and `vp build`. Run `vp help` to print a list of commands and `vp <command> --help` for information about a specific command.
 
-Docs are local at `node_modules/vite-plus/docs` or online at https://viteplus.dev/guide/.
+Docs are local at `node_modules/vite-plus/docs` or online at <https://viteplus.dev/guide/>.
 
 ## Built-in Commands vs Scripts
 

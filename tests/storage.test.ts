@@ -1,0 +1,30 @@
+import { afterEach, expect, it, vi } from "vite-plus/test";
+
+import { storageKeys } from "@/constants/storage";
+import { readPref, savePref } from "@/lib/storage";
+
+afterEach(() => {
+	vi.unstubAllGlobals();
+});
+
+it("zachová dříve uložené volby a zapíše změny pod původní klíče", () => {
+	const values = new Map([
+		["cetba.marks", '["hamlet"]'],
+		["cetba.starredCards", '["genres/bajka"]'],
+		["cetba.tableLayout", "list"],
+		["cetba.theme", "dark"],
+	]);
+	vi.stubGlobal("localStorage", {
+		getItem: (key: string) => values.get(key) ?? null,
+		setItem: (key: string, value: string) => {
+			values.set(key, value);
+		},
+	});
+
+	expect(readPref(storageKeys.marks)).toBe('["hamlet"]');
+	expect(readPref(storageKeys.starredCards)).toBe('["genres/bajka"]');
+	expect(readPref(storageKeys.tableLayout)).toBe("list");
+	expect(readPref(storageKeys.theme)).toBe("dark");
+	expect(savePref(storageKeys.theme, "light")).toBe(true);
+	expect(values.get("cetba.theme")).toBe("light");
+});

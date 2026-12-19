@@ -8,8 +8,11 @@ import type { buttonVariants } from "@/constants/button";
 import type { deviceFilters, deviceGroups } from "@/constants/devices";
 import type { genreFilters, genreGroups } from "@/constants/genres";
 import type { quizLengths } from "@/constants/practice";
+import type { storageKeys } from "@/constants/storage";
 import type { tableViews } from "@/constants/tables";
 import type { matchRoute } from "@/lib/routes";
+
+export type StorageKey = (typeof storageKeys)[keyof typeof storageKeys];
 
 interface BookEdition {
 	firstPublicationOrPerformance: string;
@@ -48,6 +51,8 @@ export interface Book extends BookRecord {
 
 export type TableView = (typeof tableViews)[number];
 
+export type TableCells<View extends TableView> = Record<keyof View["columns"], React.ReactNode>;
+
 export type TableLayout = "list" | "table";
 
 export interface TableEntry {
@@ -57,7 +62,7 @@ export interface TableEntry {
 	summary: React.ReactNode;
 	detailLabel: string;
 	detail: React.ReactNode;
-	cells: React.ReactNode[];
+	cells: Record<string, React.ReactNode>;
 }
 
 export interface TableCardProps {
@@ -197,10 +202,18 @@ export interface PageSkeletonProps {
 	match: ReturnType<typeof matchRoute>;
 }
 
+export type LeaveQuiz = (proceed: () => void) => void;
+
+export interface PendingQuizAction {
+	action: () => void;
+	leaving?: boolean;
+}
+
 export interface PracticeProps {
 	mode: Mode;
 	marks: readonly string[];
 	stars: FlashcardStars;
+	leaveQuiz: React.RefObject<LeaveQuiz | null>;
 }
 
 export interface BookmarkNotice {

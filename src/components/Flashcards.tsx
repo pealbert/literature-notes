@@ -4,8 +4,8 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { FlashcardStage } from "@/components/FlashcardStage";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { shuffle } from "@/lib/books";
-import { flashcards } from "@/lib/quiz";
+import { flashcardFront, flashcards } from "@/lib/quiz";
+import { shuffle } from "@/lib/shuffle";
 import type { FlashcardsProps } from "@/types";
 
 export function Flashcards({ pool, topic, stars }: FlashcardsProps) {
@@ -108,9 +108,7 @@ export function Flashcards({ pool, topic, stars }: FlashcardsProps) {
 		);
 	}
 
-	const { book, prompt, detail, correct } = card;
-	const caption = book ? prompt + " · " + detail : prompt;
-	const question = book?.oralExam.question ?? detail;
+	const { caption, plainQuestion } = flashcardFront(card);
 	const nextLabel = last ? "Dokončit sadu" : "Další kartička";
 	const position = "Kartička " + (index + 1) + " z " + cards.length;
 
@@ -157,7 +155,7 @@ export function Flashcards({ pool, topic, stars }: FlashcardsProps) {
 							{index + 1} / {cards.length}
 						</span>
 						<span className="sr-only">
-							{position}. {flipped ? correct : caption + " " + question.replaceAll("**", "")}
+							{position}. {flipped ? card.correct : caption + " " + plainQuestion}
 						</span>
 					</span>
 					<Button
