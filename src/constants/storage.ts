@@ -4,4 +4,5 @@ export const storageKeys = {
 	dailyReview: "cetba.dailyReview",
 	tableLayout: "cetba.tableLayout",
 	theme: "cetba.theme",
+	snowfall: "cetba.snowfall",
 } as const;

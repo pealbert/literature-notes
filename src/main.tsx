@@ -1,4 +1,4 @@
-import { Moon, Search, Sun } from "lucide-react";
+import { Moon, Search, Snowflake, Sun } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -13,7 +13,7 @@ import { books, readMarks } from "@/lib/books";
 import { matchRoute } from "@/lib/routes";
 import { useSelection } from "@/lib/selection";
 import { useFlashcardStars } from "@/lib/starred";
-import { savePref } from "@/lib/storage";
+import { readPref, savePref } from "@/lib/storage";
 import type { BookmarkNotice, LeaveQuiz } from "@/types";
 
 import "@/index.css";
@@ -23,8 +23,13 @@ const Practice = lazy(() => import("@/components/Practice").then((m) => ({ defau
 const Tables = lazy(() => import("@/components/Tables").then((m) => ({ default: m.Tables })));
 const GlobalSearch = lazy(() => import("@/components/GlobalSearch"));
 const MobileMenu = lazy(() => import("@/components/MobileMenu"));
+// A missing decorative chunk should never interrupt reading or practice.
+const Snowfall = lazy(() =>
+	import("@/components/Snowfall").catch(() => ({ default: () => <></> })),
+);
 const Toaster = lazy(() => import("@/components/ui/sonner"));
 const mobileHeader = matchMedia(mobileHeaderQuery);
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function currentRoute() {
 	return location.pathname + location.search;
@@ -47,6 +52,9 @@ function App() {
 	const [searchOpen, setSearchOpen] = useState(false);
 	const [searchRevision, setSearchRevision] = useState(0);
 	const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
+	const [snow, setSnow] = useState(() => readPref(storageKeys.snowfall) === "true");
+	const [reduceMotion, setReduceMotion] = useState(reducedMotion.matches);
+	const snowing = dark && snow && !reduceMotion;
 
 	const previousRoute = useRef(route);
 	const leaveQuiz = useRef<LeaveQuiz | null>(null);
@@ -169,6 +177,12 @@ function App() {
 	}, [dark]);
 
 	useEffect(() => {
+		const syncMotion = () => setReduceMotion(reducedMotion.matches);
+		reducedMotion.addEventListener("change", syncMotion);
+		return () => reducedMotion.removeEventListener("change", syncMotion);
+	}, []);
+
+	useEffect(() => {
 		document.title = page === "" ? siteTitle : `${title} – ${siteTitle}`;
 
 		if (!section) {
@@ -188,6 +202,13 @@ function App() {
 		setNotice({ id: target, title: book.title, added, undo: () => update(target, !added) });
 	}
 
+	function toggleSnow() {
+		if (reduceMotion) return;
+		setSnow(!snow);
+		savePref(storageKeys.snowfall, String(!snow));
+	}
+
+	const motionHint = "V systému máš zapnuté omezení pohybu.";
 	const navigation = (
 		<nav aria-label="Hlavní navigace" className="site-nav">
 			{nav.map(({ id, name, Icon }) => (
@@ -239,6 +260,22 @@ function App() {
 							<Search size={17} />
 							<kbd>Ctrl K</kbd>
 						</button>
+						{dark && !mobile && (
+							<Tooltip>
+								<TooltipTrigger
+									className="snow-toggle"
+									aria-label="Sněžení"
+									aria-pressed={snowing}
+									aria-disabled={reduceMotion}
+									onClick={toggleSnow}
+								>
+									<Snowflake size={18} />
+								</TooltipTrigger>
+								<TooltipContent side="bottom">
+									{reduceMotion ? motionHint : snowing ? "Vypnout sněžení" : "Zapnout sněžení"}
+								</TooltipContent>
+							</Tooltip>
+						)}
 						<Tooltip>
 							<TooltipTrigger
 								className="theme"
@@ -256,12 +293,33 @@ function App() {
 							<Suspense fallback={<span className="size-8.75" />}>
 								<MobileMenu open={menuOpen} onOpenChange={setMenuOpen}>
 									{navigation}
+									{dark && (
+										<div className="snow-setting">
+											<button
+												type="button"
+												role="switch"
+												aria-checked={snowing}
+												disabled={reduceMotion}
+												onClick={toggleSnow}
+											>
+												<Snowflake size={20} aria-hidden="true" />
+												Sněžení
+												<span aria-hidden="true" />
+											</button>
+											{reduceMotion && <p>{motionHint}</p>}
+										</div>
+									)}
 								</MobileMenu>
 							</Suspense>
 						)}
 					</div>
 				</div>
 			</header>
+			{snowing && (
+				<Suspense fallback={null}>
+					<Snowfall />
+				</Suspense>
+			)}
 			<main id="main" tabIndex={-1} className="shell" aria-label={title}>
 				<ErrorBoundary key={page}>
 					<Suspense fallback={<PageSkeleton match={match} />}>

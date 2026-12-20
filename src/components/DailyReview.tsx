@@ -10,8 +10,6 @@ import { flashcardFront } from "@/lib/quiz";
 import { readPref, savePref } from "@/lib/storage";
 import type { DailyReviewProps, Flashcard, ReviewSessionProps } from "@/types";
 
-import "./DailyReview.css";
-
 export default function DailyReview({ marks, starred }: DailyReviewProps) {
 	const [day, setDay] = useState(() => reviewDay(new Date()));
 

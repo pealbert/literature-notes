@@ -353,6 +353,70 @@ void test("Opakovaný výběr stejné kapitoly vrátí fokus i stránku na její
 	assert.equal(await page.evaluate("history.length"), historyLength);
 });
 
+void test("Sněžení je volitelné, pamatuje si volbu a respektuje motiv i omezení pohybu", async (t) => {
+	const home = await browser.page(t, "/");
+	await home.evaluate("localStorage.setItem('cetba.theme','dark')");
+	const page = await browser.page(t, "/saved");
+	await page.send("Emulation.setDeviceMetricsOverride", {
+		width: 1100,
+		height: 780,
+		mobile: false,
+		deviceScaleFactor: 1,
+	});
+	const motion = (value) =>
+		page.send("Emulation.setEmulatedMedia", {
+			features: [{ name: "prefers-reduced-motion", value }],
+		});
+	await motion("no-preference");
+	const control = '.header-actions [aria-label="Sněžení"]';
+	await page.wait("!!document.querySelector('.header-actions [aria-pressed=false]')");
+	assert.equal(await page.evaluate("!!document.querySelector('.snowfall')"), false);
+	await page.evaluate("document.querySelector(" + JSON.stringify(control) + ").focus()");
+	await enter(page);
+	await page.wait("!!document.querySelector('canvas.snowfall[aria-hidden=true]')");
+	const snowColor = "document.querySelector('.snowfall')?.getContext('2d').fillStyle";
+	await page.wait(snowColor + " !== '#000000'");
+	const originalColor = await page.evaluate(snowColor);
+	assert.equal(
+		await page.evaluate("getComputedStyle(document.querySelector('.snowfall')).pointerEvents"),
+		"none",
+	);
+	await motion("reduce");
+	await page.wait("!document.querySelector('.snowfall')");
+	await motion("no-preference");
+	await page.wait("!!document.querySelector('.snowfall')");
+	await page.click(".theme");
+	await page.wait("!document.querySelector('.snowfall, .snow-toggle')");
+	await page.click(".theme");
+	await page.wait("!!document.querySelector('.snowfall')");
+	await page.wait(snowColor + " !== '#000000'");
+	assert.equal(await page.evaluate(snowColor), originalColor);
+
+	const mobile = await browser.page(t, "/");
+	await mobile.send("Emulation.setDeviceMetricsOverride", {
+		width: 320,
+		height: 780,
+		mobile: true,
+		deviceScaleFactor: 1,
+	});
+	await mobile.wait(
+		"!!document.querySelector('.open-menu') && !!document.querySelector('.snowfall')",
+	);
+	await mobile.click(".open-menu");
+	await mobile.wait(
+		"!!document.querySelector('[data-navigation] [role=switch][aria-checked=true]')",
+	);
+	assert.equal(
+		await mobile.evaluate(
+			"document.querySelector('[data-navigation] [role=switch]').textContent.trim()",
+		),
+		"Sněžení",
+	);
+	await mobile.click("[data-navigation] [role=switch]");
+	await mobile.wait("!document.querySelector('.snowfall')");
+	assert.equal(await mobile.evaluate("localStorage.getItem('cetba.snowfall')"), "false");
+});
+
 void test("Uložené téma se nastaví před načtením aplikace", async (t) => {
 	const page = await browser.page(t, "/");
 	await page.send("Network.enable");
