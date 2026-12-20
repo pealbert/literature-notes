@@ -264,6 +264,21 @@ export interface LibraryProps {
 	stars: FlashcardStars;
 }
 
+export interface DailyReviewProps {
+	marks: readonly string[];
+	starred: ReadonlySet<string>;
+}
+
+export interface ReviewSet {
+	key: string;
+	cards: Flashcard[];
+	sample: boolean;
+}
+
+export interface ReviewSessionProps {
+	review: ReviewSet;
+}
+
 export interface BodyProps {
 	text: string;
 	sectionId: string;

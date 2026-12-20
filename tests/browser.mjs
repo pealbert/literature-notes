@@ -42,6 +42,50 @@ void test("Hvězdičky se projeví v otevřeném přehledu i po opětovném nač
 	await cards.wait("!!document.querySelector('.card-tools [aria-pressed=false]')");
 });
 
+void test("Dnešní opakování spojí uložená díla s kartičkami a po pauze naváže na další otázku", async (t) => {
+	const library = await browser.page(t, "/");
+	await library.evaluate(`
+		localStorage.setItem("cetba.marks", JSON.stringify(["hamlet"]));
+		localStorage.setItem("cetba.starredCards", JSON.stringify(["books/hamlet","definitions/epika"]));
+	`);
+	const page = await browser.page(t, "/saved");
+	await page.wait("document.querySelector('.daily-meta')?.textContent.includes('0 z 2')");
+	assert.equal(await page.evaluate("!!document.querySelector('.daily-question')"), false);
+	await page.click(".daily-review > button");
+	await page.wait("document.activeElement.matches('.daily-question h3')");
+	const question = await page.evaluate("document.activeElement.textContent");
+	await page.click(".daily-actions button");
+	await page.wait("document.activeElement.matches('.daily-answer')");
+	await page.click(".daily-actions button:first-child");
+	await page.wait("document.activeElement.textContent === 'Epika'");
+	await page.click(".daily-actions button");
+	await page.click(".daily-actions button:nth-child(2)");
+	await page.wait("document.querySelector('.daily-meta').textContent.includes('1 z 2')");
+	await page.click(".daily-actions button:last-child");
+	await page.wait("document.activeElement.textContent.includes('Pokračovat')");
+
+	const resumed = await browser.page(t, "/saved");
+	await resumed.click(".daily-review > button");
+	await resumed.wait("!!document.querySelector('.daily-question h3')");
+	assert.equal(
+		await resumed.evaluate("document.querySelector('.daily-question h3').textContent"),
+		question,
+	);
+	await resumed.click(".daily-actions button");
+	await resumed.click(".daily-actions button:nth-child(2)");
+	await resumed.wait(
+		"document.querySelector('.daily-review h2').textContent === 'Pro dnešek hotovo'",
+	);
+	const complete = await browser.page(t, "/saved");
+	await complete.wait("document.querySelector('.daily-meta')?.textContent.includes('2 z 2')");
+	await complete.click(".daily-review > button");
+	await complete.wait("document.querySelector('.daily-meta').textContent.includes('0 z 2')");
+	assert.equal(
+		await complete.evaluate("document.querySelectorAll('.saved-cards .flashcard').length"),
+		2,
+	);
+});
+
 void test("Chyba při stažení tabulek zachová navigaci a nabídne nové načtení", async (t) => {
 	const page = await browser.page(t, "/");
 	await page.send("Emulation.setDeviceMetricsOverride", {

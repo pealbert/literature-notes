@@ -1,0 +1,61 @@
+@reference "../index.css";
+
+.daily-review {
+	@apply mb-6 flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-border p-5;
+	background: var(--hero-background);
+	box-shadow: var(--shadow);
+
+	.daily-summary {
+		@apply grow;
+	}
+
+	.daily-meta {
+		@apply mt-1 text-sm text-muted-foreground;
+	}
+
+	.track {
+		@apply mt-3 mb-0 max-w-80 overflow-hidden rounded-full bg-primary/15;
+	}
+
+	&:has(.daily-question) {
+		@apply grid items-start gap-6;
+		background: var(--surface);
+		grid-template-columns: minmax(15rem, 1fr) 3fr;
+
+		@media (max-width: 700px) {
+			@apply grid-cols-1 gap-4;
+		}
+	}
+
+	.daily-question {
+		@apply min-w-0 border-l border-border pl-6 wrap-anywhere;
+
+		@media (max-width: 700px) {
+			@apply border-t border-l-0 pt-4 pl-0;
+		}
+
+		h3 {
+			@apply mt-2 text-xl leading-snug tracking-tight;
+		}
+	}
+
+	.daily-label {
+		@apply text-sm font-semibold text-primary;
+	}
+
+	.daily-answer {
+		@apply mt-4 rounded-lg bg-muted p-4;
+		scroll-margin-block: 1rem calc(8rem + env(safe-area-inset-bottom));
+	}
+
+	.daily-actions {
+		@apply mt-5 flex flex-wrap items-center gap-2;
+	}
+
+	@media (max-width: 500px) {
+		@apply p-4;
+		h2 {
+			@apply text-[22px];
+		}
+	}
+}
