@@ -8,6 +8,28 @@ import { questions } from "@/lib/quiz";
 import { matchRoute } from "@/lib/routes";
 
 describe("studijní knihovna", () => {
+	it("doporučí četbu podle školního seznamu bez osobních poznámek a místních souborů", () => {
+		for (const book of books) {
+			const publication = book.sections.find((s) => s.id === "publication")!.text;
+			const text = book.sections.map((s) => s.text).join("\n");
+
+			expect(publication, book.title).toContain("**Co číst:** " + book.title);
+			expect(text, book.title).toContain(book.oralExam.question);
+			expect(text, book.title).not.toMatch(
+				/čtené vydání|čtený (text|soubor)|pracovní PDF|možné hodnocení|Knihy k maturitě\/|četla? jsem|jsem (pře)?četla?/i,
+			);
+		}
+	});
+
+	it("rozlišuje vydání ze školního seznamu od původního vydání a nevyplňuje chybějící údaje", () => {
+		const publication = (id: string) =>
+			books.find((book) => book.id === id)?.sections.find((s) => s.id === "publication")?.text;
+
+		expect(publication("hamlet")).toContain("Československý spisovatel, 2012");
+		expect(publication("hamlet")).toContain("první tisk 1603");
+		expect(publication("kytice")).toContain("Konkrétní vydání není uvedeno");
+	});
+
 	it("řadí všechna i uložená díla podle české abecedy", () => {
 		const titles = catalogue.map((book) => book.title).sort(new Intl.Collator("cs").compare);
 		expect(booksByTitle.map((book) => book.title)).toEqual(titles);

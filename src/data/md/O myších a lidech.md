@@ -1,12 +1,12 @@
 # O myších a lidech — John Steinbeck
 
-George s Lenniem se od ostatních dělníků liší tím, že se po skončení práce mají ke komu vrátit. Sen o malém hospodářství dává jejich přátelství konkrétní podobu. Na konci se z téhož vyprávění stane rozloučení.
+George a Lennie putují po kalifornských rančích za prací. Večer si vyprávějí o vlastním hospodářství, kde by už o jejich životě nerozhodoval cizí člověk.
 
 ## Dílo a vydání
 
+- **Co číst:** O myších a lidech – celou novelu o šesti částech.
+- **Školní seznam 2027:** Československý spisovatel, 1969.
 - **První uvedení nebo vydání:** Of Mice and Men · USA, 1937. České vydání z roku 1946 přeložil Vladimír Vendyš.
-- **Čtené vydání:** České pracovní PDF, 63 stran souboru. Titulní údaje výslovně připisují překlad Vladimíru Vendyšovi a Blance Knotkové-Čapkové. Rok a nakladatel tohoto přepisu nejsou uvedeny.
-- **Vydání uvedené ve školním seznamu:** Československý spisovatel, 1969.
 
 ## Autor a jeho tvorba
 
@@ -16,13 +16,17 @@ George s Lenniem se od ostatních dělníků liší tím, že se po skončení p
 
 **Epika · próza · sociální novela s dramatickou stavbou.** Hospodářská krize třicátých let tvoří pozadí příběhu lidí, kteří střídají ranče a nemají vlastní půdu. Název odkazuje k básni Roberta Burnse _To a Mouse_: i pečlivě uspořádané plány lidí a zvířat mohou selhat. Obsah vyjevují především rozhovory a gesta, scény jsou snadno představitelné na jevišti.
 
+- **Období a směr:** americká meziválečná literatura, sociální realismus.
+- **Téma:** Proč je pro osamělé námezdní dělníky tak těžké udržet si přátelství a získat vlastní domov?
+- **Motivy:** králíci, myš, starý pes, řeka, vysněná farma.
+
 ## Obsah a časoprostor
 
 **Kalifornie u města Soledad, řeka Salinas a blízký ranč.** Události zabírají několik dní.
 
 1. George Milton a Lennie Small hledají nové zaměstnání. Z předchozího místa ve Weedu utekli po incidentu, kdy Lennie sevřel dívčí šaty. George určí místo u řeky, kam se má Lennie vrátit, kdyby se něco přihodilo.
 2. Na ranči se k jejich plánu koupit malé hospodářství přidá starý Candy se svými úsporami. Curley si na Lennieho troufá a při potyčce mu Lennie rozdrtí ruku. Candy mezitím dovolí zastřelit svého starého psa a lituje, že to nechal na cizím člověku.
-3. Lennie nechtěně zabije štěně. Osamělá Curleyova žena mu dovolí sáhnout na své vlasy. Když se poleká a brání, Lennie ji ji při pokusu umlčet nechtěně usmrtí. Uteče k řece. George ho najde před pronásledovateli, naposledy mu vypráví o králících a zastřelí ho. Slim jako jediný pochopí tíhu jeho rozhodnutí.
+3. Lennie nechtěně zabije štěně. Osamělá Curleyova žena mu dovolí sáhnout na své vlasy. Když se poleká a brání, Lennie ji při pokusu umlčet nechtěně usmrtí. Uteče k řece. George ho najde před pronásledovateli, naposledy mu vypráví o králících a zastřelí ho. Slim jako jediný pochopí tíhu jeho rozhodnutí.
 
 ## Postavy a jejich vztahy
 
@@ -44,17 +48,14 @@ Novela propojuje nesplněný americký sen s osamělostí sezónních dělníků
 
 ## K ústní zkoušce
 
-> „Ty jsi přece, Georgi, musel.“
-
-Slim po Lennieho smrti, šestá část. Jde o Slimovu útěchu a jeho úsudek, nikoli o závazný soud vypravěče.
+**V textu:** Srovnej rozhovor po smrti Candyho psa s poslední scénou u řeky. Kdo má zbraň a kdo za rozhodnutí ponese odpovědnost?
 
 **Otázka:** Jak Candyho lítost po zastřelení psa mění význam poslední scény?
 
-**Možné hodnocení:** Návrat k řece na mě působí silně proto, že už znám slova o králících. Tentokrát jim věří jen jeden z přátel.
+**Na co si dát pozor:** Lennie uteče k řece podle dřívější dohody s Georgem. Návrat na místo z úvodu uzavírá příběh do kruhu.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ O myších a lidech.pdf>) – znění a členění. Citovaná ukázka je na straně 63 souboru PDF.
 - [Manitoba Opera – Of Mice and Men, průvodce předlohou a adaptací](https://mbopera.ca/wp-content/uploads/2018/10/Of-Mice-and-Men-Study-Guide.pdf#page=13)
 - [Of Mice and Men on Broadway | Official Site | Cast & Creative](https://ofmiceandmenonbroadway.com/cast-and-creative)
 - [O myších a lidech – Databáze českého uměleckého překladu](https://www.databaze-prekladu.cz/preklad/000022256)

@@ -3,10 +3,10 @@
 	"title": "Krysař",
 	"author": "Viktor Dyk",
 	"category": "Česká literatura 20. a 21. století",
-	"summary": "Hammeln zahubí zvuk píšťaly, zachrání se však dva lidé díky jinému zvuku: pláči hladového dítěte. Závěrečný čin opovrhovaného rybáře obrací představu o tom, kdo ve městě něco dokáže.",
+	"summary": "Město Hammeln odmítne zaplatit za vyhnání krys. Krysař přesto zůstává kvůli Agnes. Po její ztrátě zazní píšťala znovu, tentokrát pro obyvatele města.",
 	"edition": {
 		"firstPublicationOrPerformance": "Časopisecky v Lumíru v letech 1911–1912, knižně 1915.",
-		"studyEdition": "Praha, Městská knihovna v Praze. Citační záznam v PDF uvádí 2011, verze je datována 2010. Podle Československého spisovatele, Praha 1958. Český originál, 63 stran PDF.",
+		"studyEdition": "Krysař – celou novelu o 26 kapitolách.",
 		"schoolEdition": null
 	},
 	"authorBiography": "Viktor Dyk (31. 12. 1877, Pšovka u Mělníka, tehdy Rakousko-Uhersko – 14. 5. 1931, ostrov Lopud, tehdy Jugoslávie) byl český básník, prozaik, dramatik a novinář. Za první světové války byl vězněn, za republiky působil jako poslanec a senátor. Zemřel při koupání v moři. K jeho tvorbě patří A porta inferi, Marnosti, Devátá vlna, Milá sedmi loupežníků a drama Zmoudření dona Quijota. Napsal také hry Ondřej a drak a Zvěstování.",
@@ -14,7 +14,7 @@
 		"literaryType": "Epika",
 		"form": "próza",
 		"genre": "symbolistní novela s baladickými rysy",
-		"context": "Dyk přepracoval středověkou pověst o pištci z Hamelnu. V pověsti odvádí pištec za nedodržený slib děti. U Dyka následuje píšťalu téměř celé město a důležitým motivem se stává krysařova láska. Osamělý příchozí má rysy novoromantického hrdiny."
+		"context": "Dyk přepracoval středověkou pověst o pištci z Hamelnu. V pověsti odvádí pištec za nedodržený slib děti. U Dyka následuje píšťalu téměř celé město a důležitým motivem se stává krysařova láska. Osamělý příchozí má rysy novoromantického hrdiny.\nObdobí a směr: česká literatura počátku 20. století, symbolismus a novoromantismus.\nTéma: Proměna osobního zklamání v pomstu, která zasáhne celé město.\nMotivy: píšťala, propast, země sedmihradská, dětský pláč."
 	},
 	"content": {
 		"introduction": "Hammeln na řece Veseře, vrch Koppel a propast, neurčitý čas připomínající středověk.",
@@ -35,18 +35,18 @@
 	"languageAndStyle": "Krátké věty, odmlky, řečnické otázky a návraty slov rytmizují prózu. Píšťala znamená tvůrčí sílu i moc nad davem. Země sedmihradská v písni představuje vysněné naplnění tužeb, propast je jeho hmotný protějšek. Zvukovou osu staví Dyk na protikladu melodie a pláče.",
 	"reception": "Novela patří k Dykovým prózám o rozporu mezi snem a skutečností. Hamelnskou látku zpracovali rovněž Jiří Barta v loutkovém filmu z roku 1985 a Daniel Landa v muzikálu. Každé zpracování má vlastní podobu postav a závěru.",
 	"oralExam": {
-		"quote": "„Křik dítěte překonal zvuk píšťaly krysařovy.“",
-		"quotePdfPage": 62,
-		"quoteContext": "Kapitola XXVI. Věta dovršuje proměnu Seppa ve chvíli, kdy se rozhoduje u propasti.",
+		"quote": null,
+		"quotePdfPage": null,
+		"quoteContext": "V poslední kapitole zaznívají pro Seppa dva zvuky zároveň. Sleduj, jak se z posluchače písně stane člověk, který jedná.",
 		"question": "Co má pro Seppa větší váhu než příslib jiného světa?",
-		"sampleAssessment": "Nejvíc mě zasáhl skromný konec. Po velkém průvodu stačí, že jeden člověk uslyší druhého a obstará mu pití."
+		"sampleAssessment": "Pověst vypráví o odvedených dětech. V Dykově novele odcházejí za krysařem obyvatelé města, zatímco nemluvně přežije."
 	},
 	"sources": [
 		{
-			"type": "projectFile",
-			"label": "Čtený text v projektu",
-			"href": "../Knihy k maturitě/✅ Krysař.pdf",
-			"note": "znění a členění. Citovaná ukázka je na straně 62 souboru PDF."
+			"type": "web",
+			"label": "Krysař – kapitola XXVI",
+			"href": "https://cs.wikisource.org/wiki/Krysa%C5%99/XXVI",
+			"note": null
 		},
 		{
 			"type": "web",

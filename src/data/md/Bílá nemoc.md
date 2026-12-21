@@ -1,11 +1,12 @@
 # Bílá nemoc — Karel Čapek
 
-Lékař Galén umí zastavit smrtelnou nemoc. Člověku, který může zastavit válku, však poskytne lék jen za podmínky, že uzavře mír. Hra zkouší, kam až smí lékař zajít ve jménu záchrany životů.
+Lékař Galén najde lék na smrtelnou nemoc. Chudé léčí hned, od lidí u moci žádá, aby zastavili přípravy války.
 
 ## Dílo a vydání
 
+- **Co číst:** Bílá nemoc – celou hru o třech dějstvích.
+- **Školní seznam 2027:** Konkrétní vydání není uvedeno.
 - **První uvedení nebo vydání:** Česká hra, knižně 1937. Premiéra proběhla 29. ledna 1937 ve dvou nastudováních, v Praze a v Brně.
-- **Čtené vydání:** Praha, Městská knihovna v Praze, 2009, 78 stran PDF. Text podle souboru Dramata (Praha, Československý spisovatel, 1994). Český originál.
 
 ## Autor a jeho tvorba
 
@@ -15,11 +16,15 @@ Lékař Galén umí zastavit smrtelnou nemoc. Člověku, který může zastavit 
 
 **Drama · próza · protiválečná tragédie s fantastickým námětem.** Vznikla v době nástupu fašismu, nacistického zbrojení a ohrožení Československa. Čapek v předmluvě připomíná podnět lékaře Jiřího Foustky. Vymyšlená epidemie mu umožnila postavit proti sobě dvě odpovědnosti, lékařovu za pacienta a státníkovu za obyvatelstvo. Hra patří k demokratickému proudu meziválečné literatury.
 
+- **Období a směr:** české meziválečné drama, demokratický proud.
+- **Téma:** Kde končí lékařova povinnost pomoci jednotlivci, když může zachránit celou zemi?
+- **Motivy:** bílá skvrna, lék, vojenské povely, skandování davu.
+
 ## Obsah a časoprostor
 
 **Prostor a čas:** diktatura v blíže neurčené zemi, jejíž klinika, domácnosti, zbrojovky a ulice připomínají Evropu 30. let.
 
-1. Na Čengovu nemoc podle lékařů ve hře onemocní především lidé přibližně od pětačtyřiceti až padesáti let. Lékař chudých Galén dostane možnost předvést léčbu na klinice rady Sigelia. Chudé léčí bez politické podmínky, vlivné chce svým objevem přimět k prosazení míru.
+1. Čengova nemoc postihuje především lidi středního a vyššího věku. Lékař chudých Galén dostane možnost předvést léčbu na klinice rady Sigelia. Chudé léčí bez politické podmínky, vlivné chce svým objevem přimět k prosazení míru.
 2. Onemocní zbrojař baron Krüg. Jedná s Galénem a žádá maršála, aby válce zabránil. Neuspěje a zastřelí se. Přípravy útoku pokračují.
 3. Po vypuknutí války objeví příznaky také maršál. Jeho dcera Aneta a Pavel Krüg, synovec zemřelého barona, mu pomohou přijmout Galénovu podmínku. Před palácem se však Galén ohradí proti válečnému pokřiku. Dav ho zabije a syn z občanské rodiny rozdupe lahvičky. Maršál čeká na lékaře marně.
 
@@ -43,17 +48,15 @@ Spolu s _Válkou s mloky_ a _Matkou_ patří hra k Čapkovým reakcím na ohrož
 
 ## K ústní zkoušce
 
-> „Musí být mír!“
-
-Galén v posledním obrazu. Divák zná dohodu s maršálem, dav slyší v týchž slovech urážku.
+**V textu:** V posledním obrazu porovnej Galénovy prosby s krátkými výkřiky davu. Všimni si, jak se mění synovo chování.
 
 **Otázka:** Proč má rozhodující repliku i bezejmenný syn?
 
-**Možné hodnocení:** Nejděsivější je okamžik, kdy je dohoda už možná. Maršál dovede vydat rozkaz armádě, ale nestihne zastavit dav vychovaný jeho vlastními hesly.
+**Na co si dát pozor:** Maršál na mír přistoupí dřív, než dav zabije Galéna. Lidé na ulici o jeho rozhodnutí ještě nevědí.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ Bílá nemoc.pdf>) – znění a členění. Citovaná ukázka je na straně 74 souboru PDF.
+- [Bílá nemoc – závěrečný obraz](https://cs.wikisource.org/wiki/B%C3%ADl%C3%A1_nemoc/Akt_t%C5%99et%C3%AD_-_Obraz_t%C5%99et%C3%AD)
 - [Karel Čapek](https://www.narodni-divadlo.cz/cs/profil/karel-capek-1595427)
 - [Karel Čapek | Encyklopedie Prahy 2](https://encyklopedie.praha2.cz/osobnost/722-karel-capek)
 - [Národní divadlo Brno – archiv premiéry](https://ndbrno-onlinearchiv.cz/divadelni-inscenace/bila-nemoc-1937/)

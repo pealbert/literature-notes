@@ -3,10 +3,10 @@
 	"title": "Kytice",
 	"author": "Karel Jaromír Erben",
 	"category": "Světová a česká literatura 19. století",
-	"summary": "V Polednici stačí několik slov pronesených ve vzteku. Matka hrozí dítěti polednicí a vzápětí ho před ní chce zachránit. Obě úlohy má táž postava. Právě proto je tragédie působivější než prosté poučení o neposlušnosti.",
+	"summary": "Erbenovy balady zachycují okamžiky, kdy jediné přání nebo neuvážené slovo změní osud celé rodiny. V Polednici matka přivolá právě tu bytost, před níž pak dítě chrání.",
 	"edition": {
 		"firstPublicationOrPerformance": "Kytice z pověstí národních · 1853, dvanáct skladeb. Ve vydání z roku 1861 přibyla Lilie a samostatný oddíl Písně.",
-		"studyEdition": "Praha, Městská knihovna v Praze, 108 stran PDF. Citační záznam uvádí 2011, verze je datována 2010. Podle Československého spisovatele, Praha 1988. Český originál.",
+		"studyEdition": "Kytice – celou sbírku. Přehled zachycuje třináct básní včetně Lilie.",
 		"schoolEdition": null
 	},
 	"authorBiography": "Karel Jaromír Erben (7. 11. 1811, Miletín – 21. 11. 1870, Praha) byl básník, historik, archivář a sběratel lidových písní, říkadel a pohádek. Spolupracoval s Františkem Palackým, pracoval pro muzeum a stal se archivářem města Prahy. Vydával historické prameny i Husovy spisy. K jeho sběratelskému dílu patří Prostonárodní české písně a říkadla a Sto prostonárodních pohádek a pověstí slovanských v nářečích původních. Známé jsou jeho verze pohádek Zlatovláska a Dlouhý, Široký a Bystrozraký.",
@@ -14,7 +14,7 @@
 		"literaryType": "Lyricko-epické dílo",
 		"form": "poezie",
 		"genre": "převážně lyricko-epická balada",
-		"context": "Sevřený příběh spojuje děj s náladou, rytmem a často tragickým koncem. Úvodní báseň je také programovou básní o sbírání tradice, závěrečná Věštkyně obsahuje vlastenecké věštby. Český romantismus se projevuje zájmem o lidovou slovesnost, minulost, tajemství přírody a osud jednotlivce. Erben látky umělecky přetvořil."
+		"context": "Sevřený příběh spojuje děj s náladou, rytmem a často tragickým koncem. Úvodní báseň je také programovou básní o sbírání tradice, závěrečná Věštkyně obsahuje vlastenecké věštby. Český romantismus se projevuje zájmem o lidovou slovesnost, minulost, tajemství přírody a osud jednotlivce. Erben látky umělecky přetvořil.\nObdobí a směr: český romantismus a zájem o lidovou slovesnost.\nTéma: Co se stane, když se lidské přání střetne s řádem přírody nebo s povinností k druhému?\nMotivy: matka a dítě, vina, návrat mrtvých, voda, proměna člověka v rostlinu."
 	},
 	"content": {
 		"introduction": "Svět pověstí: chalupa, les, jezero, hřbitov či kostel. Čas určují mezní okamžiky jako poledne, večer, Štědrý večer či Velký pátek.",
@@ -78,23 +78,17 @@
 	"characters": [
 		"Postavy jsou často označovány rodinným vztahem. Matka má podle básně odlišnou úlohu: v Kytici utěšuje, v Pokladu chybuje a dostane druhou příležitost, ve Vodníkovi chrání dceru, ale zasahuje do jejího vztahu k vlastnímu dítěti. Vodník, polednice a mrtvý ženich ztělesňují různé formy hrozby. Nadpřirozený zásah není vždy spravedlivým trestem."
 	],
-	"composition": "Čtený soubor má třináct pojmenovaných skladeb, bez oddílu Písně. Básně nemají společného hrdinu. Rámují je Kytice a Věštkyně, uvnitř se vracejí situace ztráty dítěte, viny, porušení zákazu a pokání. V baladách převažuje vyprávění ve třetí osobě a přímá řeč, někdy text téměř celý tvoří rozhovor. Úvodní báseň přechází do hlasu básníka.",
+	"composition": "Sbírku spojují návraty podobných motivů v různých příbězích. Rámují ji Kytice a Věštkyně. Uvnitř sbírky se opakují motivy ztráty dítěte, viny, porušení zákazu a pokání. V baladách převažuje vyprávění ve třetí osobě a přímá řeč, někdy text téměř celý tvoří rozhovor. Úvodní báseň přechází do hlasu básníka.",
 	"languageAndStyle": "Střídání stručného vyprávění s přímou řečí urychluje děj. Opakování, paralelismus, zvukomalba, pravidelný rytmus a rým připomínají píseň. Zdrobněliny doma či v ukolébavce mohou v hrozivém prostředí působit tísnivě. Zkouškovým příkladem je Polednice, kde hovorové okřikování vystřídá ticho a úsečná závěrečná zpráva.",
 	"reception": "Sbírka ovlivnila hudbu, divadlo i film. Antonín Dvořák zpracoval Vodníka, Polednici, Zlatý kolovrat a Holoubka jako symfonické básně. Filmovou Kytici natočil F. A. Brabec (2000).",
 	"oralExam": {
-		"quote": "„Zemřela matka a do hrobu dána,“",
-		"quotePdfPage": 5,
-		"quoteContext": "První verš úvodní básně. Událost je podána úsporně a pozornost se ihned přesune k dětem.",
+		"quote": null,
+		"quotePdfPage": null,
+		"quoteContext": "Porovnej závěry Pokladu a Polednice. Která matka dostane druhou šanci a jak se při návratu do skály zachová?",
 		"question": "Která dvě pojetí mateřství lze porovnat ve Vodníkovi?",
-		"sampleAssessment": "Na baladách mě překvapuje, jak často tragédii způsobí i snaha někoho chránit. Výrazně je to vidět na obou matkách ve Vodníkovi."
+		"sampleAssessment": "První vydání obsahovalo dvanáct básní. Počet třináct platí pro podobu sbírky rozšířenou o Lilii."
 	},
 	"sources": [
-		{
-			"type": "projectFile",
-			"label": "Čtený text v projektu",
-			"href": "../Knihy k maturitě/✅ Kytice.pdf",
-			"note": "znění a členění. Citovaná ukázka je na straně 5 souboru PDF."
-		},
 		{
 			"type": "web",
 			"label": "Kytice - verze",

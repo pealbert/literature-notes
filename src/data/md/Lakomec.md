@@ -1,12 +1,12 @@
 # Lakomec — Molière
 
-Harpagon obětuje penězům i možnost rozhodnout o sňatku svých dětí. Když se mu na konci vrátí kasička, může komedie skončit šťastně pro všechny – a on sám se přitom vůbec nemusí změnit.
+Harpagon vybírá dětem partnery podle toho, kolik ho budou sňatky stát. Sám se chce oženit s Marianou, kterou miluje jeho syn Kleant.
 
 ## Dílo a vydání
 
+- **Co číst:** Lakomec – celou komedii o pěti dějstvích.
+- **Školní seznam 2027:** Mladá fronta, 1966.
 - **První uvedení nebo vydání:** L’Avare · premiéra 9. září 1668, pařížské divadlo Palais-Royal. Tisk 1669.
-- **Čtené vydání:** Jaroslav Vrchlický, Praha, Městská knihovna v Praze, 2012, 90 stran PDF. Podle vydání J. Otto, Praha 1899. Podoby jmen níže odpovídají tomuto překladu.
-- **Vydání uvedené ve školním seznamu:** Mladá fronta, 1966.
 
 ## Autor a jeho tvorba
 
@@ -16,18 +16,22 @@ Harpagon obětuje penězům i možnost rozhodnout o sňatku svých dětí. Když
 
 **Drama · próza · klasicistní charakterová komedie s prvky frašky a situační komiky.** Jediná vyhrocená vlastnost řídí téměř každé Harpagonovo rozhodnutí. Antickou předlohou byla Plautova _Komedie o hrnci_ (_Aulularia_). Postavy milenců, sluhů a dohazovačky i rychlé převraty připomínají tradici italské commedie dell’arte.
 
+- **Období a směr:** francouzský klasicismus, 17. století.
+- **Téma:** Jak touha po majetku mění rodinné vztahy v obchodní jednání?
+- **Motivy:** pokladnička, věno, půjčka na vysoký úrok, sňatek.
+
 ## Obsah a časoprostor
 
 **Paříž, Harpagonův dům a jeho bezprostřední okolí**, současnost prvních diváků. Události se odehrají během krátké doby.
 
-1. Vdovec Harpagon chce dát dceru Elisu bohatému Anselmovi, který ji přijme bez věna. Syn Kleant se má oženit s bohatou vdovou. Sám Harpagon se uchází o Marianu, do níž je zamilován právě Kleant. Elisa zatím miluje Valera, který kvůli ní slouží v domě.
+1. Vdovec Harpagon chce dát dceru Elišku bohatému Anselmovi, který ji přijme bez věna. Syn Kleant se má oženit s bohatou vdovou. Sám Harpagon se uchází o Marianu, do níž je zamilován právě Kleant. Eliška zatím miluje Valéra, který kvůli ní slouží v domě.
 2. Kleant zjistí, že lichvář ochotný poskytnout mu nevýhodnou půjčku je jeho otec. Když sluha La Flèche získá Harpagonovu ukrytou kasičku, propadne lakomec zoufalství a podezírá celé okolí.
-3. Při výslechu mluví Harpagon o krádeži a Valer vyznává lásku k Elise. Nakonec se ukáže, že Valer a Mariana jsou Anselmovy děti rozdělené při ztroskotání. Anselm zaplatí svatby. Harpagon získá kasičku zpět a souhlasí s oběma sňatky.
+3. Při výslechu mluví Harpagon o krádeži a Valér vyznává lásku k Elišce. Nakonec se ukáže, že Valér a Mariana jsou Anselmovy děti rozdělené při ztroskotání. Anselm zaplatí svatby. Harpagon získá kasičku zpět a souhlasí s oběma sňatky.
 
 ## Postavy a jejich vztahy
 
 - **Harpagon** využívá otcovskou moc i peníze ke kontrole domácnosti. Ve chvíli ztráty zachází s kasičkou téměř jako s milovanou osobou.
-- **Kleant a Elisa** hledají možnost samostatného sňatku. **Mariana** se má stát ženou otce, přestože miluje syna. **Valer** si získává Harpagonovu přízeň lichocením.
+- **Kleant a Eliška** hledají možnost samostatného sňatku. **Mariana** se má stát ženou otce, přestože miluje syna. **Valér** si získává Harpagonovu přízeň lichocením.
 - **Frosina** zkouší vydělat na dohazování. **La Flèche** jedná ve prospěch Kleanta. **Jakub** je kuchařem i kočím. Velkorysost **Anselma** tvoří protějšek Harpagonovy lakoty.
 
 ## Kompozice a způsob podání
@@ -44,17 +48,14 @@ Jméno Harpagon se stalo obecným označením lakomce. Ve francouzském filmu z 
 
 ## K ústní zkoušce
 
-> „A já, rychle k své kasičce!“
+**V textu:** Při výslechu Valéra v pátém dějství si u každé repliky určuj, o čem mluví Valér a co si pod týmiž slovy představí Harpagon.
 
-Poslední Harpagonova replika. Rozuzlení vztahů pro něj končí až návratem k penězům.
+**Otázka:** Co si pod Valérovým přiznáním představuje každý z obou mužů?
 
-**Otázka:** Co si pod Valerovým přiznáním představuje každý z obou mužů?
-
-**Možné hodnocení:** Nejpřesnější portrét lakomce pro mě není při krádeži, ale až na konci. Otec nechá rodinu oslavovat a odejde za kasičkou.
+**Na co si dát pozor:** Svatby umožní Anselm, který se ujme výdajů. Harpagon se své lakoty nevzdá ani v poslední scéně.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ Lakomec.pdf>) – znění a členění. Citovaná ukázka je na straně 89 souboru PDF.
 - [l'Avare - LAROUSSE](https://www.larousse.fr/encyclopedie/oeuvre/Avare/106856)
 - [COMÉDIE FRANÇAISE](https://www.comedie-francaise.fr/www/comedie/media/document/moliere-oeuvre-avare.pdf#page=1)
 - [Molière | Château de Versailles](https://www.chateauversailles.fr/decouvrir/histoire/grands-personnages/moliere)

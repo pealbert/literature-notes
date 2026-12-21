@@ -1,12 +1,12 @@
 # Vyhoďme ho z kola ven — Ken Kesey
 
-McMurphyho příchod vidíme očima pacienta, který dlouhá léta předstírá, že neslyší. Rozhodující proměnou příběhu je, že se tento tichý pozorovatel postupně sám odváží mluvit a jednat.
+Na psychiatrické oddělení přijde McMurphy a začne zpochybňovat pravidla sestry Ratchedové. Jeho vzdor pozoruje pacient Bromden, o němž si ostatní myslí, že neslyší a nemluví.
 
 ## Dílo a vydání
 
+- **Co číst:** Vyhoďme ho z kola ven – román ve čtyřech částech.
+- **Školní seznam 2027:** Maťa, 2001.
 - **První uvedení nebo vydání:** One Flew Over the Cuckoo’s Nest · USA, 1962, románový debut. Český překlad Jaroslava Kořána vyšel v Odeonu roku 1979.
-- **Čtené vydání:** Pracovní soubor je anglické vydání Signet / New American Library, New York, 335 stran PDF. Český tisk: Praha, Maťa, 2001, překlad Jaroslav Kořán, 402 stran.
-- **Vydání uvedené ve školním seznamu:** Maťa, 2001.
 
 ## Autor a jeho tvorba
 
@@ -15,6 +15,10 @@ McMurphyho příchod vidíme očima pacienta, který dlouhá léta předstírá,
 ## Literární zařazení a vznik
 
 **Epika · próza · psychologický a společenskokritický román s alegorickými prvky.** Uzavřené oddělení představuje v Bromdenově vidění model společnosti, která vyžaduje přizpůsobení. Kniha vyrůstá z americké kultury přelomu 50. a 60. let a předjímá témata odporu k institucím spojovaná s kontrakulturou. Anglický titul čerpá z dětského rozpočitadla.
+
+- **Období a směr:** americká próza 60. let 20. století, počátky kontrakultury.
+- **Téma:** Boj o samostatnost v prostředí, kde se poslušnost vydává za známku uzdravení.
+- **Motivy:** mlha, stroje, smích, rybářský výlet, okno.
 
 ## Obsah a časoprostor
 
@@ -44,17 +48,14 @@ Divadelní adaptaci vytvořil Dale Wasserman. Film Miloše Formana _Přelet nad 
 
 ## K ústní zkoušce
 
-> “I been away a long time.”
-
-Poslední věta románu. Smysl věty: Byl jsem dlouho pryč. Nestandardní angličtina zachovává osobní hlas člověka, který se po letech odvažuje myslet na návrat domů.
+**V textu:** Porovnej McMurphyho pokus zvednout těžký blok s Bromdenovým útěkem. Tentýž předmět ukáže, co se změnilo ve vypravěčově vztahu k vlastní síle.
 
 **Otázka:** Co by se ztratilo, kdyby celý román vyprávěl McMurphy?
 
-**Možné hodnocení:** Útěk na konci má pro mě váhu právě proto, že jsem předtím svět viděl Bromdenovýma očima. Stejná síla, kterou na začátku skrývá, mu nakonec umožní jednat.
+**Na co si dát pozor:** Vypravěčem je Bromden. Obrazy strojů a mlhy vypovídají o jeho strachu a nelze je všechny brát jako doslovný popis léčebny.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ Vyhoďme ho z kola ven.pdf>) – znění a členění. Citovaná ukázka je na straně 335 souboru PDF.
 - [Ken Kesey (1935-2001)](https://www.oregonencyclopedia.org/articles/kesey_ken/)
 - [Vyhoďme ho z kola ven - Ken Kesey | KOSMAS.cz - online knihkupectví](https://www.kosmas.cz/knihy/101645/vyhodme-ho-z-kola-ven/)
 - [One Flew Over the Cuckoo's Nest :: Miloš Forman](https://milosforman.com/en/movies/one-flew-over-the-cuckoos-nest)

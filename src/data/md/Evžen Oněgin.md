@@ -1,12 +1,12 @@
 # Evžen Oněgin — Alexandr Sergejevič Puškin
 
-Taťána napíše Oněginovi dopis, v němž mu vyzná lásku. O několik let později napíše Oněgin jí a rozhodnutí je na Taťáně. Stejná situace pak vede k jinému rozhodnutí a odhalí, co mezitím oba ztratili.
+Taťána vyzná Oněginovi lásku v dopise. Když se po letech setkají v Petrohradě, píše jí tentokrát on. Oba se musí vyrovnat s tím, co mezitím ztratili.
 
 ## Dílo a vydání
 
+- **Co číst:** Evžen Oněgin – román ve verších včetně obou milostných dopisů.
+- **Školní seznam 2027:** Odeon, 1977.
 - **První uvedení nebo vydání:** Евгений Онегин · kapitoly vycházely samostatně v letech 1825–1832, první úplné vydání 1833.
-- **Čtené vydání:** Josef Hora, Praha, Městská knihovna v Praze, 2017, 237 stran PDF. Školní tištěné vydání Odeon 1977 má podle katalogu 253 stran.
-- **Vydání uvedené ve školním seznamu:** Odeon, 1977.
 
 ## Autor a jeho tvorba
 
@@ -15,6 +15,10 @@ Taťána napíše Oněginovi dopis, v němž mu vyzná lásku. O několik let po
 ## Literární zařazení a vznik
 
 **Lyricko-epické dílo · román ve verších.** Příběh postav doprovází úvahová, intimní a přírodní lyrika. Puškin na něm pracoval v letech 1823–1831. V návaznosti na Byrona vypravěč volně odbočuje a ironicky rozmlouvá se čtenářem. Romantické téma výjimečného jedince se spojuje s realistickou kresbou peněz, četby, výchovy a povinností ruské šlechty.
+
+- **Období a směr:** ruský romantismus s prvky realismu.
+- **Téma:** Jak společenské zvyklosti ovlivňují zdánlivě osobní rozhodnutí?
+- **Motivy:** dopis, ples, souboj, knihy s poznámkami na okraji.
 
 ## Obsah a časoprostor
 
@@ -32,7 +36,7 @@ Taťána napíše Oněginovi dopis, v němž mu vyzná lásku. O několik let po
 
 ## Kompozice a způsob podání
 
-**Osm kapitol hlavního příběhu** a zrcadlová kompozice dvou vyznání a odmítnutí. V PDF jsou také doplňky, mimo jiné torzo desáté hlavy v překladu Bohumila Mathesia. Vypravěč oslovuje čtenáře v první osobě, představuje se jako Oněginův známý a o hrdinovi vypráví ve třetí osobě. Je to literárně stylizovaný hlas. Dopisy umožňují slyšet hrdiny bez jeho komentáře.
+**Osm kapitol hlavního příběhu** a zrcadlová kompozice dvou vyznání a odmítnutí. Vypravěč oslovuje čtenáře v první osobě, představuje se jako Oněginův známý a o hrdinovi vypráví ve třetí osobě. Je to literárně stylizovaný hlas. Dopisy umožňují slyšet hrdiny bez jeho komentáře.
 
 ## Jazyk a styl
 
@@ -44,17 +48,14 @@ Bělinskij přirovnal šíři společenského obrazu k encyklopedii ruského ži
 
 ## K ústní zkoušce
 
-> „A dnes, dnes řada na mně je.“
-
-Taťána při posledním rozhovoru, osmá hlava, strofa XLII. Opakování slova „dnes“ zvýrazňuje obrat rolí.
+**V textu:** Srovnej rozhovor v zahradě s posledním setkáním v Petrohradě. Kdo se v každé scéně musí smířit s odmítnutím?
 
 **Otázka:** Proč Taťána odmítá Oněgina, i když její cit trvá?
 
-**Možné hodnocení:** Taťánina proměna mě zaujala víc než Evženovo pozdní vyznání. Na konci rozlišuje, co cítí a k čemu se zavázala.
+**Na co si dát pozor:** Taťána svůj cit při posledním rozhovoru přizná. Její rozhodnutí zůstat s manželem má jiný důvod než Oněginovo první odmítnutí.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ Evžen Oněgin.pdf>) – znění a členění. Citovaná ukázka je na straně 200 souboru PDF.
 - [Metropolitan Opera – studijní průvodce románem a operou](https://www.metopera.org/globalassets/discover/education/educator-guides/eugene-onegin-25-26/eugene-onegin.pdf#page=6)
 - [Alexander Pushkin | The Poetry Foundation](https://www.poetryfoundation.org/poets/alexander-pushkin)
 - [Evžen Oněgin – Databáze českého uměleckého překladu](https://www.databaze-prekladu.cz/preklad/000077840)

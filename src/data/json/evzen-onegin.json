@@ -3,10 +3,10 @@
 	"title": "Evžen Oněgin",
 	"author": "Alexandr Sergejevič Puškin",
 	"category": "Světová a česká literatura 19. století",
-	"summary": "Taťána napíše Oněginovi dopis, v němž mu vyzná lásku. O několik let později napíše Oněgin jí a rozhodnutí je na Taťáně. Stejná situace pak vede k jinému rozhodnutí a odhalí, co mezitím oba ztratili.",
+	"summary": "Taťána vyzná Oněginovi lásku v dopise. Když se po letech setkají v Petrohradě, píše jí tentokrát on. Oba se musí vyrovnat s tím, co mezitím ztratili.",
 	"edition": {
 		"firstPublicationOrPerformance": "Евгений Онегин · kapitoly vycházely samostatně v letech 1825–1832, první úplné vydání 1833.",
-		"studyEdition": "Josef Hora, Praha, Městská knihovna v Praze, 2017, 237 stran PDF. Školní tištěné vydání Odeon 1977 má podle katalogu 253 stran.",
+		"studyEdition": "Evžen Oněgin – román ve verších včetně obou milostných dopisů.",
 		"schoolEdition": "Odeon, 1977."
 	},
 	"authorBiography": "Alexandr Sergejevič Puškin (6. 6. 1799, Moskva – 10. 2. 1837, Petrohrad, data podle gregoriánského kalendáře) pocházel ze šlechtické rodiny. Pro politicky svobodomyslné verše musel opustit hlavní město, později pobýval pod dohledem v Michajlovském. Měl přátele mezi děkabristy. Zemřel po zranění v souboji s Georgesem d’Anthèsem. Psal poezii, prózu i drama a výrazně ovlivnil moderní literární ruštinu. Další díla: Kapitánská dcerka, Piková dáma, Boris Godunov, Cikáni, Měděný jezdec, Bachčisarajská fontána.",
@@ -14,7 +14,7 @@
 		"literaryType": "Lyricko-epické dílo",
 		"form": "poezie",
 		"genre": "román ve verších",
-		"context": "Příběh postav doprovází úvahová, intimní a přírodní lyrika. Puškin na něm pracoval v letech 1823–1831. V návaznosti na Byrona vypravěč volně odbočuje a ironicky rozmlouvá se čtenářem. Romantické téma výjimečného jedince se spojuje s realistickou kresbou peněz, četby, výchovy a povinností ruské šlechty."
+		"context": "Příběh postav doprovází úvahová, intimní a přírodní lyrika. Puškin na něm pracoval v letech 1823–1831. V návaznosti na Byrona vypravěč volně odbočuje a ironicky rozmlouvá se čtenářem. Romantické téma výjimečného jedince se spojuje s realistickou kresbou peněz, četby, výchovy a povinností ruské šlechty.\nObdobí a směr: ruský romantismus s prvky realismu.\nTéma: Jak společenské zvyklosti ovlivňují zdánlivě osobní rozhodnutí?\nMotivy: dopis, ples, souboj, knihy s poznámkami na okraji."
 	},
 	"content": {
 		"introduction": "Rusko první třetiny 19. století: Petrohrad, venkovská panství a Moskva.",
@@ -31,23 +31,17 @@
 		"Taťána vyrůstá mezi romány a lidovými tradicemi. Jako jediná se dvakrát rozhodne samostatně, pokaždé za cenu osobního rizika.",
 		"Lenský je mladý nadšený básník, Oněginův protějšek. Olga, společenská a bezprostřední, se po jeho smrti provdá za jiného."
 	],
-	"composition": "Osm kapitol hlavního příběhu a zrcadlová kompozice dvou vyznání a odmítnutí. V PDF jsou také doplňky, mimo jiné torzo desáté hlavy v překladu Bohumila Mathesia. Vypravěč oslovuje čtenáře v první osobě, představuje se jako Oněginův známý a o hrdinovi vypráví ve třetí osobě. Je to literárně stylizovaný hlas. Dopisy umožňují slyšet hrdiny bez jeho komentáře.",
+	"composition": "Osm kapitol hlavního příběhu a zrcadlová kompozice dvou vyznání a odmítnutí. Vypravěč oslovuje čtenáře v první osobě, představuje se jako Oněginův známý a o hrdinovi vypráví ve třetí osobě. Je to literárně stylizovaný hlas. Dopisy umožňují slyšet hrdiny bez jeho komentáře.",
 	"languageAndStyle": "Oněginská strofa má čtrnáct veršů čtyřstopého jambu se schématem abab ccdd effe gg. V ruském originále se střídají mužská a ženská zakončení podle pevného vzorce. Dopisy mají odlišnou stavbu. Francouzština šlechtických salonů stojí vedle lidových zvyků a přírodních obrazů. Důležité jsou apostrofy, ironie i protiklady města a venkova.",
 	"reception": "Bělinskij přirovnal šíři společenského obrazu k encyklopedii ruského života. Čajkovského opera Evžen Oněgin měla premiéru roku 1879. Soustředí se na citové scény, zatímco v románu má samostatnou úlohu také vypravěč.",
 	"oralExam": {
-		"quote": "„A dnes, dnes řada na mně je.“",
-		"quotePdfPage": 200,
-		"quoteContext": "Taťána při posledním rozhovoru, osmá hlava, strofa XLII. Opakování slova „dnes“ zvýrazňuje obrat rolí.",
+		"quote": null,
+		"quotePdfPage": null,
+		"quoteContext": "Srovnej rozhovor v zahradě s posledním setkáním v Petrohradě. Kdo se v každé scéně musí smířit s odmítnutím?",
 		"question": "Proč Taťána odmítá Oněgina, i když její cit trvá?",
-		"sampleAssessment": "Taťánina proměna mě zaujala víc než Evženovo pozdní vyznání. Na konci rozlišuje, co cítí a k čemu se zavázala."
+		"sampleAssessment": "Taťána svůj cit při posledním rozhovoru přizná. Její rozhodnutí zůstat s manželem má jiný důvod než Oněginovo první odmítnutí."
 	},
 	"sources": [
-		{
-			"type": "projectFile",
-			"label": "Čtený text v projektu",
-			"href": "../Knihy k maturitě/✅ Evžen Oněgin.pdf",
-			"note": "znění a členění. Citovaná ukázka je na straně 200 souboru PDF."
-		},
 		{
 			"type": "web",
 			"label": "Metropolitan Opera – studijní průvodce románem a operou",

@@ -1,12 +1,12 @@
 # Malý princ — Antoine de Saint-Exupéry
 
-Princ zjistí, že růží jsou celé zahrady. Jeho květina se od ostatních liší tím, co pro ni dělal. Na této jednoduché zkušenosti stojí odpověď knihy na otázku, jak vzniká vztah.
+V saharské poušti se pilot setká s chlapcem z malé planetky. Princ mu vypráví, proč opustil svou růži a co se o ní dozvěděl až daleko od domova.
 
 ## Dílo a vydání
 
+- **Co číst:** Malý princ – všech 27 kapitol včetně autorových kreseb.
+- **Školní seznam 2027:** Albatros, 1989.
 - **První uvedení nebo vydání:** Le Petit Prince · poprvé New York 1943 ve francouzštině i angličtině. Ve Francii 1946, česky poprvé 1959.
-- **Čtené vydání:** Pracovní soubor v češtině má 107 stran včetně obrázků a obálky. První české vydání přeložila Zdeňka Stavinohová (Praha, SNDK, 1959), její překlad vyšel i v Albatrosu roku 1989.
-- **Vydání uvedené ve školním seznamu:** Albatros, 1989.
 
 ## Autor a jeho tvorba
 
@@ -15,6 +15,10 @@ Princ zjistí, že růží jsou celé zahrady. Jeho květina se od ostatních li
 ## Literární zařazení a vznik
 
 **Epika · próza · filozofická autorská pohádka a podobenství.** Planety se dají přejít pěšky, zvířata mluví a vypravěč kreslí. Fantastická situace otevírá konkrétní otázky o dospělosti, samotě, péči a smrti. Věnování Léonu Werthovi, příteli ve válečné Francii, spojuje pohádku s dobou exilu.
+
+- **Období a směr:** francouzská literatura v exilu za druhé světové války.
+- **Téma:** Jak z času a péče věnovaných druhému vzniká přátelství a odpovědnost?
+- **Motivy:** růže, beránek, baobaby, studna, hvězdy.
 
 ## Obsah a časoprostor
 
@@ -44,17 +48,14 @@ Kniha vychází v mnoha jazycích a má dětské i dospělé čtenáře. Mezi di
 
 ## K ústní zkoušce
 
-> „Co je důležité, je očím neviditelné.“
-
-XXI. kapitola. Liščino tajemství princ opakuje, aby si je zapamatoval.
+**V textu:** Porovnej první návštěvu růžové zahrady s návratem po rozhovoru s liškou. Růže vypadají pořád stejně, změnil se princův pohled.
 
 **Otázka:** Proč princ potřebuje potkat zahradu růží ještě před liškou?
 
-**Možné hodnocení:** Na příběhu mě oslovuje, že hodnotu růže vysvětluje úplně obyčejná činnost – princ ji každý den zaléval.
+**Na co si dát pozor:** Pilot vidí prince po uštknutí padnout. Ráno tělo nenajde. O návratu na planetku se čtenář dozvídá jen z pilotovy domněnky.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ Malý princ.pdf>) – znění a členění. Citovaná ukázka je na straně 79 souboru PDF.
 - [Les 80 ans du Petit Prince - Le Petit Prince](https://www.lepetitprince.com/les-evenements/les-80-ans-du-petit-prince/)
 - [Saint-Exupéry, Antoine de - Répertoire du patrimoine culturel du Québec](https://www.patrimoine-culturel.gouv.qc.ca/rpcq/detail.do?id=9192&methode=consulter&type=pge)
 - [Příloha 1: Tabulky vydávání _Malého prince_ v nakladatelstvích](https://dspace.cuni.cz/bitstream/handle/20.500.11956/193456/120488643.pdf?isAllowed=y&sequence=4#page=1)

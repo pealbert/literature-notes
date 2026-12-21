@@ -1,11 +1,12 @@
 # Krysař — Viktor Dyk
 
-Hammeln zahubí zvuk píšťaly, zachrání se však dva lidé díky jinému zvuku: pláči hladového dítěte. Závěrečný čin opovrhovaného rybáře obrací představu o tom, kdo ve městě něco dokáže.
+Město Hammeln odmítne zaplatit za vyhnání krys. Krysař přesto zůstává kvůli Agnes. Po její ztrátě zazní píšťala znovu, tentokrát pro obyvatele města.
 
 ## Dílo a vydání
 
+- **Co číst:** Krysař – celou novelu o 26 kapitolách.
+- **Školní seznam 2027:** Konkrétní vydání není uvedeno.
 - **První uvedení nebo vydání:** Časopisecky v Lumíru v letech 1911–1912, knižně 1915.
-- **Čtené vydání:** Praha, Městská knihovna v Praze. Citační záznam v PDF uvádí 2011, verze je datována 2010. Podle Československého spisovatele, Praha 1958. Český originál, 63 stran PDF.
 
 ## Autor a jeho tvorba
 
@@ -14,6 +15,10 @@ Hammeln zahubí zvuk píšťaly, zachrání se však dva lidé díky jinému zvu
 ## Literární zařazení a vznik
 
 **Epika · próza · symbolistní novela s baladickými rysy.** Dyk přepracoval středověkou pověst o pištci z Hamelnu. V pověsti odvádí pištec za nedodržený slib děti. U Dyka následuje píšťalu téměř celé město a důležitým motivem se stává krysařova láska. Osamělý příchozí má rysy novoromantického hrdiny.
+
+- **Období a směr:** česká literatura počátku 20. století, symbolismus a novoromantismus.
+- **Téma:** Proměna osobního zklamání v pomstu, která zasáhne celé město.
+- **Motivy:** píšťala, propast, země sedmihradská, dětský pláč.
 
 ## Obsah a časoprostor
 
@@ -43,17 +48,15 @@ Novela patří k Dykovým prózám o rozporu mezi snem a skutečností. Hamelnsk
 
 ## K ústní zkoušce
 
-> „Křik dítěte překonal zvuk píšťaly krysařovy.“
-
-Kapitola XXVI. Věta dovršuje proměnu Seppa ve chvíli, kdy se rozhoduje u propasti.
+**V textu:** V poslední kapitole zaznívají pro Seppa dva zvuky zároveň. Sleduj, jak se z posluchače písně stane člověk, který jedná.
 
 **Otázka:** Co má pro Seppa větší váhu než příslib jiného světa?
 
-**Možné hodnocení:** Nejvíc mě zasáhl skromný konec. Po velkém průvodu stačí, že jeden člověk uslyší druhého a obstará mu pití.
+**Na co si dát pozor:** Pověst vypráví o odvedených dětech. V Dykově novele odcházejí za krysařem obyvatelé města, zatímco nemluvně přežije.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ Krysař.pdf>) – znění a členění. Citovaná ukázka je na straně 62 souboru PDF.
+- [Krysař – kapitola XXVI](https://cs.wikisource.org/wiki/Krysa%C5%99/XXVI)
 - [Lexikon české literatury I](https://edicee.ucl.cas.cz/images/data/prirucky/obsah/1/Dragoni%20K%C5%99enovsk%C3%BD%20-%20Dyk%20%28s.%20595-646%29.pdf#page=49)
 - [Dyk, Viktor: Krysař | Městská knihovna v Praze](https://m.mlp.cz/katalog/titul/krysar/2474347)
 - [Česká televize – film Jiřího Barty](https://www.ceskatelevize.cz/porady/22898-krysar/)

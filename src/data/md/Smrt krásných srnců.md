@@ -1,11 +1,12 @@
 # Smrt krásných srnců — Ota Pavel
 
-Když jdou Hugo a Jiří do transportu, otec jim chce dát pořádně najíst. Aby sehnal maso, potřebuje pomoc přítele i psa, který ho zprvu neposlouchá. Rodinná láska v titulní povídce dostává podobu velmi konkrétní práce.
+Syn vzpomíná na tatínkovy obchody, rybaření i cestu pro maso před transportem starších bratrů. Stejná vynalézavost, která rodinu rozesmívá, jí za okupace pomáhá přežít.
 
 ## Dílo a vydání
 
+- **Co číst:** Smrt krásných srnců – celý povídkový soubor. Počet povídek se podle vydání liší.
+- **Školní seznam 2027:** Konkrétní vydání není uvedeno.
 - **První uvedení nebo vydání:** Český povídkový soubor, poprvé 1971. Počet povídek závisí na vydání.
-- **Čtené vydání:** Praha, Městská knihovna v Praze, 2020, 79 stran PDF. Podle vydání nakladatelství Slávka Kopecká, Praha 2004. Toto vydání obsahuje osm povídek. Český originál.
 
 ## Autor a jeho tvorba
 
@@ -15,11 +16,15 @@ Když jdou Hugo a Jiří do transportu, otec jim chce dát pořádně najíst. A
 
 **Epika · próza · cyklus autobiograficky laděných povídek.** Vzpomínkové vyprávění propojuje rodinné anekdoty s dějinami první republiky, okupace i poválečných let. Některé situace vypravěč znal z otcova podání. Autor zkušenosti vybírá a komponuje, proto knihu nelze číst jako doslovný životopis.
 
+- **Období a směr:** česká vzpomínková próza 70. let 20. století.
+- **Téma:** Otcova odvaha i slabosti v synových vzpomínkách na dětství a válku.
+- **Motivy:** Berounka, ryby, obchod, hlad, návrat do dětství.
+
 ## Obsah a časoprostor
 
 **Praha, Buštěhrad a Křivoklátsko**, zvláště řeka Berounka v Luhu pod Branovem. Rodinné vyprávění sahá od předválečných obchodních dobrodružství až k tatínkově smrti.
 
-| Povídka v pracovním vydání  | Co si vybavit                                                                                                                                |
+| Povídka                     | Co si vybavit                                                                                                                                |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | Nejdražší ve střední Evropě | Otec koupí od doktora Václavíka zdánlivě výnosný rybník. Oplatí mu podvod prodejem lednice bez vnitřního zařízení.                           |
 | Ve službách Švédska         | Obchodní úspěchy u Elektroluxu a setkání s malířem Nechlebou střídají sebevědomí prodejce s komickými rozpaky.                               |
@@ -38,7 +43,7 @@ Když jdou Hugo a Jiří do transportu, otec jim chce dát pořádně najíst. A
 
 ## Kompozice a způsob podání
 
-**Osm samostatných povídek** propojují rodina, řeka, návrat k tatínkovi a proměna doby. Převládá retrospektivní ich-forma. Vypravěč někdy rekonstruuje scény druhých nebo předběhne děj k jejich pozdějším osudům. Anekdotická příprava a pointa se střídají s elegickým zakončením. V prvním vydání mj. chyběla povídka _Prase nebude!_, proto nelze počet textů přenášet mezi vydáními. Příkladem vzpomínkového zakončení je Proškův pohřeb v titulní povídce.
+**Samostatné povídky** propojují postava tatínka a opakované návraty k Berounce. Převládá retrospektivní ich-forma. Vypravěč někdy rekonstruuje scény druhých nebo předběhne děj k jejich pozdějším osudům. Anekdotická příprava a pointa se střídají s elegickým zakončením. V prvním vydání mj. chyběla povídka _Prase nebude!_, proto nelze počet textů přenášet mezi vydáními. Příkladem vzpomínkového zakončení je Proškův pohřeb v titulní povídce.
 
 ## Jazyk a styl
 
@@ -50,17 +55,14 @@ Pavel zachycuje židovskou zkušenost okupace z pohledu rodiny, která dál milu
 
 ## K ústní zkoušce
 
-> „PŘIJDU HNED“
-
-Nápis v poslední povídce _Králíci s moudrýma očima_. Otcův běžný vzkaz se stane rozloučením až díky větě, která po něm následuje.
+**V textu:** V titulní povídce sleduj přechod od lovu s Holanem ke vzpomínce na Proškův pohřeb. Změní se čas vyprávění i jeho nálada.
 
 **Otázka:** Proč se titulní povídka po záchraně masa vrací k Proškovu pohřbu?
 
-**Možné hodnocení:** Na Pavlově stylu mě oslovuje, že čtenáře nerozesmívá někdo jiný než ten, o koho se později bojí. Je to pořád stejný tatínek.
+**Na co si dát pozor:** Smrt krásných srnců je název celé knihy i jedné povídky. Lov srnce patří k příběhu o transportu, koupě rybníka k povídce Nejdražší ve střední Evropě.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ Smrt krásných srnců.pdf>) – znění a členění. Citovaná ukázka je na straně 78 souboru PDF.
 - [Městská knihovna v Praze – katalog](https://web2.mlp.cz/marc/marc.php?key=2415245)
 - [Ota Pavel: Když jsem umíral, viděl jsem řeku. Pásmo textů z pozůstalosti a dopisů | Vltava](https://vltava.rozhlas.cz/ota-pavel-kdyz-jsem-umiral-videl-jsem-reku-pasmo-textu-z-pozustalosti-a-dopisu-8955828)
 - [Smrt krásných srnců - iVysílání | Česká televize](https://www.ceskatelevize.cz/porady/23803-smrt-krasnych-srncu/)

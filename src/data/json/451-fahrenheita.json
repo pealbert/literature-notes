@@ -3,10 +3,10 @@
 	"title": "451° Fahrenheita",
 	"author": "Ray Bradbury",
 	"category": "Světová literatura 20. a 21. století",
-	"summary": "Požárník Guy Montag poprvé začne pochybovat o své práci, když se žena rozhodne zůstat v hořícím domě se svými knihami. Co může být v knize tak cenného, že se jí člověk nevzdá ani v ohrožení života?",
+	"summary": "Požárník Guy Montag má za úkol pálit knihy. Po setkání s Clarissou se začne ptát, proč se lidé raději dívají na obrazovky, než aby spolu mluvili.",
 	"edition": {
 		"firstPublicationOrPerformance": "Fahrenheit 451 · USA, 1953. První české vydání vyšlo roku 1957.",
-		"studyEdition": "Pracovní PDF je anglický text (152 stran souboru). V české překladové tradici figurují Jarmila Emmerová a Josef Škvorecký. Odeon vydal román roku 1978 ve společném svazku s Marťanskou kronikou.",
+		"studyEdition": "451° Fahrenheita – román ve třech částech. Ve svazku s Marťanskou kronikou jde o druhé dílo.",
 		"schoolEdition": "Odeon, 1978."
 	},
 	"authorBiography": "Ray Douglas Bradbury (22. 8. 1920, Waukegan – 5. 6. 2012, Los Angeles) byl americký povídkář, romanopisec, básník a scenárista. Vyrůstal mezi knihami a výraznou část vzdělání získal v knihovnách. Spojoval sci-fi, fantastiku a horor s lyrickými obrazy. K dalším dílům patří Marťanská kronika, Ilustrovaný muž a Tudy přijde něco zlého.",
@@ -14,7 +14,7 @@
 		"literaryType": "Epika",
 		"form": "próza",
 		"genre": "dystopický sci-fi román",
-		"context": "Obrácená úloha požárníků ukazuje společenský řád zevnitř. Text vznikal v atmosféře studené války, mccarthismu a rozmachu televize, v živé paměti zůstávalo nacistické pálení knih. Bradbury rozpracoval kratší prózu The Fireman, kterou psal na pronajatém stroji v knihovně UCLA."
+		"context": "Požárníci místo hašení požárů sami zakládají ohně. Tato záměna ukazuje, komu v románu slouží státní moc. Text vznikal v atmosféře studené války, mccarthismu a rozmachu televize, v živé paměti zůstávalo nacistické pálení knih. Bradbury rozpracoval kratší prózu The Fireman, kterou psal na pronajatém stroji v knihovně UCLA.\nObdobí a směr: americká poválečná sci-fi, 50. léta 20. století.\nTéma: Cena, kterou lidé platí za pohodlí a nepřetržitou zábavu.\nMotivy: oheň, stěny s obrazovkami, mechanický ohař, fénix."
 	},
 	"content": {
 		"introduction": "Kde a kdy: nejmenované americké město v budoucnosti, později řeka a krajina za městem. V pozadí od začátku hrozí válka.",
@@ -35,19 +35,13 @@
 	"languageAndStyle": "Oheň mění význam. Zprvu ničí, v táboře za městem u něj lidé sedí a hřejí se. Mlok je znakem požárníků, mechanický ohař spojuje obraz zvířete s technikou používanou k pronásledování. Personifikace strojů působí znepokojivě právě ve scénách, kde lidé reagují mechanicky. Krátké akční věty kontrastují s obrazností Montagových vjemů.",
 	"reception": "Román spojuje státní cenzuru s dobrovolným ústupem od obtížných otázek. Beattyho výklad dějin je obhajobou jeho profese a je třeba číst jej kriticky. Název odkazuje k teplotě vznícení papíru v autorově mottu. François Truffaut román zfilmoval roku 1966, Ramin Bahrani roku 2018.",
 	"oralExam": {
-		"quote": "“IT WAS A PLEASURE TO BURN.”",
-		"quotePdfPage": 5,
-		"quoteContext": "Začátek první části. Potěšení z práce je výchozím bodem Montagovy proměny. Smysl anglické věty: Montagovi působilo radost pálit.",
+		"quote": null,
+		"quotePdfPage": null,
+		"quoteContext": "Porovnej první požár s ohněm u řeky. Sleduj, co Montag cítí a kdo stojí kolem něj.",
 		"question": "Proč závěrečný táborový oheň Montaga překvapí?",
-		"sampleAssessment": "Nejpřesvědčivější mi připadá Mildred. Zákaz knih se snadno udržuje tam, kde čtení už nikomu nechybí."
+		"sampleAssessment": "Montag má pochybnosti už před smrtí čtenářky. Už po rozhovoru s Clarissou si doma přizná, že není šťastný."
 	},
 	"sources": [
-		{
-			"type": "projectFile",
-			"label": "Čtený text v projektu",
-			"href": "../Knihy k maturitě/✅ 451° Fahrenheita.pdf",
-			"note": "znění a členění. Citovaná ukázka je na straně 5 souboru PDF."
-		},
 		{
 			"type": "web",
 			"label": "Fahrenheit 451 | National Endowment for the Arts",

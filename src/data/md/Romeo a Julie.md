@@ -1,12 +1,12 @@
 # Romeo a Julie — William Shakespeare
 
-Prolog prozradí smrt obou milenců ještě před první pouliční rvačkou. Napětí proto vyrůstá hlavně z otázky, proč nevyjde žádná z příležitostí, při nichž se tragédii ještě dalo zabránit.
+Romeo a Julie se do sebe zamilují dřív, než zjistí, že patří ke znepřáteleným rodům. Tajný sňatek má přinést usmíření, ale o svatbě ví jen hrstka lidí.
 
 ## Dílo a vydání
 
+- **Co číst:** Romeo a Julie – celou tragédii včetně úvodního prologu.
+- **Školní seznam 2027:** Československý spisovatel, 2012.
 - **První uvedení nebo vydání:** Romeo and Juliet · vznik patrně kolem let 1595–1596, první tisk 1597.
-- **Čtené vydání:** Josef Václav Sládek, Praha, Městská knihovna v Praze, 2011, 161 stran PDF. Vychází z vydání České akademie císaře Františka Josefa pro vědy, slovesnost a umění, Praha 1900.
-- **Vydání uvedené ve školním seznamu:** Československý spisovatel, 2012.
 
 ## Autor a jeho tvorba
 
@@ -15,6 +15,10 @@ Prolog prozradí smrt obou milenců ještě před první pouliční rvačkou. Na
 ## Literární zařazení a vznik
 
 **Drama · převážně veršovaná renesanční milostná tragédie.** Shakespeare využil starší italskou látku, zejména anglickou veršovanou skladbu Arthura Brookea z roku 1562. Děj soustředil do několika dnů. Pro alžbětinské drama jsou příznačné proměny prostředí a střídání lyrické, komické i tragické polohy. Osobní volbu mladých lidí omezují rodová čest, otcova autorita a veřejné násilí.
+
+- **Období a směr:** anglická renesance, alžbětinské divadlo.
+- **Téma:** Střet lásky dvou mladých lidí s požadavkem věrnosti vlastnímu rodu.
+- **Motivy:** jméno, světlo a tma, souboj, nedoručený dopis, jed.
 
 ## Obsah a časoprostor
 
@@ -44,17 +48,14 @@ Příběh inspiroval Gounodovu operu, Prokofjevův balet i muzikál _West Side S
 
 ## K ústní zkoušce
 
-> „tak ležte žertvy nenávisti naší.“
-
-Capulet v závěrečném výstupu, Sládkův překlad. „Žertvy“ znamenají oběti. Otcové konečně přiznávají svůj díl odpovědnosti.
+**V textu:** Při střetu s Tybaltem srovnej, co o Romeově zdrženlivosti ví divák a co může vědět Merkucio. Ten rozdíl vytváří dramatickou ironii.
 
 **Otázka:** Proč Romeova snaha vyhnout se souboji ostatním připadá nepochopitelná?
 
-**Možné hodnocení:** Nejsilnější mi připadá, že Romeův první pokus chovat se ke Kapuletovi jako k příbuznému okolí vyloží jako zbabělost. Smír sám nestačí, pokud o něm nikdo neví.
+**Na co si dát pozor:** Juliin nápoj pouze napodobí smrt. Romeo vypije jed, probuzená Julie použije jeho dýku.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ Romeo a Julie.pdf>) – znění a členění. Citovaná ukázka je na straně 160 souboru PDF.
 - [Dates and Sources | Romeo and Juliet | Royal Shakespeare Company](https://www.rsc.org.uk/romeo-and-juliet/about-the-play/dates-and-sources)
 - [Romeo and Juliet - Entire Play | Folger Shakespeare Library](https://www.folger.edu/explore/shakespeares-works/romeo-and-juliet/read/)
 - [Shakespeare's life | Folger Shakespeare Library](https://www.folger.edu/explore/shakespeares-life/)

@@ -3,10 +3,10 @@
 	"title": "R.U.R.",
 	"author": "Karel Čapek",
 	"category": "Česká literatura 20. a 21. století",
-	"summary": "Továrna dokáže vyrobit bytost pro každou práci. Na konci přesto neumí vyrobit to, co by ji zachránilo: život, který bude pokračovat, až jej lidé přestanou řídit.",
+	"summary": "Ředitel Domin chce výrobou robotů zbavit lidi namáhavé práce. Když se roboti vzbouří, musí poslední člověk najít způsob, jak na Zemi zachovat život.",
 	"edition": {
 		"firstPublicationOrPerformance": "R.U.R. (Rossum’s Universal Robots) · knižně 1920. První představení 2. ledna 1921 v Hradci Králové, premiéra v pražském Národním divadle 25. ledna 1921.",
-		"studyEdition": "Praha, Městská knihovna v Praze, 2009, 89 stran PDF. Podle souboru Dramata (Praha, Československý spisovatel, 1994). Český originál.",
+		"studyEdition": "R.U.R. – vstupní komedii a všechna tři dějství.",
 		"schoolEdition": null
 	},
 	"authorBiography": "Karel Čapek (9. 1. 1890, Malé Svatoňovice – 25. 12. 1938, Praha) vystudoval filozofii. Pracoval v Lidových novinách, překládal francouzskou poezii a působil ve vinohradském divadle. S bratrem Josefem napsal například Ze života hmyzu. S T. G. Masarykem vedl rozhovory, z nichž vznikly Hovory s T. G. Masarykem. K jeho tvorbě patří také Věc Makropulos, Válka s mloky, Matka a povídkové soubory. Zemřel na zápal plic za druhé republiky.",
@@ -14,14 +14,14 @@
 		"literaryType": "Drama",
 		"form": "próza",
 		"genre": "kolektivní vědeckofantastické drama s utopickým projektem a katastrofickým vývojem",
-		"context": "Po první světové válce se rozvíjela sériová výroba a vedl se spor o to, komu má technický pokrok sloužit. Čapek ukazuje několik stanovisek zaměstnanců jedné továrny. Výraz robot, odvozený od roboty, Karlovi podle jeho svědectví navrhl bratr Josef."
+		"context": "Po první světové válce se rozvíjela sériová výroba a vedl se spor o to, komu má technický pokrok sloužit. Čapek ukazuje několik stanovisek zaměstnanců jedné továrny. Výraz robot, odvozený od roboty, Karlovi podle jeho svědectví navrhl bratr Josef.\nObdobí a směr: české meziválečné drama, vědeckofantastická literatura.\nTéma: Jakou odpovědnost mají lidé vůči bytostem, které stvořili jen pro vlastní potřebu?\nMotivy: továrna, recept na výrobu života, práce rukou, oheň, Adam a Eva."
 	},
 	"content": {
 		"introduction": "Ostrov s továrnou R.U.R., smyšlená budoucnost. Události mimo ostrov poznáváme ze zpráv a z rozhovorů vedení.",
 		"plotSteps": [
 			"Helena Gloryová přichází za Ligu humanity. Ředitel Harry Domin jí vyloží rozdíl mezi starým Rossumem, který napodobil živou hmotu, a mladým Rossumem, který výrobu zjednodušil. Roboti jsou zhotoveni z umělé živé hmoty, mají těla a orgány. Helena se stane Dominovou ženou.",
 			"O deset let později lidstvo na robotech závisí, používá je i jako vojáky a přestávají se rodit děti. Dr. Gall na Helenin podnět měnil některé roboty, aby byli lidem podobnější. Vzbouření roboti obklíčí továrnu. Helena spálí výrobní postup v domnění, že další výrobu zastaví.",
-			"Po pádu továrny přežije z lidí stavitel Alquist, jenž pracoval rukama. Roboti po něm žádají, aby ztracený postup objevil. Když se mají Primus a robotka Helena podrobit zkoušce, každý se nabídne místo druhého. Alquist v nich spatří nového Adama a Evu. Závěr vyjadřuje naději na pokračování života, aniž ukazuje jejich potomky."
+			"Po pádu továrny přežije z lidí stavitel Alquist, jenž pracoval rukama. Roboti po něm žádají, aby ztracený postup objevil. Alquist pohrozí pitvou nejprve Heleně a potom Primovi. Každý se nabídne místo druhého. Alquist v nich spatří nového Adama a Evu. Závěr vyjadřuje naději na pokračování života, aniž ukazuje jejich potomky."
 		],
 		"notes": [],
 		"works": []
@@ -35,18 +35,18 @@
 	"languageAndStyle": "Technický a obchodní slovník převádí tělo na výrobek a život na náklad. Gall a Busman proto mluví o stejných robotech různě. Název Rossum připomíná české slovo „rozum“. Proti počátečnímu výkladu receptu stojí biblické obrazy stvoření v Alquistově monologu. To, co dlouho hledal ve zkumavkách, rozpozná v jednání dvojice.",
 	"reception": "Hra rychle pronikla na zahraniční jeviště a rozšířila po světě slovo robot. S pozdějšími příběhy o automatizaci ji spojuje otázka odpovědnosti za vytvořené bytosti. V Čapkově tvorbě předjímá také Válku s mloky, kde se zneužívaná pracovní síla rovněž obrátí proti lidem.",
 	"oralExam": {
-		"quote": "„Přírodo, přírodo, život nezahyne!“",
-		"quotePdfPage": 85,
-		"quoteContext": "Alquist v závěrečném monologu. Zvolání proměňuje katastrofu v naději, založenou na schopnosti jednat pro druhého.",
+		"quote": null,
+		"quotePdfPage": null,
+		"quoteContext": "Ve třetím dějství sleduj, jak Primus a Helena reagují na hrozbu pitvy. Porovnej jejich řeč s Dominovým popisem robotů na začátku.",
 		"question": "Podle čeho Alquist pozná změnu u Prima a Heleny?",
-		"sampleAssessment": "Nejpřesvědčivější je pro mě konečná zkouška. Oba roboti ukážou, co cítí, teprve když jsou ochotni něco ztratit."
+		"sampleAssessment": "Roboti mají těla z uměle vytvořené živé hmoty. Představa kovových strojů by zastřela význam Alquistových pokusů."
 	},
 	"sources": [
 		{
-			"type": "projectFile",
-			"label": "Čtený text v projektu",
-			"href": "../Knihy k maturitě/✅ R.U.R.pdf",
-			"note": "znění a členění. Citovaná ukázka je na straně 85 souboru PDF."
+			"type": "web",
+			"label": "R.U.R. – třetí dějství",
+			"href": "https://cs.wikisource.org/wiki/R.U.R./D%C4%9Bjstv%C3%AD_t%C5%99et%C3%AD",
+			"note": null
 		},
 		{
 			"type": "web",

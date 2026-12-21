@@ -3,10 +3,10 @@
 	"title": "Farma zvířat",
 	"author": "George Orwell",
 	"category": "Světová literatura 20. a 21. století",
-	"summary": "Na začátku si zvířata napíšou na zeď pravidla, aby všichni věděli, co si vůči sobě smějí dovolit. Jakmile pravidla umí přečíst a vyložit jen několik z nich, tatáž zeď začne chránit jejich vládce.",
+	"summary": "Po vyhnání hospodáře si zvířata sepíšou pravidla společného života. Prasata pak mění nápisy na zdi tak, aby ospravedlnila vlastní výsady.",
 	"edition": {
 		"firstPublicationOrPerformance": "Animal Farm: A Fairy Story · Velká Británie, 1945. Česky poprvé 1946 v překladu Jiřího Havelky.",
-		"studyEdition": "Pracovní PDF, 80 stran, uvádí překlad Gabriela Gössela ze samizdatové Edice Expedice (1979). Týž překlad vyšel v Praze v nakladatelství Práce roku 1991 a v Auroře roku 2004.",
+		"studyEdition": "Farma zvířat – celou prózu o deseti kapitolách.",
 		"schoolEdition": "Aurora, 2004."
 	},
 	"authorBiography": "George Orwell, vlastním jménem Eric Arthur Blair (25. 6. 1903, Motihári v Britské Indii – 21. 1. 1950, Londýn), byl britský prozaik, esejista a reportér. Sloužil u koloniální policie v Barmě a bojoval na republikánské straně ve španělské občanské válce. Jako demokratický socialista kritizoval imperialismus i stalinismus. Zemřel na tuberkulózu. Další díla: 1984, Hold Katalánsku, Na dně v Paříži a Londýně.",
@@ -14,7 +14,7 @@
 		"literaryType": "Epika",
 		"form": "próza",
 		"genre": "politická satira v podobě alegorické zvířecí bajky",
-		"context": "V krátkém rozsahu novely vzniká dystopický obraz. Zvířata mluví a jednají jako lidé. Orwell psal v letech 1943–1944, kdy byl Sovětský svaz spojencem Británie. Několik nakladatelů rukopis odmítlo. Vzpoura a její zneužití odkazují k ruským revolucím roku 1917 a následnému upevnění Stalinovy moci."
+		"context": "Bajka propůjčuje zvířatům lidskou řeč i politické ambice. Orwell psal v letech 1943–1944, kdy byl Sovětský svaz spojencem Británie. Několik nakladatelů rukopis odmítlo. Vzpoura a její zneužití odkazují k ruským revolucím roku 1917 a následnému upevnění Stalinovy moci.\nObdobí a směr: britská politická próza za druhé světové války.\nTéma: Jak se z příslibu rovnosti stane vláda několika zvířat nad ostatními?\nMotivy: sedm přikázání, větrný mlýn, ovčí pokřik, bič."
 	},
 	"content": {
 		"introduction": "Anglický venkov, Panská farma. Rok není určen, děj pokrývá několik let.",
@@ -35,19 +35,13 @@
 	"languageAndStyle": "Jednoduché věty a opakování připomínají bajku. Hymna Zvířata Anglie nejprve lidi vylučuje ze společného „my“, později je zakázána. Změny drobných slov v přikázáních dovolí vydávat porušení pravidla za poslušnost. Paradox závěrečného přikázání spojuje rovnost se stupňováním slova „rovný“.",
 	"reception": "Spolu s 1984 patří dílo k nejznámějším literárním rozborům totalitní moci. V Československu po roce 1948 na dlouho zmizelo z oficiálního vydávání, šířilo se i samizdatem a v exilu. Adaptace zahrnují animovaný film z roku 1954 a televizní film z roku 1999.",
 	"oralExam": {
-		"quote": "„VŠECHNA ZVÍŘATA JSOU SI ROVNA, ALE NĚKTERÁ JSOU SI ROVNĚJŠÍ“",
-		"quotePdfPage": 70,
-		"quoteContext": "Nápis v desáté kapitole. Vydává novou hierarchii za pokračování původního slibu.",
+		"quote": null,
+		"quotePdfPage": null,
+		"quoteContext": "U zákazu spaní v postelích sleduj, jak dodatek o prostěradlech změní význam celého pravidla. Kdo si ještě pamatuje původní znění?",
 		"question": "Proč má přepsání zdi větší účinek než jednorázová lež?",
-		"sampleAssessment": "Nejsilnější je pro mě Boxerův odvoz. Benjamin umí přečíst nápis na voze, jenže schopnost rozpoznat lež už přítele nezachrání."
+		"sampleAssessment": "Zvířata vyženou Jonese společně. Napoleon upevní osobní moc až později, když s pomocí psů vypudí Kuliše."
 	},
 	"sources": [
-		{
-			"type": "projectFile",
-			"label": "Čtený text v projektu",
-			"href": "../Knihy k maturitě/✅ Farma zvířat.pdf",
-			"note": "znění a členění. Citovaná ukázka je na straně 70 souboru PDF."
-		},
 		{
 			"type": "web",
 			"label": "Biography | The Orwell Foundation",

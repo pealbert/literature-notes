@@ -3,10 +3,10 @@
 	"title": "Na západní frontě klid",
 	"author": "Erich Maria Remarque",
 	"category": "Světová literatura 20. a 21. století",
-	"summary": "Na frontě se může z hlediska velení za celý den nic důležitého nestát. Tentýž den přitom může být pro konkrétního člověka poslední. Tento rozdíl mezi dvěma měřítky vysvětluje titul románu.",
+	"summary": "Pavel Bäumer odchází se spolužáky na frontu plný představ o hrdinství. V zákopech se učí přežít ze dne na den a na dovolené zjišťuje, že už nerozumí lidem doma.",
 	"edition": {
 		"firstPublicationOrPerformance": "Im Westen nichts Neues · na pokračování 1928, knižně 1929. První české vydání: Praha, Melantrich, 1929, překlad Bohumil Mathesius.",
-		"studyEdition": "České pracovní PDF (141 stran) je označeno „Vydání z roku 1929“, nemá úplnou tiráž a obsahuje chyby přepisu. Školní vydání nakladatelství Naše vojsko z roku 1967 přeložil František Gel.",
+		"studyEdition": "Na západní frontě klid – román o dvanácti kapitolách.",
 		"schoolEdition": "Naše vojsko, 1967."
 	},
 	"authorBiography": "Erich Maria Remarque, rodným jménem Erich Paul Remark (22. 6. 1898, Osnabrück – 25. 9. 1970, Locarno), byl německy píšící prozaik. Byl povolán do německé armády a na západní frontě utrpěl zranění. Po válce vystřídal různá povolání a psal pro tisk. Žil ve Švýcarsku a USA. Nacisté jeho knihy pálili a zbavili ho německého občanství. Na osudy vojáků po návratu navázal v románu Cesta zpátky. Další díla: Tři kamarádi, Jiskra života, Čas žít, čas umírat, Nebe nezná vyvolených a Noc v Lisabonu.",
@@ -14,14 +14,14 @@
 		"literaryType": "Epika",
 		"form": "próza",
 		"genre": "protiválečný generační román",
-		"context": "Realistická meziválečná próza zachycuje každodenní provoz zákopů, hlad, zranění a nudu vedle bojů. Autor čerpal ze zkušenosti vojáka, ale Pavel Bäumer je fiktivní vypravěč. Spojení „ztracená generace“ vystihuje zkušenost válkou poznamenaných mladých lidí. V užším literárněhistorickém smyslu označuje skupinu amerických autorů."
+		"context": "Realistická meziválečná próza zachycuje každodenní provoz zákopů, hlad, zranění a nudu vedle bojů. Autor čerpal ze zkušenosti vojáka, ale Pavel Bäumer je fiktivní vypravěč. Spojení „ztracená generace“ vystihuje zkušenost válkou poznamenaných mladých lidí. V užším literárněhistorickém smyslu označuje skupinu amerických autorů.\nObdobí a směr: německá meziválečná próza o první světové válce.\nTéma: Ztráta domova a životních jistot generace, která dospívá na frontě.\nMotivy: vojenské boty, hlad, kamarádství, kráter po granátu, hlášení."
 	},
 	"content": {
 		"introduction": "Západní fronta první světové války, zákopy, týl, lazaret a krátce Pavlův domov v Německu.",
 		"plotSteps": [
 			"Pavel a jeho spolužáci narukují pod vlivem učitele Kantorka. Po výcviku a prvních ztrátách se spoléhají především na přátelství a zkušenost staršího Kata. Kemmerich umírá, jeho dobré boty přecházejí na dalšího vojáka.",
 			"Na dovolené doma Pavel nedokáže rodině vysvětlit, co prožívá. V kráteru zabije francouzského vojáka a musí zůstat vedle umírajícího. Z jeho dokladů zjistí, že se jmenoval Gérard Duval a byl typografem. Nepřítel náhle získá povolání, jméno a rodinu.",
-			"Přátelé umírají nebo zůstávají zmrzačeni. Pavel nese zraněného Kata pro pomoc a až v cíli zjistí, že ho cestou zabila střepina. Nakonec padne i Pavel. Originál uvádí říjen 1918, zatímco v přiloženém českém přepisu stojí září. Závěrečná zpráva velení jeho smrt nezaznamená jako událost."
+			"Přátelé umírají nebo zůstávají zmrzačeni. Pavel nese zraněného Kata pro pomoc a až v cíli zjistí, že ho cestou zabila střepina. V říjnu 1918 padne i Pavel. Závěrečná zpráva velení jeho smrt nezaznamená jako událost."
 		],
 		"notes": [],
 		"works": []
@@ -33,21 +33,15 @@
 	],
 	"composition": "Dvanáct kapitol, epizodická stavba. Frontové výjevy střídají vzpomínky na školu a výcvik, dovolená a nemocnice. Ich-forma přechází do generačního „my“. Až závěrečné odstavce přebírá jiný hlas ve třetí osobě. Pavel nemůže vyprávět o vlastní smrti.",
 	"languageAndStyle": "Vojenské výrazy, hovorové dialogy a drsný humor vyvažují úvahové a lyrické pasáže. Motiv bot navazuje jednu smrt na další: praktická cena předmětu přetrvá jednotlivého vojáka. Strohost vojenského hlášení a obraz klidné tváře mají odlišný účinek. Jedno jednotlivce přehlédne, druhé ho vrací do zorného pole čtenáře.",
-	"reception": "Román získal mezinárodní čtenářský ohlas a v nacistickém Německu byl napadán a zakazován. K adaptacím patří film Lewise Milestonea (1930), televizní zpracování z roku 1979 a film Edwarda Bergera (2022). Motýl, ke kterému se Pavel natáhne, patří do filmu z roku 1930. Román způsob zásahu nepopisuje. Také film z roku 2022 mění okolnosti jeho smrti.",
+	"reception": "Román získal mezinárodní čtenářský ohlas a v nacistickém Německu byl napadán a zakazován. K adaptacím patří film Lewise Milestonea (1930), televizní zpracování z roku 1979 a film Edwarda Bergera (2022). Film z roku 2022 přesouvá Pavlovu smrt až na poslední den války.",
 	"oralExam": {
-		"quote": "„Gérard Duval, typograf.“",
-		"quotePdfPage": 108,
-		"quoteContext": "Devátá kapitola, čtení dokladů zabitého muže. Zkratka jména a povolání vystihne proměnu Pavlova pohledu.",
+		"quote": null,
+		"quotePdfPage": null,
+		"quoteContext": "Přečti si přechod od Pavlovy poslední úvahy k závěrečnému odstavci. Sleduj změnu osoby, délky vět a tónu.",
 		"question": "Co způsobí přechod do třetí osoby na poslední stránce?",
-		"sampleAssessment": "Nejvíc na mě působí několik slov z Duvalových dokladů. Jméno dá člověku tvář až ve chvíli, kdy už Pavel nemůže nic napravit."
+		"sampleAssessment": "Pavel padne v říjnu 1918. Román nepopisuje přesný okamžik zásahu. Scéna s motýlem pochází z filmu z roku 1930."
 	},
 	"sources": [
-		{
-			"type": "projectFile",
-			"label": "Čtený text v projektu",
-			"href": "../Knihy k maturitě/✅ Na západní frontě klid.pdf",
-			"note": "znění a členění. Citovaná ukázka je na straně 108 souboru PDF."
-		},
 		{
 			"type": "web",
 			"label": "Im Westen nichts Neues – Erich Maria Remarque-Friedenszentrum",

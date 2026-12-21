@@ -1,12 +1,12 @@
 # Na západní frontě klid — Erich Maria Remarque
 
-Na frontě se může z hlediska velení za celý den nic důležitého nestát. Tentýž den přitom může být pro konkrétního člověka poslední. Tento rozdíl mezi dvěma měřítky vysvětluje titul románu.
+Pavel Bäumer odchází se spolužáky na frontu plný představ o hrdinství. V zákopech se učí přežít ze dne na den a na dovolené zjišťuje, že už nerozumí lidem doma.
 
 ## Dílo a vydání
 
+- **Co číst:** Na západní frontě klid – román o dvanácti kapitolách.
+- **Školní seznam 2027:** Naše vojsko, 1967.
 - **První uvedení nebo vydání:** Im Westen nichts Neues · na pokračování 1928, knižně 1929. První české vydání: Praha, Melantrich, 1929, překlad Bohumil Mathesius.
-- **Čtené vydání:** České pracovní PDF (141 stran) je označeno „Vydání z roku 1929“, nemá úplnou tiráž a obsahuje chyby přepisu. Školní vydání nakladatelství Naše vojsko z roku 1967 přeložil František Gel.
-- **Vydání uvedené ve školním seznamu:** Naše vojsko, 1967.
 
 ## Autor a jeho tvorba
 
@@ -16,13 +16,17 @@ Na frontě se může z hlediska velení za celý den nic důležitého nestát. 
 
 **Epika · próza · protiválečný generační román.** Realistická meziválečná próza zachycuje každodenní provoz zákopů, hlad, zranění a nudu vedle bojů. Autor čerpal ze zkušenosti vojáka, ale Pavel Bäumer je fiktivní vypravěč. Spojení „ztracená generace“ vystihuje zkušenost válkou poznamenaných mladých lidí. V užším literárněhistorickém smyslu označuje skupinu amerických autorů.
 
+- **Období a směr:** německá meziválečná próza o první světové válce.
+- **Téma:** Ztráta domova a životních jistot generace, která dospívá na frontě.
+- **Motivy:** vojenské boty, hlad, kamarádství, kráter po granátu, hlášení.
+
 ## Obsah a časoprostor
 
 **Západní fronta první světové války**, zákopy, týl, lazaret a krátce Pavlův domov v Německu.
 
 1. Pavel a jeho spolužáci narukují pod vlivem učitele Kantorka. Po výcviku a prvních ztrátách se spoléhají především na přátelství a zkušenost staršího Kata. Kemmerich umírá, jeho dobré boty přecházejí na dalšího vojáka.
 2. Na dovolené doma Pavel nedokáže rodině vysvětlit, co prožívá. V kráteru zabije francouzského vojáka a musí zůstat vedle umírajícího. Z jeho dokladů zjistí, že se jmenoval Gérard Duval a byl typografem. Nepřítel náhle získá povolání, jméno a rodinu.
-3. Přátelé umírají nebo zůstávají zmrzačeni. Pavel nese zraněného Kata pro pomoc a až v cíli zjistí, že ho cestou zabila střepina. Nakonec padne i Pavel. **Originál uvádí říjen 1918**, zatímco v přiloženém českém přepisu stojí září. Závěrečná zpráva velení jeho smrt nezaznamená jako událost.
+3. Přátelé umírají nebo zůstávají zmrzačeni. Pavel nese zraněného Kata pro pomoc a až v cíli zjistí, že ho cestou zabila střepina. V **říjnu 1918** padne i Pavel. Závěrečná zpráva velení jeho smrt nezaznamená jako událost.
 
 ## Postavy a jejich vztahy
 
@@ -40,21 +44,18 @@ Vojenské výrazy, hovorové dialogy a drsný humor vyvažují úvahové a lyric
 
 ## Význam a ohlas
 
-Román získal mezinárodní čtenářský ohlas a v nacistickém Německu byl napadán a zakazován. K adaptacím patří film Lewise Milestonea (1930), televizní zpracování z roku 1979 a film Edwarda Bergera (2022). Motýl, ke kterému se Pavel natáhne, patří do filmu z roku 1930. Román způsob zásahu nepopisuje. Také film z roku 2022 mění okolnosti jeho smrti.
+Román získal mezinárodní čtenářský ohlas a v nacistickém Německu byl napadán a zakazován. K adaptacím patří film Lewise Milestonea (1930), televizní zpracování z roku 1979 a film Edwarda Bergera (2022). Film z roku 2022 přesouvá Pavlovu smrt až na poslední den války.
 
 ## K ústní zkoušce
 
-> „Gérard Duval, typograf.“
-
-Devátá kapitola, čtení dokladů zabitého muže. Zkratka jména a povolání vystihne proměnu Pavlova pohledu.
+**V textu:** Přečti si přechod od Pavlovy poslední úvahy k závěrečnému odstavci. Sleduj změnu osoby, délky vět a tónu.
 
 **Otázka:** Co způsobí přechod do třetí osoby na poslední stránce?
 
-**Možné hodnocení:** Nejvíc na mě působí několik slov z Duvalových dokladů. Jméno dá člověku tvář až ve chvíli, kdy už Pavel nemůže nic napravit.
+**Na co si dát pozor:** Pavel padne v říjnu 1918. Román nepopisuje přesný okamžik zásahu. Scéna s motýlem pochází z filmu z roku 1930.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ Na západní frontě klid.pdf>) – znění a členění. Citovaná ukázka je na straně 108 souboru PDF.
 - [Im Westen nichts Neues – Erich Maria Remarque-Friedenszentrum](https://www.remarque.de/de/der-autor-remarque/romane/im-westen-nichts-neues/)
 - [Na západní frontě klid](https://arl.pamatniknarodnihopisemnictvi.cz/arl-pnp/cs/detail/?idx=pnp_us_cat%2A057108)
 - [Biografie – Erich Maria Remarque-Friedenszentrum](https://www.remarque.de/de/der-mensch-remarque/biografie/)

@@ -1,11 +1,12 @@
 # Kytice — Karel Jaromír Erben
 
-V _Polednici_ stačí několik slov pronesených ve vzteku. Matka hrozí dítěti polednicí a vzápětí ho před ní chce zachránit. Obě úlohy má táž postava. Právě proto je tragédie působivější než prosté poučení o neposlušnosti.
+Erbenovy balady zachycují okamžiky, kdy jediné přání nebo neuvážené slovo změní osud celé rodiny. V Polednici matka přivolá právě tu bytost, před níž pak dítě chrání.
 
 ## Dílo a vydání
 
+- **Co číst:** Kytice – celou sbírku. Přehled zachycuje třináct básní včetně Lilie.
+- **Školní seznam 2027:** Konkrétní vydání není uvedeno.
 - **První uvedení nebo vydání:** Kytice z pověstí národních · 1853, dvanáct skladeb. Ve vydání z roku 1861 přibyla Lilie a samostatný oddíl Písně.
-- **Čtené vydání:** Praha, Městská knihovna v Praze, 108 stran PDF. Citační záznam uvádí 2011, verze je datována 2010. Podle Československého spisovatele, Praha 1988. Český originál.
 
 ## Autor a jeho tvorba
 
@@ -13,7 +14,11 @@ V _Polednici_ stačí několik slov pronesených ve vzteku. Matka hrozí dítět
 
 ## Literární zařazení a vznik
 
-**Poezie · převážně lyricko-epická balada.** Sevřený příběh spojuje děj s náladou, rytmem a často tragickým koncem. Úvodní báseň je také programovou básní o sbírání tradice, závěrečná _Věštkyně_ obsahuje vlastenecké věštby. Český romantismus se projevuje zájmem o lidovou slovesnost, minulost, tajemství přírody a osud jednotlivce. Erben látky umělecky přetvořil.
+**Lyricko-epické dílo · poezie · sbírka s převahou balad.** Sevřený příběh spojuje děj s náladou, rytmem a často tragickým koncem. Úvodní báseň je také programovou básní o sbírání tradice, závěrečná _Věštkyně_ obsahuje vlastenecké věštby. Český romantismus se projevuje zájmem o lidovou slovesnost, minulost, tajemství přírody a osud jednotlivce. Erben látky umělecky přetvořil.
+
+- **Období a směr:** český romantismus a zájem o lidovou slovesnost.
+- **Téma:** Co se stane, když se lidské přání střetne s řádem přírody nebo s povinností k druhému?
+- **Motivy:** matka a dítě, vina, návrat mrtvých, voda, proměna člověka v rostlinu.
 
 ## Obsah a časoprostor
 
@@ -41,7 +46,7 @@ Postavy jsou často označovány rodinným vztahem. **Matka** má podle básně 
 
 ## Kompozice a způsob podání
 
-Čtený soubor má **třináct pojmenovaných skladeb**, bez oddílu _Písně_. Básně nemají společného hrdinu. Rámují je _Kytice_ a _Věštkyně_, uvnitř se vracejí situace ztráty dítěte, viny, porušení zákazu a pokání. V baladách převažuje vyprávění ve třetí osobě a přímá řeč, někdy text téměř celý tvoří rozhovor. Úvodní báseň přechází do hlasu básníka.
+Sbírku spojují **návraty podobných motivů** v různých příbězích. Rámují ji _Kytice_ a _Věštkyně_. Uvnitř sbírky se opakují motivy ztráty dítěte, viny, porušení zákazu a pokání. V baladách převažuje vyprávění ve třetí osobě a přímá řeč, někdy text téměř celý tvoří rozhovor. Úvodní báseň přechází do hlasu básníka.
 
 ## Jazyk a styl
 
@@ -53,17 +58,14 @@ Sbírka ovlivnila hudbu, divadlo i film. Antonín Dvořák zpracoval _Vodníka_,
 
 ## K ústní zkoušce
 
-> „Zemřela matka a do hrobu dána,“
+**V textu:** Porovnej závěry Pokladu a Polednice. Která matka dostane druhou šanci a jak se při návratu do skály zachová?
 
-První verš úvodní básně. Událost je podána úsporně a pozornost se ihned přesune k dětem.
+**Otázka:** Která dvě pojetí mateřství lze porovnat ve Vodníkovi?
 
-**Otázka:** Která dvě pojetí mateřství lze porovnat ve _Vodníkovi_?
-
-**Možné hodnocení:** Na baladách mě překvapuje, jak často tragédii způsobí i snaha někoho chránit. Výrazně je to vidět na obou matkách ve _Vodníkovi_.
+**Na co si dát pozor:** První vydání obsahovalo dvanáct básní. Počet třináct platí pro podobu sbírky rozšířenou o Lilii.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ Kytice.pdf>) – znění a členění. Citovaná ukázka je na straně 5 souboru PDF.
 - [Kytice - verze](https://khe.ucl.cas.cz/erben/verze/2653.html)
 - [ERBEN Karel Jaromír 1811–1870 – Biografický slovník českých zemí](https://biography.hiu.cas.cz/wiki/ERBEN_Karel_Jarom%C3%ADr_1811%E2%80%931870)
 - [Životopis – Město Miletín](https://www.miletin.cz/historie/karel-jaromir-erben/zivotopis-2/)

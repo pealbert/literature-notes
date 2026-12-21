@@ -1,12 +1,12 @@
 # Hamlet — William Shakespeare
 
-Hamlet má pomstít otcovu vraždu na základě výpovědi jediného svědka – ducha. Aby získal jistotu, sám začne předstírat a režírovat. Právě rozhodnutí ověřit pravdu roztočí další řetěz úskoků.
+Duch zavražděného krále žádá syna Hamleta o pomstu. Princ chce nejdřív zjistit, zda duch mluví pravdu, a připraví na nového krále divadelní past.
 
 ## Dílo a vydání
 
+- **Co číst:** Hamlet – celou tragédii o pěti dějstvích.
+- **Školní seznam 2027:** Československý spisovatel, 2012.
 - **První uvedení nebo vydání:** Hamlet, Prince of Denmark · vznik kolem let 1600–1601, první tisk 1603. Další rané verze se od sebe liší.
-- **Čtené vydání:** Josef Václav Sládek, Praha, Městská knihovna v Praze, 2011, 188 stran PDF. Tištěná předloha: František Růžička, 1946, 179 stran.
-- **Vydání uvedené ve školním seznamu:** Československý spisovatel, 2012.
 
 ## Autor a jeho tvorba
 
@@ -15,6 +15,10 @@ Hamlet má pomstít otcovu vraždu na základě výpovědi jediného svědka –
 ## Literární zařazení a vznik
 
 **Drama · převážně veršovaná renesanční tragédie pomsty.** K látkovým předlohám patří příběh Amletha ze středověké kroniky Saxona Grammatika a jeho pozdější zpracování. Alžbětinské divadlo spojuje dvorskou politiku, nadpřirozeno, filozofickou samomluvu i hrubý žert. Pochybující jednotlivec se ocitá mezi rodinným závazkem, křesťanským svědomím a státní mocí.
+
+- **Období a směr:** anglická renesance, alžbětinské divadlo.
+- **Téma:** Jak poznat pravdu a rozhodnout se pro spravedlivý čin na dvoře plném přetvářky?
+- **Motivy:** duch, jed v uchu, hrané šílenství, divadelní představení, lebka.
 
 ## Obsah a časoprostor
 
@@ -32,7 +36,7 @@ Hamlet má pomstít otcovu vraždu na základě výpovědi jediného svědka –
 
 ## Kompozice a způsob podání
 
-**Pět dějství**, více dějových linií, změny místa a časové prodlevy. Dialogy a scénické poznámky nahrazují vypravěče. **Divadlo na divadle** vytváří situaci, v níž se divák dívá na krále, který sleduje svou vlastní vraždu přenesenou na jeviště. Monology naopak odkrývají, co Hamlet druhým nesděluje.
+**Pět dějství**, více dějových linií, změny místa a časové prodlevy. Dialogy a scénické poznámky nahrazují vypravěče. **Divadlo na divadle** obrací role. Zatímco Claudius sleduje, jak herec vlévá spícímu králi do ucha jed, Hamlet s Horaciem sledují Claudia. Monology naopak odkrývají, co Hamlet druhým nesděluje.
 
 ## Jazyk a styl
 
@@ -44,17 +48,14 @@ Hamletův spor mezi jednáním a pochybností získává v inscenacích různé 
 
 ## K ústní zkoušce
 
-> „Být čili nebýt, – ta jest otázka:“
-
-Sládkův překlad, třetí dějství. Protivné možnosti mají podobu otázky, kterou si postava klade sama.
+**V textu:** Ve třetím dějství porovnej dvě scény. Hamlet zastihne Claudia při modlitbě a vzápětí slyší v matčině pokoji hlas za závěsem.
 
 **Otázka:** Jak vražda Polonia komplikuje označení Hamleta za pouhého váhavce?
 
-**Možné hodnocení:** Zaujal mě rozdíl mezi jeho opatrností u Claudia a prudkostí za závěsem. V jednu chvíli si důkaz vyžádá, v druhé na něj vůbec nečeká.
+**Na co si dát pozor:** Claudius v hledišti sleduje obdobu vraždy svého bratra. Hamlet při představení pozoruje především královu reakci.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ Hamlet.pdf>) – znění a členění. Citovaná ukázka je na straně 84 souboru PDF.
 - [Hamlet | Folger Shakespeare Library](https://www.folger.edu/explore/shakespeares-works/hamlet/)
 - [Hamlet - Entire Play | Folger Shakespeare Library](https://www.folger.edu/explore/shakespeares-works/Hamlet/read/)
 - [Shakespeare's life | Folger Shakespeare Library](https://www.folger.edu/explore/shakespeares-life/)

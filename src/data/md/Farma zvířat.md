@@ -1,12 +1,12 @@
 # Farma zvířat — George Orwell
 
-Na začátku si zvířata napíšou na zeď pravidla, aby všichni věděli, co si vůči sobě smějí dovolit. Jakmile pravidla umí přečíst a vyložit jen několik z nich, tatáž zeď začne chránit jejich vládce.
+Po vyhnání hospodáře si zvířata sepíšou pravidla společného života. Prasata pak mění nápisy na zdi tak, aby ospravedlnila vlastní výsady.
 
 ## Dílo a vydání
 
+- **Co číst:** Farma zvířat – celou prózu o deseti kapitolách.
+- **Školní seznam 2027:** Aurora, 2004.
 - **První uvedení nebo vydání:** Animal Farm: A Fairy Story · Velká Británie, 1945. Česky poprvé 1946 v překladu Jiřího Havelky.
-- **Čtené vydání:** Pracovní PDF, 80 stran, uvádí překlad Gabriela Gössela ze samizdatové Edice Expedice (1979). Týž překlad vyšel v Praze v nakladatelství Práce roku 1991 a v Auroře roku 2004.
-- **Vydání uvedené ve školním seznamu:** Aurora, 2004.
 
 ## Autor a jeho tvorba
 
@@ -14,7 +14,11 @@ Na začátku si zvířata napíšou na zeď pravidla, aby všichni věděli, co 
 
 ## Literární zařazení a vznik
 
-**Epika · próza · politická satira v podobě alegorické zvířecí bajky.** V krátkém rozsahu novely vzniká dystopický obraz. Zvířata mluví a jednají jako lidé. Orwell psal v letech 1943–1944, kdy byl Sovětský svaz spojencem Británie. Několik nakladatelů rukopis odmítlo. Vzpoura a její zneužití odkazují k ruským revolucím roku 1917 a následnému upevnění Stalinovy moci.
+**Epika · próza · politická satira v podobě alegorické zvířecí bajky.** Bajka propůjčuje zvířatům lidskou řeč i politické ambice. Orwell psal v letech 1943–1944, kdy byl Sovětský svaz spojencem Británie. Několik nakladatelů rukopis odmítlo. Vzpoura a její zneužití odkazují k ruským revolucím roku 1917 a následnému upevnění Stalinovy moci.
+
+- **Období a směr:** britská politická próza za druhé světové války.
+- **Téma:** Jak se z příslibu rovnosti stane vláda několika zvířat nad ostatními?
+- **Motivy:** sedm přikázání, větrný mlýn, ovčí pokřik, bič.
 
 ## Obsah a časoprostor
 
@@ -44,17 +48,14 @@ Spolu s _1984_ patří dílo k nejznámějším literárním rozborům totalitn�
 
 ## K ústní zkoušce
 
-> „VŠECHNA ZVÍŘATA JSOU SI ROVNA, ALE NĚKTERÁ JSOU SI ROVNĚJŠÍ“
-
-Nápis v desáté kapitole. Vydává novou hierarchii za pokračování původního slibu.
+**V textu:** U zákazu spaní v postelích sleduj, jak dodatek o prostěradlech změní význam celého pravidla. Kdo si ještě pamatuje původní znění?
 
 **Otázka:** Proč má přepsání zdi větší účinek než jednorázová lež?
 
-**Možné hodnocení:** Nejsilnější je pro mě Boxerův odvoz. Benjamin umí přečíst nápis na voze, jenže schopnost rozpoznat lež už přítele nezachrání.
+**Na co si dát pozor:** Zvířata vyženou Jonese společně. Napoleon upevní osobní moc až později, když s pomocí psů vypudí Kuliše.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ Farma zvířat.pdf>) – znění a členění. Citovaná ukázka je na straně 70 souboru PDF.
 - [Biography | The Orwell Foundation](https://www.orwellfoundation.com/the-orwell-foundation/orwell/biography/)
 - [Animal Farm | The Orwell Foundation](https://www.orwellfoundation.com/the-orwell-foundation/orwell/books-by-orwell/animal-farm/)
 - [George Orwell v českých překladech – Plav](https://www.svetovka.cz/2008/12/12-2008-biblio/)

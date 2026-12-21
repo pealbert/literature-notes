@@ -3,10 +3,10 @@
 	"title": "Malý princ",
 	"author": "Antoine de Saint-Exupéry",
 	"category": "Světová literatura 20. a 21. století",
-	"summary": "Princ zjistí, že růží jsou celé zahrady. Jeho květina se od ostatních liší tím, co pro ni dělal. Na této jednoduché zkušenosti stojí odpověď knihy na otázku, jak vzniká vztah.",
+	"summary": "V saharské poušti se pilot setká s chlapcem z malé planetky. Princ mu vypráví, proč opustil svou růži a co se o ní dozvěděl až daleko od domova.",
 	"edition": {
 		"firstPublicationOrPerformance": "Le Petit Prince · poprvé New York 1943 ve francouzštině i angličtině. Ve Francii 1946, česky poprvé 1959.",
-		"studyEdition": "Pracovní soubor v češtině má 107 stran včetně obrázků a obálky. První české vydání přeložila Zdeňka Stavinohová (Praha, SNDK, 1959), její překlad vyšel i v Albatrosu roku 1989.",
+		"studyEdition": "Malý princ – všech 27 kapitol včetně autorových kreseb.",
 		"schoolEdition": "Albatros, 1989."
 	},
 	"authorBiography": "Antoine de Saint-Exupéry (29. 6. 1900, Lyon – 31. 7. 1944, Středozemní moře) byl francouzský letec, spisovatel a ilustrátor. Pracoval pro leteckou poštu, létal v Africe i Jižní Americe. Roku 1935 přežil havárii v poušti. Za války žil také v USA a při průzkumném letu z Korsiky se roku 1944 nevrátil. Letectví a odpovědnost za druhé zpracoval v knihách Noční let a Země lidí, k jeho dílům patří také Válečný pilot a posmrtná Citadela.",
@@ -14,7 +14,7 @@
 		"literaryType": "Epika",
 		"form": "próza",
 		"genre": "filozofická autorská pohádka a podobenství",
-		"context": "Planety se dají přejít pěšky, zvířata mluví a vypravěč kreslí. Fantastická situace otevírá konkrétní otázky o dospělosti, samotě, péči a smrti. Věnování Léonu Werthovi, příteli ve válečné Francii, spojuje pohádku s dobou exilu."
+		"context": "Planety se dají přejít pěšky, zvířata mluví a vypravěč kreslí. Fantastická situace otevírá konkrétní otázky o dospělosti, samotě, péči a smrti. Věnování Léonu Werthovi, příteli ve válečné Francii, spojuje pohádku s dobou exilu.\nObdobí a směr: francouzská literatura v exilu za druhé světové války.\nTéma: Jak z času a péče věnovaných druhému vzniká přátelství a odpovědnost?\nMotivy: růže, beránek, baobaby, studna, hvězdy."
 	},
 	"content": {
 		"introduction": "Sahara, planetka B 612, šest menších planet a Země. Osm dní s pilotem tvoří rámec delší princovy pouti.",
@@ -35,19 +35,13 @@
 	"languageAndStyle": "Jednoduché věty, opakované otázky a krátké dialogy zpomalují četbu u důležitých myšlenek. Personifikace připisuje řeč květině a zvířatům. Studna, poušť, růže nebo hvězdy nabývají nového významu podle vztahu postav. Ironický pohled na počítání hvězd zpochybňuje představu hodnoty založené na vlastnictví.",
 	"reception": "Kniha vychází v mnoha jazycích a má dětské i dospělé čtenáře. Mezi divadelními, hudebními a filmovými variacemi je animovaný film Marka Osborna (2015), který příběh doplňuje jinou dějovou linií.",
 	"oralExam": {
-		"quote": "„Co je důležité, je očím neviditelné.“",
-		"quotePdfPage": 79,
-		"quoteContext": "XXI. kapitola. Liščino tajemství princ opakuje, aby si je zapamatoval.",
+		"quote": null,
+		"quotePdfPage": null,
+		"quoteContext": "Porovnej první návštěvu růžové zahrady s návratem po rozhovoru s liškou. Růže vypadají pořád stejně, změnil se princův pohled.",
 		"question": "Proč princ potřebuje potkat zahradu růží ještě před liškou?",
-		"sampleAssessment": "Na příběhu mě oslovuje, že hodnotu růže vysvětluje úplně obyčejná činnost – princ ji každý den zaléval."
+		"sampleAssessment": "Pilot vidí prince po uštknutí padnout. Ráno tělo nenajde. O návratu na planetku se čtenář dozvídá jen z pilotovy domněnky."
 	},
 	"sources": [
-		{
-			"type": "projectFile",
-			"label": "Čtený text v projektu",
-			"href": "../Knihy k maturitě/✅ Malý princ.pdf",
-			"note": "znění a členění. Citovaná ukázka je na straně 79 souboru PDF."
-		},
 		{
 			"type": "web",
 			"label": "Les 80 ans du Petit Prince - Le Petit Prince",

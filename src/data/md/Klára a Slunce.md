@@ -1,12 +1,12 @@
 # Klára a Slunce — Kazuo Ishiguro
 
-Klára má tak dobře poznat nemocnou Josie, aby ji v případě smrti dokázala zastoupit. Může se ale něco takového naučit samotným pozorováním jedné osoby?
+Umělá přítelkyně Klára pozoruje nemocnou Josie, aby jí dokázala být nablízku. Josiina matka však od Kláry očekává, že by jednou mohla její dceru nahradit.
 
 ## Dílo a vydání
 
+- **Co číst:** Klára a Slunce – román vyprávěný Klárou v šesti částech.
+- **Školní seznam 2027:** Argo, 2022.
 - **První uvedení nebo vydání:** Klara and the Sun · anglický originál 2021, česky 2022.
-- **Čtené vydání:** Pracovní PDF: New York, Alfred A. Knopf, 2021, anglicky, 272 stran souboru. České vydání: Praha, Argo, 2022, překlad Alena Dvořáková, 344 stran.
-- **Vydání uvedené ve školním seznamu:** Argo, 2022.
 
 ## Autor a jeho tvorba
 
@@ -15,6 +15,10 @@ Klára má tak dobře poznat nemocnou Josie, aby ji v případě smrti dokázala
 ## Literární zařazení a vznik
 
 **Epika · próza · společenský a psychologický román s prvky sci-fi a dystopie.** Technické zásahy, které zvýhodňují děti ve vzdělávání, působí všedně, protože vypravěčka ostatní poměry nezná. Společenská nerovnost se nejzřetelněji ukáže na rozdílu mezi přáteli Josie a Rickem. Připomíná to otázku z _Neopouštěj mě_, kdo má právo rozhodovat o budoucnosti bytosti vytvořené pro druhé.
+
+- **Období a směr:** současná britská próza, 21. století.
+- **Téma:** Lze člověka nahradit, když se někdo dokonale naučí jeho gesta, řeč i zvyky?
+- **Motivy:** výloha, Slunce, stodola, portrét, obraz rozdělený do polí.
 
 ## Obsah a časoprostor
 
@@ -44,17 +48,14 @@ Román přenáší otázku identity do vztahu mezi dítětem, matkou a pečujíc
 
 ## K ústní zkoušce
 
-> “It was inside those who loved her.”
-
-Šestá část, závěrečný rozhovor s vedoucí obchodu. Smysl věty: Josiina jedinečnost spočívala v lidech, kteří ji milovali.
+**V textu:** Ve scéně ve stodole odděl to, co Klára pozoruje, od toho, o co Slunce žádá. Vrať se k této prosbě při Josiině uzdravení.
 
 **Otázka:** Co čtenář ví o Josiině uzdravení a co je Klářina víra?
 
-**Možné hodnocení:** Dojímá mě, že Klára dokáže popsat lidskou lásku přesněji než Capaldi, i když jí lidé přisoudí místo mezi odloženými věcmi.
+**Na co si dát pozor:** Klára jako vypravěčka zná jen část lidských plánů. Význam portrétu se proto vyjasňuje postupně i čtenáři.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ Klára a Slunce.pdf>) – znění a členění. Citovaná ukázka je na straně 269 souboru PDF.
 - [Klára a Slunce — Nakladatelství Argo](https://argo.cz/knihy/klara-a-slunce/)
 - [The Nobel Prize in Literature 2017: Biobibliographical notes](https://www.nobelprize.org/uploads/2018/06/bio-bibl-15.pdf#page=1)
 - [KLARA AND THE SUN | Sony Pictures Entertainment](https://www.sonypictures.com/movies/klaraandthesun)

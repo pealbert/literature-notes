@@ -1,12 +1,12 @@
 # Revizor — Nikolaj Vasiljevič Gogol
 
-Podvod v _Revizorovi_ začnou lidé, kteří se jej sami bojí. Úředníci přisoudí bezvýznamnému hostu takovou moc, až ji nad nimi skutečně získá.
+Úředníci očekávají tajnou kontrolu a za revizora považují zadluženého hosta v místním hostinci. Ze strachu před trestem mu sami nabídnou peníze i pohostinství.
 
 ## Dílo a vydání
 
+- **Co číst:** Revizor – celou komedii včetně závěrečné němé scény.
+- **Školní seznam 2027:** Státní pedagogické nakladatelství, 1966.
 - **První uvedení nebo vydání:** Ревизор · první uvedení v Petrohradě 1836, přepracovaná verze 1842.
-- **Čtené vydání:** Bohumil Mathesius (překlad, úprava a předmluva), Praha, Městská knihovna v Praze, 2023, 160 stran PDF. Podle vydání Jan Kobes, Praha 1947.
-- **Vydání uvedené ve školním seznamu:** Státní pedagogické nakladatelství, 1966.
 
 ## Autor a jeho tvorba
 
@@ -15,6 +15,10 @@ Podvod v _Revizorovi_ začnou lidé, kteří se jej sami bojí. Úředníci při
 ## Literární zařazení a vznik
 
 **Drama · próza · satirická komedie založená na záměně totožnosti.** Podnět k námětu poskytl Puškin. Za vlády Mikuláše I. se postavení úředníků odvíjelo od hodnosti a od přízně nadřízených. Realistická kritika korupce využívá nadsázku: instituce, které mají dohlížet na pořádek, se ze všech sil snaží své fungování zatajit.
+
+- **Období a směr:** ruský realismus první poloviny 19. století.
+- **Téma:** Jak strach z odhalení korupce přiměje úředníky, aby své jednání sami prozradili?
+- **Motivy:** tajná kontrola, dopis, úplatek vydávaný za půjčku, závěrečné ticho.
 
 ## Obsah a časoprostor
 
@@ -26,7 +30,7 @@ Podvod v _Revizorovi_ začnou lidé, kteří se jej sami bojí. Úředníci při
 
 ## Postavy a jejich vztahy
 
-- **Chlestakov** improvizuje, lže pro radost i obdiv. Do města nepřijíždí s připraveným plánem. **Správce města** (v Mathesiově překladu _policejní direktor_, jinde hejtman) je zkušený manipulátor, kterého o úsudek připraví strach o vlastní postavení.
+- **Chlestakov** improvizuje, lže pro radost i obdiv. Do města nepřijíždí s připraveným plánem. **Správce města** (hejtman) je zkušený manipulátor, kterého o úsudek připraví strach o vlastní postavení.
 - **Anna Andrejevna a Marja Antonovna** touží po společenském uznání. **Osip** je praktičtější než jeho pán a včas postřehne nebezpečí.
 - **Poštmistr Špekin** čte soukromé dopisy, **soudce Ljapkin-Tjapkin** přijímá úplatky, **Bobčinskij a Dobčinskij** proměňují domněnku v jistotu opakováním téže zprávy.
 
@@ -44,17 +48,14 @@ Petrohradská premiéra roku 1836 vyvolala spor o obraz státní správy. Souhra
 
 ## K ústní zkoušce
 
-> „Čemu se smějete? Sami sobě se smějete!“
-
-Policejní direktor v pátém dějství. Výrok má adresáta na jevišti a může dopadat i na publikum.
+**V textu:** Při rozhovoru v hostinci sleduj chvíli, kdy správce nabídne Chlestakovovi peníze. Každý řeší úplně jiný problém.
 
 **Otázka:** V čem spočívá komika první návštěvy v hostinci, jestliže se bojí obě strany?
 
-**Možné hodnocení:** Nejvtipnější je pro mě okamžik, kdy pravda vyjde najevo jen díky dalšímu úřednímu prohřešku – otevření cizího dopisu.
+**Na co si dát pozor:** Chlestakov přijíždí jako obyčejný úředník. Skutečného revizora na jevišti neuvidíme, jeho příjezd ohlásí četník.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ Revizor.pdf>) – znění a členění. Citovaná ukázka je na straně 143 souboru PDF.
 - [Pearson – dobové souvislosti a první uvedení Revizora](https://qualifications.pearson.com/content/dam/pdf/GCSE/Drama/2016/teaching-and-learning-materials/gcse-set-text-guide-government-inspector.pdf#page=7)
 - [Nikolai Gogol | New Directions Publishing](https://www.ndbooks.com/author/nikolai-gogol/)
 - [Revizor (1933) – Filmový přehled](https://www.filmovyprehled.cz/cs/film/395610/revizor)

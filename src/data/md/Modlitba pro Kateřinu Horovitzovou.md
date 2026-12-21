@@ -1,11 +1,12 @@
 # Modlitba pro Kateřinu Horovitzovou — Arnošt Lustig
 
-Brenske nechá zajatce mluvit o zavazadlech, jízdních nákladech, svatbě a lodi. Čím podrobněji popisuje jejich cestu na svobodu, tím snáze jim bere možnost poznat, kam je ve skutečnosti vede.
+Skupině židovských vězňů slibují nacisté výměnu za německé zajatce. Za každou další naději na záchranu žádá Brenske peníze. Kateřina se v poslední chvíli vzepře.
 
 ## Dílo a vydání
 
+- **Co číst:** Modlitba pro Kateřinu Horovitzovou – celou novelu o třech částech.
+- **Školní seznam 2027:** Konkrétní vydání není uvedeno.
 - **První uvedení nebo vydání:** Česká novela, Praha, Československý spisovatel, 1964.
-- **Čtené vydání:** Praha, Městská knihovna v Praze, 2026, 139 stran PDF. Vychází z vydání Mladé fronty z roku 2011. Český originál.
 
 ## Autor a jeho tvorba
 
@@ -15,9 +16,13 @@ Brenske nechá zajatce mluvit o zavazadlech, jízdních nákladech, svatbě a lo
 
 **Epika · próza · psychologická a historická novela s tématem šoa.** Řadí se ke druhé vlně české válečné prózy. Soustředí se na vnímání obětí, rozhodování pod nátlakem a jednání jednotlivce v krajní situaci. Literární postava Kateřiny navazuje na svědectví o odporu ženy před plynovou komorou v Osvětimi v říjnu 1943. Tato žena bývá spojována se jménem tanečnice Franciszky Mannové. Její totožnost není bezpečně doložena. Autor spojil tento motiv s vydíráním majetných židovských vězňů do fiktivního příběhu.
 
+- **Období a směr:** druhá vlna české prózy o druhé světové válce.
+- **Téma:** Jak pachatelé zneužívají naději na přežití a co může člověk hájit i ve chvíli, kdy už nemůže uniknout?
+- **Motivy:** vlak, peníze, doklady, svatba, modlitba.
+
 ## Obsah a časoprostor
 
-**Rok 1943**, tábor v okupovaném Polsku, vlak a cesta směrem k Hamburku, odkud má vyplout loď. Vydání používané pro rozbor začíná skupinou **dvaceti mužů s americkými pasy**: Cohenem a dalšími devatenácti.
+**Rok 1943**, tábor v okupovaném Polsku, vlak a cesta směrem k Hamburku, odkud má vyplout loď. Mezi vězni s americkými pasy je i Herman Cohen, který se pokusí zachránit Kateřinu.
 
 1. Na rampě řekne devatenáctiletá židovská tanečnice Kateřina otci, že nechce zemřít. Herman Cohen vyjedná, aby byla přidána k jeho skupině. Vězni zadržení v Itálii mají být údajně vyměněni za významné Němce.
 2. Bedřich Brenske střídá ujišťování s novými překážkami. Žádá další platby z účtů v zahraničí, předstírá řádné vyjednávání a využívá i otázku Kateřininých dokladů. Cohen a Kateřina uzavřou sňatek. Vlak a příslib nalodění v Hamburku udržují iluzi, že se skupina blíží ke svobodě.
@@ -43,17 +48,15 @@ Kniha zkoumá, jak lze zneužít rozumnou lidskou naději. Vinu za podvod nesou 
 
 ## K ústní zkoušce
 
-> „Stokrát kurážná, stokrát dobrá, tisíckrát spravedlivá, tisíckrát krásná.“
-
-Zpěv rabína v závěru třetí části. Opakování a stupňování mění poslední slova novely v modlitbu.
+**V textu:** V závěru srovnej Brenskeho úřední zprávu se zpěvem rabína Dajema. Všímej si, jak každý z nich mluví o Kateřině.
 
 **Otázka:** Proč kniha nekončí Kateřininým výstřelem?
 
-**Možné hodnocení:** Nejsilnější je pro mě rozdíl mezi Brenského hlášením a rabínovým zpěvem. Každý vypráví o stejné smrti, ale jen jeden se ještě dívá na konkrétního člověka.
+**Na co si dát pozor:** Svatba s Cohenem má Kateřině pomoci získat možnost odcestovat. Je součástí vyjednávání o záchraně života.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ Modlitba pro Kateřinu Horovitzovou.pdf>) – znění a členění. Citovaná ukázka je na straně 133 souboru PDF.
+- [Modlitba pro Kateřinu Horovitzovou – Městská knihovna v Praze](https://web2.mlp.cz/koweb/00/05/23/08/12/modlitba_pro_katerinu_horovitzovou.pdf)
 - [Arnošt Lustig - Gedenkstätte Buchenwald](https://www.buchenwald.de/geschichte/biografien/ltg-ausstellung/arnost-lustig)
 - [Modlitba pro Kateřinu Horovitzovou - iVysílání | Česká televize](https://www.ceskatelevize.cz/porady/134321-modlitba-pro-katerinu-horovitzovou/)
 - [Modlitba pro Kateřinu Horovitzovou](https://www.gmct.cz/media/files/library/PDF/Modlitba%20pro%20Kate%C5%99inu%20Horovitzovou%20-%20Arno%C5%A1t%20Lustig.pdf#page=2)

@@ -3,10 +3,10 @@
 	"title": "Klára a Slunce",
 	"author": "Kazuo Ishiguro",
 	"category": "Světová literatura 20. a 21. století",
-	"summary": "Klára má tak dobře poznat nemocnou Josie, aby ji v případě smrti dokázala zastoupit. Může se ale něco takového naučit samotným pozorováním jedné osoby?",
+	"summary": "Umělá přítelkyně Klára pozoruje nemocnou Josie, aby jí dokázala být nablízku. Josiina matka však od Kláry očekává, že by jednou mohla její dceru nahradit.",
 	"edition": {
 		"firstPublicationOrPerformance": "Klara and the Sun · anglický originál 2021, česky 2022.",
-		"studyEdition": "Pracovní PDF: New York, Alfred A. Knopf, 2021, anglicky, 272 stran souboru. České vydání: Praha, Argo, 2022, překlad Alena Dvořáková, 344 stran.",
+		"studyEdition": "Klára a Slunce – román vyprávěný Klárou v šesti částech.",
 		"schoolEdition": "Argo, 2022."
 	},
 	"authorBiography": "Kazuo Ishiguro se narodil 8. 11. 1954 v Nagasaki. V pěti letech přesídlil s rodinou do Británie, píše anglicky. Vystudoval angličtinu a filozofii a poté tvůrčí psaní. V jeho prózách vypravěči často až zpětně chápou důsledky své služby a věrnosti. Za román Soumrak dne získal Bookerovu cenu, Nobelovu cenu za literaturu obdržel roku 2017. K dalším dílům patří Neopouštěj mě a Pohřbený obr. Klára a Slunce je prvním jeho románem vydaným po Nobelově ceně.",
@@ -14,7 +14,7 @@
 		"literaryType": "Epika",
 		"form": "próza",
 		"genre": "společenský a psychologický román s prvky sci-fi a dystopie",
-		"context": "Technické zásahy, které zvýhodňují děti ve vzdělávání, působí všedně, protože vypravěčka ostatní poměry nezná. Společenská nerovnost se nejzřetelněji ukáže na rozdílu mezi přáteli Josie a Rickem. Připomíná to otázku z Neopouštěj mě, kdo má právo rozhodovat o budoucnosti bytosti vytvořené pro druhé."
+		"context": "Technické zásahy, které zvýhodňují děti ve vzdělávání, působí všedně, protože vypravěčka ostatní poměry nezná. Společenská nerovnost se nejzřetelněji ukáže na rozdílu mezi přáteli Josie a Rickem. Připomíná to otázku z Neopouštěj mě, kdo má právo rozhodovat o budoucnosti bytosti vytvořené pro druhé.\nObdobí a směr: současná britská próza, 21. století.\nTéma: Lze člověka nahradit, když se někdo dokonale naučí jeho gesta, řeč i zvyky?\nMotivy: výloha, Slunce, stodola, portrét, obraz rozdělený do polí."
 	},
 	"content": {
 		"introduction": "Blízká budoucnost, americké prostředí. Obchod s umělými přáteli, venkovský dům, stodola, město a odkladiště tvoří postupná stanoviště Klářina života.",
@@ -35,19 +35,13 @@
 	"languageAndStyle": "Zdvořilé, doslovné věty kontrastují s tím, co si lidé zamlčují. Opakování osobitého slovníku připomíná, kdo pozoruje. Personifikované Slunce vystupuje v jejím chápání jako živý dárce výživy. Přechod z výlohy na odkladiště rámuje otázku, jak společnost zachází s bytostí, která splnila svou funkci.",
 	"reception": "Román přenáší otázku identity do vztahu mezi dítětem, matkou a pečující bytostí. Umožňuje odlišit napodobení způsobu řeči od sdílené minulosti. Filmové zpracování Klara and the Sun režíroval Taika Waititi (2026).",
 	"oralExam": {
-		"quote": "“It was inside those who loved her.”",
-		"quotePdfPage": 269,
-		"quoteContext": "Šestá část, závěrečný rozhovor s vedoucí obchodu. Smysl věty: Josiina jedinečnost spočívala v lidech, kteří ji milovali.",
+		"quote": null,
+		"quotePdfPage": null,
+		"quoteContext": "Ve scéně ve stodole odděl to, co Klára pozoruje, od toho, o co Slunce žádá. Vrať se k této prosbě při Josiině uzdravení.",
 		"question": "Co čtenář ví o Josiině uzdravení a co je Klářina víra?",
-		"sampleAssessment": "Dojímá mě, že Klára dokáže popsat lidskou lásku přesněji než Capaldi, i když jí lidé přisoudí místo mezi odloženými věcmi."
+		"sampleAssessment": "Klára jako vypravěčka zná jen část lidských plánů. Význam portrétu se proto vyjasňuje postupně i čtenáři."
 	},
 	"sources": [
-		{
-			"type": "projectFile",
-			"label": "Čtený text v projektu",
-			"href": "../Knihy k maturitě/✅ Klára a Slunce.pdf",
-			"note": "znění a členění. Citovaná ukázka je na straně 269 souboru PDF."
-		},
 		{
 			"type": "web",
 			"label": "Klára a Slunce — Nakladatelství Argo",

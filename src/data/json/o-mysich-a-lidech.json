@@ -3,10 +3,10 @@
 	"title": "O myších a lidech",
 	"author": "John Steinbeck",
 	"category": "Světová literatura 20. a 21. století",
-	"summary": "George s Lenniem se od ostatních dělníků liší tím, že se po skončení práce mají ke komu vrátit. Sen o malém hospodářství dává jejich přátelství konkrétní podobu. Na konci se z téhož vyprávění stane rozloučení.",
+	"summary": "George a Lennie putují po kalifornských rančích za prací. Večer si vyprávějí o vlastním hospodářství, kde by už o jejich životě nerozhodoval cizí člověk.",
 	"edition": {
 		"firstPublicationOrPerformance": "Of Mice and Men · USA, 1937. České vydání z roku 1946 přeložil Vladimír Vendyš.",
-		"studyEdition": "České pracovní PDF, 63 stran souboru. Titulní údaje výslovně připisují překlad Vladimíru Vendyšovi a Blance Knotkové-Čapkové. Rok a nakladatel tohoto přepisu nejsou uvedeny.",
+		"studyEdition": "O myších a lidech – celou novelu o šesti částech.",
 		"schoolEdition": "Československý spisovatel, 1969."
 	},
 	"authorBiography": "John Steinbeck (27. 2. 1902, Salinas v Kalifornii – 20. 12. 1968, New York) byl americký prozaik. Znal kraj zemědělských dělníků kolem Salinas a pracoval také manuálně. Ve třicátých letech psal o sociální nejistotě a putování za obživou. Za Hrozny hněvu získal Pulitzerovu cenu, Nobelovu cenu za literaturu roku 1962. Další knihy: Na východ od ráje, Pláň Tortilla, Na plechárně a Perla.",
@@ -14,14 +14,14 @@
 		"literaryType": "Epika",
 		"form": "próza",
 		"genre": "sociální novela s dramatickou stavbou",
-		"context": "Hospodářská krize třicátých let tvoří pozadí příběhu lidí, kteří střídají ranče a nemají vlastní půdu. Název odkazuje k básni Roberta Burnse To a Mouse: i pečlivě uspořádané plány lidí a zvířat mohou selhat. Obsah vyjevují především rozhovory a gesta, scény jsou snadno představitelné na jevišti."
+		"context": "Hospodářská krize třicátých let tvoří pozadí příběhu lidí, kteří střídají ranče a nemají vlastní půdu. Název odkazuje k básni Roberta Burnse To a Mouse: i pečlivě uspořádané plány lidí a zvířat mohou selhat. Obsah vyjevují především rozhovory a gesta, scény jsou snadno představitelné na jevišti.\nObdobí a směr: americká meziválečná literatura, sociální realismus.\nTéma: Proč je pro osamělé námezdní dělníky tak těžké udržet si přátelství a získat vlastní domov?\nMotivy: králíci, myš, starý pes, řeka, vysněná farma."
 	},
 	"content": {
 		"introduction": "Kalifornie u města Soledad, řeka Salinas a blízký ranč. Události zabírají několik dní.",
 		"plotSteps": [
 			"George Milton a Lennie Small hledají nové zaměstnání. Z předchozího místa ve Weedu utekli po incidentu, kdy Lennie sevřel dívčí šaty. George určí místo u řeky, kam se má Lennie vrátit, kdyby se něco přihodilo.",
 			"Na ranči se k jejich plánu koupit malé hospodářství přidá starý Candy se svými úsporami. Curley si na Lennieho troufá a při potyčce mu Lennie rozdrtí ruku. Candy mezitím dovolí zastřelit svého starého psa a lituje, že to nechal na cizím člověku.",
-			"Lennie nechtěně zabije štěně. Osamělá Curleyova žena mu dovolí sáhnout na své vlasy. Když se poleká a brání, Lennie ji ji při pokusu umlčet nechtěně usmrtí. Uteče k řece. George ho najde před pronásledovateli, naposledy mu vypráví o králících a zastřelí ho. Slim jako jediný pochopí tíhu jeho rozhodnutí."
+			"Lennie nechtěně zabije štěně. Osamělá Curleyova žena mu dovolí sáhnout na své vlasy. Když se poleká a brání, Lennie ji při pokusu umlčet nechtěně usmrtí. Uteče k řece. George ho najde před pronásledovateli, naposledy mu vypráví o králících a zastřelí ho. Slim jako jediný pochopí tíhu jeho rozhodnutí."
 		],
 		"notes": [],
 		"works": []
@@ -35,19 +35,13 @@
 	"languageAndStyle": "Lyricky přesný popis řeky kontrastuje s hovorovou, místy hrubou řečí mužů. Přezdívky a jazyk vyznačují hierarchii ranče. Opakování vyprávění o hospodářství má účinek uklidňujícího rituálu. Mlčení mezi replikami umožňuje pozorovat, co jsou postavy ochotny si skutečně říci.",
 	"reception": "Novela propojuje nesplněný americký sen s osamělostí sezónních dělníků. Georgeovo poslední rozhodnutí ponechává prostor ke sporu o péči, bezmoc a odpovědnost. Steinbeck látku zpracoval i pro jeviště. Ve filmu z roku 1992 hrál George režisér Gary Sinise a Lennieho John Malkovich.",
 	"oralExam": {
-		"quote": "„Ty jsi přece, Georgi, musel.“",
-		"quotePdfPage": 63,
-		"quoteContext": "Slim po Lennieho smrti, šestá část. Jde o Slimovu útěchu a jeho úsudek, nikoli o závazný soud vypravěče.",
+		"quote": null,
+		"quotePdfPage": null,
+		"quoteContext": "Srovnej rozhovor po smrti Candyho psa s poslední scénou u řeky. Kdo má zbraň a kdo za rozhodnutí ponese odpovědnost?",
 		"question": "Jak Candyho lítost po zastřelení psa mění význam poslední scény?",
-		"sampleAssessment": "Návrat k řece na mě působí silně proto, že už znám slova o králících. Tentokrát jim věří jen jeden z přátel."
+		"sampleAssessment": "Lennie uteče k řece podle dřívější dohody s Georgem. Návrat na místo z úvodu uzavírá příběh do kruhu."
 	},
 	"sources": [
-		{
-			"type": "projectFile",
-			"label": "Čtený text v projektu",
-			"href": "../Knihy k maturitě/✅ O myších a lidech.pdf",
-			"note": "znění a členění. Citovaná ukázka je na straně 63 souboru PDF."
-		},
 		{
 			"type": "web",
 			"label": "Manitoba Opera – Of Mice and Men, průvodce předlohou a adaptací",

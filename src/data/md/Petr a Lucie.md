@@ -1,12 +1,12 @@
 # Petr a Lucie — Romain Rolland
 
-Válečná zpráva o zásahu pařížského kostela se u Rollanda promění v příběh dvou lidí. Od prvního setkání víme, kolik času jim zbývá: autor datum konce vytiskl ještě před začátek vyprávění.
+V Paříži za první světové války spojí nálet dva cizí lidi v metru. Petr má brzy narukovat. S Lucií chtějí alespoň o čase, který jim zbývá, rozhodovat sami.
 
 ## Dílo a vydání
 
+- **Co číst:** Petr a Lucie – celou novelu od setkání v metru po Velký pátek.
+- **Školní seznam 2027:** Odeon, 1970.
 - **První uvedení nebo vydání:** Pierre et Luce · napsáno v srpnu 1918, knižně 1920.
-- **Čtené vydání:** Jaroslav Zaorálek, Praha, Městská knihovna v Praze, 2018, 60 stran PDF. Text podle vydání Melantrich, Praha 1984.
-- **Vydání uvedené ve školním seznamu:** Odeon, 1970.
 
 ## Autor a jeho tvorba
 
@@ -15,6 +15,10 @@ Válečná zpráva o zásahu pařížského kostela se u Rollanda promění v p�
 ## Literární zařazení a vznik
 
 **Epika · próza · milostná a protiválečná psychologická novela.** Krátký příběh soustřeďuje dvě postavy, jeden vztah a jedinou katastrofu. Vychází ze skutečného německého dělostřeleckého zásahu kostela Saint-Gervais v Paříži na Velký pátek roku 1918. Dvojice je literární fikce. Dílo patří k humanistické a pacifistické evropské próze.
+
+- **Období a směr:** francouzská protiválečná próza z doby první světové války.
+- **Téma:** Co může dvěma mladým lidem dát láska v době, kdy nemohou plánovat budoucnost?
+- **Motivy:** dotek rukou, malované kopie, jaro, kostelní pilíř.
 
 ## Obsah a časoprostor
 
@@ -32,7 +36,7 @@ Válečná zpráva o zásahu pařížského kostela se u Rollanda promění v p�
 
 ## Kompozice a způsob podání
 
-Děj postupuje **chronologicky v krátkých výjevech**, které jsou v tomto vydání oddělené například hvězdičkami. Rozhovory se střídají s úvahami a lyrickými popisy. Vypravěč ve třetí osobě vstupuje do myšlenek obou postav a komentuje generační zkušenost. Jaro a probouzející se vztah běží souběžně s přibližujícím se násilím.
+Děj postupuje **chronologicky v krátkých výjevech**. Rozhovory se střídají s úvahami a lyrickými popisy. Vypravěč ve třetí osobě vstupuje do myšlenek obou postav a komentuje generační zkušenost. Jaro a probouzející se vztah běží souběžně s přibližujícím se násilím.
 
 ## Jazyk a styl
 
@@ -44,17 +48,14 @@ Válku lze ukázat i bez jediné frontové bitvy: mění práci, rodinné vztahy
 
 ## K ústní zkoušce
 
-> „A mohutný pilíř je naráz pohřbil pod svými sutinami.“
-
-Poslední věta příběhu. Po dlouhém popisu Luciina objetí ji uzavírá jediné krátké sdělení.
+**V textu:** Vrať se od poslední věty k setkání v metru. V metru se neznámí lidé chytnou za ruce. V kostele se Lucie vědomě snaží Petra ochránit.
 
 **Otázka:** Jak souvisí první dotek v metru s poslední scénou v kostele?
 
-**Možné hodnocení:** Nejvíc na mě působí Luciino gesto. V okamžiku výbuchu se všechno, co si předtím řekli o lásce, promění v jediný pohyb.
+**Na co si dát pozor:** V závěru zasáhne pařížský kostel dělostřelecký granát. Letecký útok patří k úvodní scéně.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ Petr a Lucie.pdf>) – znění a členění. Citovaná ukázka je na straně 59 souboru PDF.
 - [Pierre et Luce | Romain Rolland](https://www.romain-rolland.net/en/romans/pierre-et-luce)
 - [Pierre et Luce - Wikisource](https://fr.wikisource.org/wiki/Pierre_et_Luce)
 - [All Nobel Prizes - NobelPrize.org](https://www.nobelprize.org/prizes/lists/all-nobel-prizes/all/)

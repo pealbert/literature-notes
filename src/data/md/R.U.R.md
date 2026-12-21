@@ -1,11 +1,12 @@
 # R.U.R. — Karel Čapek
 
-Továrna dokáže vyrobit bytost pro každou práci. Na konci přesto neumí vyrobit to, co by ji zachránilo: život, který bude pokračovat, až jej lidé přestanou řídit.
+Ředitel Domin chce výrobou robotů zbavit lidi namáhavé práce. Když se roboti vzbouří, musí poslední člověk najít způsob, jak na Zemi zachovat život.
 
 ## Dílo a vydání
 
+- **Co číst:** R.U.R. – vstupní komedii a všechna tři dějství.
+- **Školní seznam 2027:** Konkrétní vydání není uvedeno.
 - **První uvedení nebo vydání:** R.U.R. (Rossum’s Universal Robots) · knižně 1920. První představení 2. ledna 1921 v Hradci Králové, premiéra v pražském Národním divadle 25. ledna 1921.
-- **Čtené vydání:** Praha, Městská knihovna v Praze, 2009, 89 stran PDF. Podle souboru Dramata (Praha, Československý spisovatel, 1994). Český originál.
 
 ## Autor a jeho tvorba
 
@@ -15,13 +16,17 @@ Továrna dokáže vyrobit bytost pro každou práci. Na konci přesto neumí vyr
 
 **Drama · próza · kolektivní vědeckofantastické drama s utopickým projektem a katastrofickým vývojem.** Po první světové válce se rozvíjela sériová výroba a vedl se spor o to, komu má technický pokrok sloužit. Čapek ukazuje několik stanovisek zaměstnanců jedné továrny. Výraz **robot**, odvozený od roboty, Karlovi podle jeho svědectví navrhl bratr Josef.
 
+- **Období a směr:** české meziválečné drama, vědeckofantastická literatura.
+- **Téma:** Jakou odpovědnost mají lidé vůči bytostem, které stvořili jen pro vlastní potřebu?
+- **Motivy:** továrna, recept na výrobu života, práce rukou, oheň, Adam a Eva.
+
 ## Obsah a časoprostor
 
 **Ostrov s továrnou R.U.R., smyšlená budoucnost.** Události mimo ostrov poznáváme ze zpráv a z rozhovorů vedení.
 
 1. Helena Gloryová přichází za Ligu humanity. Ředitel Harry Domin jí vyloží rozdíl mezi starým Rossumem, který napodobil živou hmotu, a mladým Rossumem, který výrobu zjednodušil. Roboti jsou zhotoveni z umělé živé hmoty, mají těla a orgány. Helena se stane Dominovou ženou.
 2. O deset let později lidstvo na robotech závisí, používá je i jako vojáky a přestávají se rodit děti. Dr. Gall na Helenin podnět měnil některé roboty, aby byli lidem podobnější. Vzbouření roboti obklíčí továrnu. Helena spálí výrobní postup v domnění, že další výrobu zastaví.
-3. Po pádu továrny přežije z lidí stavitel Alquist, jenž pracoval rukama. Roboti po něm žádají, aby ztracený postup objevil. Když se mají Primus a robotka Helena podrobit zkoušce, každý se nabídne místo druhého. Alquist v nich spatří nového Adama a Evu. Závěr vyjadřuje naději na pokračování života, aniž ukazuje jejich potomky.
+3. Po pádu továrny přežije z lidí stavitel Alquist, jenž pracoval rukama. Roboti po něm žádají, aby ztracený postup objevil. Alquist pohrozí pitvou nejprve Heleně a potom Primovi. Každý se nabídne místo druhého. Alquist v nich spatří nového Adama a Evu. Závěr vyjadřuje naději na pokračování života, aniž ukazuje jejich potomky.
 
 ## Postavy a jejich vztahy
 
@@ -43,17 +48,15 @@ Hra rychle pronikla na zahraniční jeviště a rozšířila po světě slovo _r
 
 ## K ústní zkoušce
 
-> „Přírodo, přírodo, život nezahyne!“
-
-Alquist v závěrečném monologu. Zvolání proměňuje katastrofu v naději, založenou na schopnosti jednat pro druhého.
+**V textu:** Ve třetím dějství sleduj, jak Primus a Helena reagují na hrozbu pitvy. Porovnej jejich řeč s Dominovým popisem robotů na začátku.
 
 **Otázka:** Podle čeho Alquist pozná změnu u Prima a Heleny?
 
-**Možné hodnocení:** Nejpřesvědčivější je pro mě konečná zkouška. Oba roboti ukážou, co cítí, teprve když jsou ochotni něco ztratit.
+**Na co si dát pozor:** Roboti mají těla z uměle vytvořené živé hmoty. Představa kovových strojů by zastřela význam Alquistových pokusů.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ R.U.R.pdf>) – znění a členění. Citovaná ukázka je na straně 85 souboru PDF.
+- [R.U.R. – třetí dějství](https://cs.wikisource.org/wiki/R.U.R./D%C4%9Bjstv%C3%AD_t%C5%99et%C3%AD)
 - [České slovo ROBOT slaví v letošním roce 100. výročí | Velvyslanectví České republiky v Kodani](https://mzv.gov.cz/copenhagen/cz/kultura_skolstvi_cesi_v_dansku/kultura/literatura/ceske_slovo_robot_slavi_v_letosnim_roce.html)
 - [Karel Čapek](https://www.narodni-divadlo.cz/cs/profil/karel-capek-1595427)
 - [Bibliografie českých vydání R.U.R.](https://www.legie.info/kniha/2488-r-u-r-rossum-s-universal-robots/vydani)

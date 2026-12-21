@@ -3,10 +3,10 @@
 	"title": "Modlitba pro Kateřinu Horovitzovou",
 	"author": "Arnošt Lustig",
 	"category": "Česká literatura 20. a 21. století",
-	"summary": "Brenske nechá zajatce mluvit o zavazadlech, jízdních nákladech, svatbě a lodi. Čím podrobněji popisuje jejich cestu na svobodu, tím snáze jim bere možnost poznat, kam je ve skutečnosti vede.",
+	"summary": "Skupině židovských vězňů slibují nacisté výměnu za německé zajatce. Za každou další naději na záchranu žádá Brenske peníze. Kateřina se v poslední chvíli vzepře.",
 	"edition": {
 		"firstPublicationOrPerformance": "Česká novela, Praha, Československý spisovatel, 1964.",
-		"studyEdition": "Praha, Městská knihovna v Praze, 2026, 139 stran PDF. Vychází z vydání Mladé fronty z roku 2011. Český originál.",
+		"studyEdition": "Modlitba pro Kateřinu Horovitzovou – celou novelu o třech částech.",
 		"schoolEdition": null
 	},
 	"authorBiography": "Arnošt Lustig (21. 12. 1926, Praha – 26. 2. 2011, Praha) byl český židovský prozaik a scenárista. Jako dospívající prošel Terezínem, Osvětimí a Buchenwaldem. Na konci války uprchl z transportu. Pracoval jako novinář, po roce 1968 odešel do exilu a ve Spojených státech učil na univerzitě ve Washingtonu. Po roce 1989 opět pobýval v Česku. Dětem a mladým lidem vystaveným nacistické perzekuci se věnoval také v knihách Noc a naděje, Démanty noci, Dita Saxová, Nemilovaná a Colette.",
@@ -14,10 +14,10 @@
 		"literaryType": "Epika",
 		"form": "próza",
 		"genre": "psychologická a historická novela s tématem šoa",
-		"context": "Řadí se ke druhé vlně české válečné prózy. Soustředí se na vnímání obětí, rozhodování pod nátlakem a jednání jednotlivce v krajní situaci. Literární postava Kateřiny navazuje na svědectví o odporu ženy před plynovou komorou v Osvětimi v říjnu 1943. Tato žena bývá spojována se jménem tanečnice Franciszky Mannové. Její totožnost není bezpečně doložena. Autor spojil tento motiv s vydíráním majetných židovských vězňů do fiktivního příběhu."
+		"context": "Řadí se ke druhé vlně české válečné prózy. Soustředí se na vnímání obětí, rozhodování pod nátlakem a jednání jednotlivce v krajní situaci. Literární postava Kateřiny navazuje na svědectví o odporu ženy před plynovou komorou v Osvětimi v říjnu 1943. Tato žena bývá spojována se jménem tanečnice Franciszky Mannové. Její totožnost není bezpečně doložena. Autor spojil tento motiv s vydíráním majetných židovských vězňů do fiktivního příběhu.\nObdobí a směr: druhá vlna české prózy o druhé světové válce.\nTéma: Jak pachatelé zneužívají naději na přežití a co může člověk hájit i ve chvíli, kdy už nemůže uniknout?\nMotivy: vlak, peníze, doklady, svatba, modlitba."
 	},
 	"content": {
-		"introduction": "Rok 1943, tábor v okupovaném Polsku, vlak a cesta směrem k Hamburku, odkud má vyplout loď. Vydání používané pro rozbor začíná skupinou dvaceti mužů s americkými pasy: Cohenem a dalšími devatenácti.",
+		"introduction": "Rok 1943, tábor v okupovaném Polsku, vlak a cesta směrem k Hamburku, odkud má vyplout loď. Mezi vězni s americkými pasy je i Herman Cohen, který se pokusí zachránit Kateřinu.",
 		"plotSteps": [
 			"Na rampě řekne devatenáctiletá židovská tanečnice Kateřina otci, že nechce zemřít. Herman Cohen vyjedná, aby byla přidána k jeho skupině. Vězni zadržení v Itálii mají být údajně vyměněni za významné Němce.",
 			"Bedřich Brenske střídá ujišťování s novými překážkami. Žádá další platby z účtů v zahraničí, předstírá řádné vyjednávání a využívá i otázku Kateřininých dokladů. Cohen a Kateřina uzavřou sňatek. Vlak a příslib nalodění v Hamburku udržují iluzi, že se skupina blíží ke svobodě.",
@@ -35,18 +35,18 @@
 	"languageAndStyle": "Brenskeho dlouhá zdvořilá souvětí, tituly a eufemismy propůjčují násilí podobu obchodní dohody. Opakování podmínek prodlužuje čekání. Smlouvané obnosy a závěrečný zpěv představují dva neslučitelné způsoby, jak vyjádřit hodnotu života. Název získá plný význam až v posledním odstavci.",
 	"reception": "Kniha zkoumá, jak lze zneužít rozumnou lidskou naději. Vinu za podvod nesou jeho původci. Televizní adaptaci natočil Antonín Moskalyk roku 1965, Kateřinu hrála Lenka Fišerová. Novela se stala také předlohou divadelních zpracování.",
 	"oralExam": {
-		"quote": "„Stokrát kurážná, stokrát dobrá, tisíckrát spravedlivá, tisíckrát krásná.“",
-		"quotePdfPage": 133,
-		"quoteContext": "Zpěv rabína v závěru třetí části. Opakování a stupňování mění poslední slova novely v modlitbu.",
+		"quote": null,
+		"quotePdfPage": null,
+		"quoteContext": "V závěru srovnej Brenskeho úřední zprávu se zpěvem rabína Dajema. Všímej si, jak každý z nich mluví o Kateřině.",
 		"question": "Proč kniha nekončí Kateřininým výstřelem?",
-		"sampleAssessment": "Nejsilnější je pro mě rozdíl mezi Brenského hlášením a rabínovým zpěvem. Každý vypráví o stejné smrti, ale jen jeden se ještě dívá na konkrétního člověka."
+		"sampleAssessment": "Svatba s Cohenem má Kateřině pomoci získat možnost odcestovat. Je součástí vyjednávání o záchraně života."
 	},
 	"sources": [
 		{
-			"type": "projectFile",
-			"label": "Čtený text v projektu",
-			"href": "../Knihy k maturitě/✅ Modlitba pro Kateřinu Horovitzovou.pdf",
-			"note": "znění a členění. Citovaná ukázka je na straně 133 souboru PDF."
+			"type": "web",
+			"label": "Modlitba pro Kateřinu Horovitzovou – Městská knihovna v Praze",
+			"href": "https://web2.mlp.cz/koweb/00/05/23/08/12/modlitba_pro_katerinu_horovitzovou.pdf",
+			"note": null
 		},
 		{
 			"type": "web",

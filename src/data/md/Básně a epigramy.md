@@ -1,11 +1,12 @@
 # Básně a epigramy — Karel Havlíček Borovský
 
-Epigram _Demokratský_ vystačí s ledem, pánem a sedlákem. Uklouzne jeden, následky nese druhý. Na takto konkrétním obratu lze vysvětlit Havlíčkovu politickou satiru.
+Havlíček v několika verších obrací role mocných a bezmocných. V epigramu Demokratský uklouzne pán, ale následky pádu odnese sedlák.
 
 ## Dílo a vydání
 
-- **První uvedení nebo vydání:** Česká satirická poezie 19. století. Označení Epigramy 1845 patří cyklu, nikoli roku vydání přiložené e-knihy.
-- **Čtené vydání:** Pod školním názvem Básně a epigramy je uložen text Epigramy. Praha, Městská knihovna v Praze, 2018, 61 stran PDF. Vychází z vydání Dokořán (Praha, 2004). Český originál.
+- **Co číst:** Básně a epigramy – výbor z Havlíčkovy poezie. K rozboru epigramů se hodí Obrácený svět a Demokratský.
+- **Školní seznam 2027:** Konkrétní vydání není uvedeno.
+- **Vznik:** Rok 1845 v názvu cyklu Epigramy 1845 neoznačuje rok vydání celého výboru.
 
 ## Autor a jeho tvorba
 
@@ -15,13 +16,17 @@ Epigram _Demokratský_ vystačí s ledem, pánem a sedlákem. Uklouzne jeden, n�
 
 **Lyrika · poezie · společenský a politický epigram.** Krátká satirická báseň nejprve nabídne tvrzení či všední situaci a poslední verš změní její význam. Havlíček vychází z pozdního národního obrození a uplatňuje kritický, realistický pohled. Velká část epigramů vznikla již ve 40. letech, před bachovským absolutismem. Terčem jsou cenzura, úřednictvo, zneužití církevní autority i české vlastenčení bez činů.
 
+- **Období a směr:** české národní obrození, politická satira 19. století.
+- **Téma:** Rozpor mezi tím, co o sobě mocní tvrdí, a tím, jak zacházejí s druhými.
+- **Motivy:** cenzor a tiskař, pán a sedlák, led, ostré nástroje.
+
 ## Obsah a časoprostor
 
-**Co obsahuje přečtené vydání:** po _Epigramech 1845_ následují _Ostatní epigramy_ a další drobné verše. Jednotlivé básně mají vlastní mluvčí a situace. Cyklus užívá ironická věnování **Církvi, Králi, Vlasti, Múzám a Světu**.
+**Česká společnost 19. století.** Epigramy spojuje satirický pohled na dobové poměry. Jednotlivé básně mají vlastní mluvčí a situace. Cyklus užívá ironická věnování **Církvi, Králi, Vlasti, Múzám a Světu**.
 
 - _Obrácený svět_ zachycuje vztah cenzora a tiskaře. Závěrečný verš si pohrává s dvojím významem tisku a s tím, že tiskař přijímá roli cenzora.
 - _Demokratský_ převádí nerovnost mezi mocným a podřízeným do příslovečné rady Vaškovi.
-- Pro širší školní titul se hodí znát i tři satirické skladby, které pracovní PDF neobsahuje. V _Tyrolských elegiích_ vypravěč líčí vlastní zatčení a policejní převoz do Brixenu. V _Králi Lávrovi_ holič Kukulín zná tajemství králových oslích uší a prozradí je vrbě. V nedokončeném _Křtu svatého Vladimíra_ dá car potrestat neposlušného boha Peruna a hledá za něj náhradu.
+- Pro srovnání s epigramem poslouží delší veršované satiry. V _Tyrolských elegiích_ vypravěč líčí vlastní zatčení a policejní převoz do Brixenu. V _Králi Lávrovi_ holič Kukulín zná tajemství králových oslích uší a prozradí je vrbě. V nedokončeném _Křtu svatého Vladimíra_ dá car potrestat neposlušného boha Peruna a hledá za něj náhradu.
 
 ## Postavy a jejich vztahy
 
@@ -41,17 +46,15 @@ Havlíček stojí u počátků české moderní politické žurnalistiky. Přesn
 
 ## K ústní zkoušce
 
-> „cenzura ji tiskne, tiskař cenzuruje.“
+**V textu:** V závěru Obráceného světa si všímej, kdo má tisknout knihy a kdo o nich rozhoduje. Básník obě činnosti prohodí.
 
-_Obrácený svět_, závěr. Sloveso „tiskne“ označuje i útisk. Tiskař se stává dalším článkem cenzury.
+**Otázka:** Které slovo v Obráceném světě nese dvojí význam?
 
-**Otázka:** Které slovo v _Obráceném světě_ nese dvojí význam?
-
-**Možné hodnocení:** Na _Demokratském_ mě zaujalo, že nerovnost pochopím z jediné situace dřív, než ji někdo začne vysvětlovat.
+**Na co si dát pozor:** Mluvčí, který radí Vaškovi, vyjadřuje postoj ironií. Radu vyhnout se ledu nelze brát doslova.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ Basně a epigramy.pdf>) – znění a členění. Citovaná ukázka je na straně 12 souboru PDF.
+- [Obrácený svět – Česká elektronická knihovna](https://www.ceska-poezie.cz/basen/17500065/v-knize)
 - [Karel Havlíček Borovský: Epigramy](https://texty.citanka.cz/havlicek/eptoc.html)
 - [Městská knihovna Jihlava – Čteník, medailon K. Havlíčka Borovského](https://www.knihovna-ji.cz/www/files/%C4%8Cten%C3%ADk/PDF/Ctenik_2019-1.pdf#page=10)
 - [Havlíček Borovský Karel — ReČeK](https://katalog.recek.nkp.cz/authors/3e66f2f2-826d-4dac-8edf-dafd66b2ac82)

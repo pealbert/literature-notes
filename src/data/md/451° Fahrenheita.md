@@ -1,12 +1,12 @@
 # 451° Fahrenheita — Ray Bradbury
 
-Požárník Guy Montag poprvé začne pochybovat o své práci, když se žena rozhodne zůstat v hořícím domě se svými knihami. Co může být v knize tak cenného, že se jí člověk nevzdá ani v ohrožení života?
+Požárník Guy Montag má za úkol pálit knihy. Po setkání s Clarissou se začne ptát, proč se lidé raději dívají na obrazovky, než aby spolu mluvili.
 
 ## Dílo a vydání
 
+- **Co číst:** 451° Fahrenheita – román ve třech částech. Ve svazku s Marťanskou kronikou jde o druhé dílo.
+- **Školní seznam 2027:** Odeon, 1978.
 - **První uvedení nebo vydání:** Fahrenheit 451 · USA, 1953. První české vydání vyšlo roku 1957.
-- **Čtené vydání:** Pracovní PDF je anglický text (152 stran souboru). V české překladové tradici figurují Jarmila Emmerová a Josef Škvorecký. Odeon vydal román roku 1978 ve společném svazku s Marťanskou kronikou.
-- **Vydání uvedené ve školním seznamu:** Odeon, 1978.
 
 ## Autor a jeho tvorba
 
@@ -14,7 +14,11 @@ Požárník Guy Montag poprvé začne pochybovat o své práci, když se žena r
 
 ## Literární zařazení a vznik
 
-**Epika · próza · dystopický sci-fi román.** Obrácená úloha požárníků ukazuje společenský řád zevnitř. Text vznikal v atmosféře studené války, mccarthismu a rozmachu televize, v živé paměti zůstávalo nacistické pálení knih. Bradbury rozpracoval kratší prózu _The Fireman_, kterou psal na pronajatém stroji v knihovně UCLA.
+**Epika · próza · dystopický sci-fi román.** Požárníci místo hašení požárů sami zakládají ohně. Tato záměna ukazuje, komu v románu slouží státní moc. Text vznikal v atmosféře studené války, mccarthismu a rozmachu televize, v živé paměti zůstávalo nacistické pálení knih. Bradbury rozpracoval kratší prózu _The Fireman_, kterou psal na pronajatém stroji v knihovně UCLA.
+
+- **Období a směr:** americká poválečná sci-fi, 50. léta 20. století.
+- **Téma:** Cena, kterou lidé platí za pohodlí a nepřetržitou zábavu.
+- **Motivy:** oheň, stěny s obrazovkami, mechanický ohař, fénix.
 
 ## Obsah a časoprostor
 
@@ -44,17 +48,14 @@ Román spojuje státní cenzuru s dobrovolným ústupem od obtížných otázek.
 
 ## K ústní zkoušce
 
-> “IT WAS A PLEASURE TO BURN.”
-
-Začátek první části. Potěšení z práce je výchozím bodem Montagovy proměny. Smysl anglické věty: Montagovi působilo radost pálit.
+**V textu:** Porovnej první požár s ohněm u řeky. Sleduj, co Montag cítí a kdo stojí kolem něj.
 
 **Otázka:** Proč závěrečný táborový oheň Montaga překvapí?
 
-**Možné hodnocení:** Nejpřesvědčivější mi připadá Mildred. Zákaz knih se snadno udržuje tam, kde čtení už nikomu nechybí.
+**Na co si dát pozor:** Montag má pochybnosti už před smrtí čtenářky. Už po rozhovoru s Clarissou si doma přizná, že není šťastný.
 
 ## Prameny a ověření
 
-- [Čtený text v projektu](<../Knihy k maturitě/✅ 451° Fahrenheita.pdf>) – znění a členění. Citovaná ukázka je na straně 5 souboru PDF.
 - [Fahrenheit 451 | National Endowment for the Arts](https://www.arts.gov/initiatives/nea-big-read/fahrenheit-451)
 - [Ray Bradbury - Fahrenheit 451 | American Writers Museum Exhibits](https://exhibits.americanwritersmuseum.org/exhibits/ray-bradbury-inextinguishable/fahrenheit-451/)
 - [Tištěná kniha 451 stupňů Fahrenheita | Svaz českých knihkupců a nakladatelů](https://www.sckn.cz/451-stup-fahrenheita-pn-478-108/)
