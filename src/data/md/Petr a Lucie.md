@@ -30,9 +30,11 @@ V Paříži za první světové války spojí nálet dva cizí lidi v metru. Pet
 
 ## Postavy a jejich vztahy
 
-- **Petr Aubier** je přemýšlivý mladík z měšťanské rodiny. Luciina nutnost vydělávat mu dává nahlédnout do života mimo vlastní společenskou vrstvu.
-- **Lucie** je praktická, výtvarně nadaná a citlivá. Sama své kopie nepokládá za velké umění. V závěru jedná bez váhání jako ochránkyně.
-- **Filip** přinesl válku do rodiny už předtím, než měl být odveden Petr. **Petrův otec** je představitelem zámožné měšťanské rodiny. Pro **Luciinu matku** znamená válka i nutnost najít obživu v muniční továrně.
+- **Petr Aubier** je přemýšlivý, snivý a nejistý mladík. Děsí ho blížící se odvod. Teprve díky Lucii si uvědomí, jak málo ví o životě lidí, kteří se musí sami živit.
+- **Lucie** je samostatná, citlivá a praktická. Bez iluzí hodnotí obrazy, které kopíruje na prodej. Ve chvíli ohrožení se instinktivně snaží Petra chránit.
+- **Filip** je Petrův starší bratr a někdejší vzor. Z fronty se vrací uzavřenější. Zážitky, o nichž nedokáže mluvit, vytvářejí mezi bratry odstup.
+- **Petrův otec** je spořádaný měšťan, který důvěřuje zavedenému řádu. Synovy pochybnosti o povinnosti jít do války se s jeho postoji míjejí.
+- **Luciina matka** je pracovitá a houževnatá. Po ztrátě manžela přijme práci v muniční továrně, aby zajistila obživu.
 
 ## Kompozice a způsob podání
 
@@ -45,18 +47,3 @@ Kontrast hlasitého davu v metru a němého doteku rukou zahajuje motiv tělesn�
 ## Význam a ohlas
 
 Válku lze ukázat i bez jediné frontové bitvy: mění práci, rodinné vztahy a představu mladých lidí o vlastní budoucnosti. Československou televizní adaptaci _Peter a Lucia_ natočil roku 1968 Tibor Rakovský.
-
-## K ústní zkoušce
-
-**V textu:** Vrať se od poslední věty k setkání v metru. V metru se neznámí lidé chytnou za ruce. V kostele se Lucie vědomě snaží Petra ochránit.
-
-**Otázka:** Jak souvisí první dotek v metru s poslední scénou v kostele?
-
-**Na co si dát pozor:** V závěru zasáhne pařížský kostel dělostřelecký granát. Letecký útok patří k úvodní scéně.
-
-## Prameny a ověření
-
-- [Pierre et Luce | Romain Rolland](https://www.romain-rolland.net/en/romans/pierre-et-luce)
-- [Pierre et Luce - Wikisource](https://fr.wikisource.org/wiki/Pierre_et_Luce)
-- [All Nobel Prizes - NobelPrize.org](https://www.nobelprize.org/prizes/lists/all-nobel-prizes/all/)
-- [Televízna klasika: Peter a Lucia (1968)](https://www.archivtv.cz/televizna-klasika-peter-a-lucia-1968)

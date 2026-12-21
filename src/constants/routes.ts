@@ -7,6 +7,5 @@ export const sectionSlugs = new Map([
 	["kompozice-a-zpusob-podani", "structure-and-narration"],
 	["jazyk-a-styl", "language-and-style"],
 	["vyznam-a-ohlas", "significance-and-reception"],
-	["k-ustni-zkousce", "oral-exam"],
-	["prameny-a-overeni", "sources"],
+	["videa", "videos"],
 ]);

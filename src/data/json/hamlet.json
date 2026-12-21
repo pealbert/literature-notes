@@ -27,9 +27,14 @@
 		"works": []
 	},
 	"characters": [
-		"Hamlet, Laertes a Fortinbras jsou tři synové poznamenaní smrtí otců. Jeden zkoumá důkazy, druhý se vrhá do odvety, třetí jedná jako voják a politik.",
-		"Claudius dokáže mluvit jako odpovědný král a v soukromí přiznat vinu. Gertruda stojí mezi novým mužem a synem. Hra nepotvrzuje, že předem věděla o vraždě.",
-		"Ofélie je současně dcerou Polonia, sestrou Laerta a člověkem, na němž dvůr zkouší Hamletovy úmysly. Polonius, Rosencrantz a Guildenstern se účastní dvorského sledování. Horacio zůstává přítelem."
+		"Hamlet je bystrý, ironický a nedůvěřivý. Než uvěří duchovi otce, prověří Claudia divadelním představením. Dokáže však jednat i ukvapeně, když probodne postavu za závěsem.",
+		"Claudius je obratný politik a Hamletův vypočítavý strýc. V soukromí přizná vinu, ale nechce se vzdát koruny ani královny, které vraždou získal.",
+		"Gertruda touží po klidu a trápí ji synovo odcizení. Snaží se udržet vztah k němu i k novému manželovi. Hra nepotvrzuje, že o vraždě předem věděla.",
+		"Ofélie je současně dcerou Polonia, sestrou Laerta a dívkou, které se Hamlet dvoří. Je citlivá a poslušná. Přestože má Hamleta ráda, na otcův příkaz se mu vyhýbá. Po otcově smrti vyjadřuje žal v útržcích písní.",
+		"Polonius je mnohomluvný a podezíravý královský rádce. Pro druhé má mnoho pouček, vlastním dětem ale natolik nedůvěřuje, že je nechává sledovat nebo sám odposlouchává.",
+		"Laertes je ochranitelský bratr Ofélie a prudký syn Polonia. Na rozdíl od Hamleta žádá pomstu okamžitě, a tak ho Claudius snadno získá pro lest.",
+		"Horacio je rozvážný a věrný přítel. Hamlet mu svěří úkol vyprávět pravdu. Rosencrantz a Guildenstern naopak dají před přátelstvím přednost službě králi.",
+		"Fortinbras je cílevědomý norský princ. Také přišel o otce, ale svou energii soustředí na vojenské a politické cíle."
 	],
 	"composition": "Pět dějství, více dějových linií, změny místa a časové prodlevy. Dialogy a scénické poznámky nahrazují vypravěče. Divadlo na divadle obrací role. Zatímco Claudius sleduje, jak herec vlévá spícímu králi do ucha jed, Hamlet s Horaciem sledují Claudia. Monology naopak odkrývají, co Hamlet druhým nesděluje.",
 	"languageAndStyle": "V originále se střídá blankvers, nerýmovaný pětistopý jamb, s prózou. Slovní hříčky dovolují Hamletovi provokovat dvůr a přitom předstírat zmatek. Obrazy hniloby a nemoci vztahují porušený rodinný řád na stát. Hrobníkův humor vedle lebky šaška Yoricka zpřítomní tělesnost smrti.",

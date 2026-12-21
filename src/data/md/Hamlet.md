@@ -30,9 +30,14 @@ Duch zavražděného krále žádá syna Hamleta o pomstu. Princ chce nejdřív 
 
 ## Postavy a jejich vztahy
 
-- **Hamlet, Laertes a Fortinbras** jsou tři synové poznamenaní smrtí otců. Jeden zkoumá důkazy, druhý se vrhá do odvety, třetí jedná jako voják a politik.
-- **Claudius** dokáže mluvit jako odpovědný král a v soukromí přiznat vinu. **Gertruda** stojí mezi novým mužem a synem. Hra nepotvrzuje, že předem věděla o vraždě.
-- **Ofélie** je současně dcerou Polonia, sestrou Laerta a člověkem, na němž dvůr zkouší Hamletovy úmysly. **Polonius**, Rosencrantz a Guildenstern se účastní dvorského sledování. **Horacio** zůstává přítelem.
+- **Hamlet** je bystrý, ironický a nedůvěřivý. Než uvěří duchovi otce, prověří Claudia divadelním představením. Dokáže však jednat i ukvapeně, když probodne postavu za závěsem.
+- **Claudius** je obratný politik a Hamletův vypočítavý strýc. V soukromí přizná vinu, ale nechce se vzdát koruny ani královny, které vraždou získal.
+- **Gertruda** touží po klidu a trápí ji synovo odcizení. Snaží se udržet vztah k němu i k novému manželovi. Hra nepotvrzuje, že o vraždě předem věděla.
+- **Ofélie** je současně dcerou Polonia, sestrou Laerta a dívkou, které se Hamlet dvoří. Je citlivá a poslušná. Přestože má Hamleta ráda, na otcův příkaz se mu vyhýbá. Po otcově smrti vyjadřuje žal v útržcích písní.
+- **Polonius** je mnohomluvný a podezíravý královský rádce. Pro druhé má mnoho pouček, vlastním dětem ale natolik nedůvěřuje, že je nechává sledovat nebo sám odposlouchává.
+- **Laertes** je ochranitelský bratr Ofélie a prudký syn Polonia. Na rozdíl od Hamleta žádá pomstu okamžitě, a tak ho Claudius snadno získá pro lest.
+- **Horacio** je rozvážný a věrný přítel. Hamlet mu svěří úkol vyprávět pravdu. **Rosencrantz a Guildenstern** naopak dají před přátelstvím přednost službě králi.
+- **Fortinbras** je cílevědomý norský princ. Také přišel o otce, ale svou energii soustředí na vojenské a politické cíle.
 
 ## Kompozice a způsob podání
 
@@ -45,17 +50,3 @@ V originále se střídá **blankvers**, nerýmovaný pětistopý jamb, s prózo
 ## Význam a ohlas
 
 Hamletův spor mezi jednáním a pochybností získává v inscenacích různé podoby. Dílem se inspiroval skladatel Ambroise Thomas i filmaři Laurence Olivier (1948), Franco Zeffirelli (1990) a Kenneth Branagh (1996).
-
-## K ústní zkoušce
-
-**V textu:** Ve třetím dějství porovnej dvě scény. Hamlet zastihne Claudia při modlitbě a vzápětí slyší v matčině pokoji hlas za závěsem.
-
-**Otázka:** Jak vražda Polonia komplikuje označení Hamleta za pouhého váhavce?
-
-**Na co si dát pozor:** Claudius v hledišti sleduje obdobu vraždy svého bratra. Hamlet při představení pozoruje především královu reakci.
-
-## Prameny a ověření
-
-- [Hamlet | Folger Shakespeare Library](https://www.folger.edu/explore/shakespeares-works/hamlet/)
-- [Hamlet - Entire Play | Folger Shakespeare Library](https://www.folger.edu/explore/shakespeares-works/Hamlet/read/)
-- [Shakespeare's life | Folger Shakespeare Library](https://www.folger.edu/explore/shakespeares-life/)

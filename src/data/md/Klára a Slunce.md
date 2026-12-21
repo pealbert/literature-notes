@@ -30,9 +30,11 @@ Umělá přítelkyně Klára pozoruje nemocnou Josie, aby jí dokázala být nab
 
 ## Postavy a jejich vztahy
 
-- **Klára** přesně čte gesta a přehlíží významy, které lidé předpokládají bez vysvětlení. Vlastní závislost na slunečním světle používá jako klíč k lidské nemoci.
-- **Josie a Rick** si představují společnou budoucnost, společnost jim však nepřiznává stejné možnosti. Josie má přístup k výhodám „vylepšených“ i zkušenost s jeho rizikem.
-- **Matka Chrissie** chce uchránit sebe i dceru před další ztrátou. **Capaldi** věří, že člověka lze reprodukovat. **Otec Paul**, inženýr vytlačený z práce, pohlíží na technický pokrok jinak.
+- **Klára** je zvídavá, trpělivá a oddaná umělá přítelkyně. Z gest vyčte jemné změny nálady, lidské zdraví si ale vysvětluje podle své vlastní závislosti na Slunci.
+- **Josie** je tvořivá a společenská, ve skupině vrstevníků však dovede Ricka zranit. Její sebejistotu narušuje nemoc spojená s genetickým „vylepšením“.
+- **Rick** je technicky nadaný, hrdý a věrný kamarád. Přestože nemá stejné vyhlídky na studium jako Josie, těžko snáší, když mu druzí chtějí zařídit výjimku.
+- **Chrissie** je starostlivá matka poznamenaná smrtí dcery Sal. Ze strachu před další ztrátou připustí i možnost, že by Klára převzala Josiinu podobu a roli.
+- **Pan Capaldi** s jistotou vědce tvrdí, že osobnost lze napodobit. **Paul**, Josiin otec a inženýr, je skeptičtější. Sám zažil, jaké to je být v práci nahrazen.
 
 ## Kompozice a způsob podání
 
@@ -45,17 +47,3 @@ Zdvořilé, doslovné věty kontrastují s tím, co si lidé zamlčují. Opakov�
 ## Význam a ohlas
 
 Román přenáší otázku identity do vztahu mezi dítětem, matkou a pečující bytostí. Umožňuje odlišit napodobení způsobu řeči od sdílené minulosti. Filmové zpracování _Klara and the Sun_ režíroval Taika Waititi (2026).
-
-## K ústní zkoušce
-
-**V textu:** Ve scéně ve stodole odděl to, co Klára pozoruje, od toho, o co Slunce žádá. Vrať se k této prosbě při Josiině uzdravení.
-
-**Otázka:** Co čtenář ví o Josiině uzdravení a co je Klářina víra?
-
-**Na co si dát pozor:** Klára jako vypravěčka zná jen část lidských plánů. Význam portrétu se proto vyjasňuje postupně i čtenáři.
-
-## Prameny a ověření
-
-- [Klára a Slunce — Nakladatelství Argo](https://argo.cz/knihy/klara-a-slunce/)
-- [The Nobel Prize in Literature 2017: Biobibliographical notes](https://www.nobelprize.org/uploads/2018/06/bio-bibl-15.pdf#page=1)
-- [KLARA AND THE SUN | Sony Pictures Entertainment](https://www.sonypictures.com/movies/klaraandthesun)

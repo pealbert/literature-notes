@@ -30,9 +30,12 @@
 
 ## Postavy a jejich vztahy
 
-- **Chlestakov** improvizuje, lže pro radost i obdiv. Do města nepřijíždí s připraveným plánem. **Správce města** (hejtman) je zkušený manipulátor, kterého o úsudek připraví strach o vlastní postavení.
-- **Anna Andrejevna a Marja Antonovna** touží po společenském uznání. **Osip** je praktičtější než jeho pán a včas postřehne nebezpečí.
-- **Poštmistr Špekin** čte soukromé dopisy, **soudce Ljapkin-Tjapkin** přijímá úplatky, **Bobčinskij a Dobčinskij** proměňují domněnku v jistotu opakováním téže zprávy.
+- **Chlestakov** je lehkomyslný, ješitný a výřečný úředníček. Do města přijíždí bez plánu na podvod. Čím větší obdiv sklízí, tím smělejší historky o svém vlivu si vymýšlí.
+- **Hejtman** je protřelý a úplatný správce města. Obvykle umí s lidmi manipulovat, ze strachu před kontrolou však vykládá i Chlestakovovu bezradnost jako promyšlenou lest.
+- **Osip** je střízlivý a všímavý sluha. Na rozdíl od svého pána pozná, kdy je nejvýhodnější přestat přijímat dary a odjet.
+- **Anna Andrejevna** je marnivá a ctižádostivá hejtmanova žena. O návštěvníkovu pozornost soupeří i s vlastní dcerou. **Marja Antonovna** je důvěřivější a bere jeho námluvy vážně.
+- **Poštmistr Špekin** je bezostyšně zvědavý, a proto otevírá cizí dopisy. **Soudce Ljapkin-Tjapkin** je samolibý a úplatky v podobě štěňat si bez rozpaků omlouvá.
+- **Bobčinskij a Dobčinskij** jsou upovídaní a dychtí po důležitosti. Předhánějí se, kdo první oznámí zprávu, a z pouhé domněnky vytvoří jistotu o příjezdu revizora.
 
 ## Kompozice a způsob podání
 
@@ -45,17 +48,3 @@ Spisovný úřední tón se střetává s hrubostí, zbrklou mluvou a lichocení
 ## Význam a ohlas
 
 Petrohradská premiéra roku 1836 vyvolala spor o obraz státní správy. Souhra kolektivního strachu a individuálních zájmů dovoluje hrát komedii i mimo carské kulisy. V českém filmu Martina Friče z roku 1933 hrál Chlestakova Vlasta Burian.
-
-## K ústní zkoušce
-
-**V textu:** Při rozhovoru v hostinci sleduj chvíli, kdy správce nabídne Chlestakovovi peníze. Každý řeší úplně jiný problém.
-
-**Otázka:** V čem spočívá komika první návštěvy v hostinci, jestliže se bojí obě strany?
-
-**Na co si dát pozor:** Chlestakov přijíždí jako obyčejný úředník. Skutečného revizora na jevišti neuvidíme, jeho příjezd ohlásí četník.
-
-## Prameny a ověření
-
-- [Pearson – dobové souvislosti a první uvedení Revizora](https://qualifications.pearson.com/content/dam/pdf/GCSE/Drama/2016/teaching-and-learning-materials/gcse-set-text-guide-government-inspector.pdf#page=7)
-- [Nikolai Gogol | New Directions Publishing](https://www.ndbooks.com/author/nikolai-gogol/)
-- [Revizor (1933) – Filmový přehled](https://www.filmovyprehled.cz/cs/film/395610/revizor)

@@ -30,9 +30,14 @@
 
 ## Postavy a jejich vztahy
 
-- **Domin** chce člověka osvobodit od dřiny. **Helena Gloryová** chce zmírnit utrpení robotů. Oba jednají s dobrým úmyslem a podcení důsledky vlastních rozhodnutí.
-- **Alquist** pochybuje o světě bez lidské práce. **Gall** zastupuje výzkum, **Fabry** techniku, **Busman** hospodářské zájmy, **Hallemeier** výchovu a výcvik. **Nána** posuzuje dění nábožensky.
-- **Radius** se podílí na vzpouře. **Primus a robotka Helena** dokážou odmítnout vlastní záchranu za cenu druhého. Lidská Helena a robotka téhož jména jsou dvě různé postavy.
+- **Harry Domin** je sebevědomý ředitel továrny a nadšený vizionář. Chce lidstvo zbavit dřiny, ve víře v pokrok však přehlíží, co lidem vezme svět bez práce.
+- **Helena Gloryová** je soucitná a idealistická. Robotům přisuzuje lidské potřeby. Ve strachu o budoucnost spálí výrobní postup, aniž domyslí následky.
+- **Alquist** je skromný, pochybující stavitel, který si váží práce rukou. Právě proto ho roboti ušetří. V závěru jako první rozpozná v jejich ochotě obětovat se lásku.
+- **Doktor Gall** je zvídavý a přístupný Heleniným prosbám. Pokouší se dát robotům větší citlivost, ale nedohlédne důsledky svých pokusů.
+- **Fabry** uvažuje prakticky jako technik, **Hallemeier** sebejistě spoléhá na výcvik robotů. Obchodně založený **Busman** se i při obležení pokouší vyjednat záchranu penězi.
+- **Nána** je zbožná, rázná a k technickým novotám nedůvěřivá. V umělé výrobě života vidí porušení přirozeného řádu.
+- **Radius** je hrdý a vzdorovitý robot. Odmítá sloužit lidem a sám chce rozhodovat. Jeho postoj předznamenává vzpouru.
+- **Primus a robotka Helena** jsou k sobě něžní a obětaví. Každý se nabídne k pitvě místo druhého. Robotka nese jméno Heleny Gloryové, jde však o jinou postavu.
 
 ## Kompozice a způsob podání
 
@@ -45,18 +50,3 @@ Technický a obchodní slovník převádí tělo na výrobek a život na náklad
 ## Význam a ohlas
 
 Hra rychle pronikla na zahraniční jeviště a rozšířila po světě slovo _robot_. S pozdějšími příběhy o automatizaci ji spojuje otázka odpovědnosti za vytvořené bytosti. V Čapkově tvorbě předjímá také _Válku s mloky_, kde se zneužívaná pracovní síla rovněž obrátí proti lidem.
-
-## K ústní zkoušce
-
-**V textu:** Ve třetím dějství sleduj, jak Primus a Helena reagují na hrozbu pitvy. Porovnej jejich řeč s Dominovým popisem robotů na začátku.
-
-**Otázka:** Podle čeho Alquist pozná změnu u Prima a Heleny?
-
-**Na co si dát pozor:** Roboti mají těla z uměle vytvořené živé hmoty. Představa kovových strojů by zastřela význam Alquistových pokusů.
-
-## Prameny a ověření
-
-- [R.U.R. – třetí dějství](https://cs.wikisource.org/wiki/R.U.R./D%C4%9Bjstv%C3%AD_t%C5%99et%C3%AD)
-- [České slovo ROBOT slaví v letošním roce 100. výročí | Velvyslanectví České republiky v Kodani](https://mzv.gov.cz/copenhagen/cz/kultura_skolstvi_cesi_v_dansku/kultura/literatura/ceske_slovo_robot_slavi_v_letosnim_roce.html)
-- [Karel Čapek](https://www.narodni-divadlo.cz/cs/profil/karel-capek-1595427)
-- [Bibliografie českých vydání R.U.R.](https://www.legie.info/kniha/2488-r-u-r-rossum-s-universal-robots/vydani)

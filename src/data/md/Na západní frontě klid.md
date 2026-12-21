@@ -30,9 +30,13 @@ Pavel Bäumer odchází se spolužáky na frontu plný představ o hrdinství. V
 
 ## Postavy a jejich vztahy
 
-- **Pavel Bäumer** se naučil přežít pod palbou, ale ztrácí představu o životě po válce. **Stanislaus Katczinsky (Kat)** se vyzná v jídle, počasí i nebezpečí. Jeho péče je pro Pavla hmatatelnější než vlastenecké fráze.
-- **Albert Kropp, Müller, Tjaden a Kemmerich** ukazují odlišné reakce přátel i různé podoby ztráty. **Kantorek** představuje školní přesvědčování, poddůstojník **Himmelstoss** ponižující dril.
-- **Detering**, sedlák toužící po domově, se pokusí uprchnout a je dopaden. Jeho další osud Pavel nezná. **Gérard Duval** je pro vypravěče nejprve anonymním protivníkem. Dlouhé čekání v kráteru mu znemožní považovat jej pouze za nepřítele.
+- **Pavel Bäumer** je citlivý a přemýšlivý vypravěč. V boji se naučí jednat pudově, při návštěvě doma ale nedokáže navázat na někdejší zájmy ani vysvětlit rodině, co prožívá.
+- **Stanislaus Katczinsky (Kat)** je vynalézavý a starostlivý. Umí sehnat jídlo i odhadnout, odkud přijde nebezpečí. Pro Pavla je zkušeným rádcem a nejbližším přítelem.
+- **Albert Kropp** je kritický a přemýšlivý. Zpochybňuje smysl války. **Tjaden** se proti bezpráví bouří přímočařeji, zvlášť když narazí na někdejšího cvičitele.
+- **Müller** je drsně praktický. Už u lůžka umírajícího **Kemmericha** myslí na jeho boty. Naléhavost, s níž o ně usiluje, ukazuje, jak fronta mění i vztahy mezi přáteli.
+- **Kantorek** je sebejistý učitel, který přesvědčuje žáky, aby narukovali. Malicherný a panovačný **Himmelstoss** si jako poddůstojník vynucuje poslušnost ponižováním.
+- **Detering** je sedlák silně připoutaný k domovu. Rozkvetlá třešeň v něm probudí takový stesk, že se pokusí uprchnout.
+- **Gérard Duval** je francouzský voják, kterého Pavel bodne v kráteru. Z dokladů a fotografií poznává v anonymním nepříteli sazeče a otce rodiny. O jeho povaze se dozvídá jen málo.
 
 ## Kompozice a způsob podání
 
@@ -45,19 +49,3 @@ Vojenské výrazy, hovorové dialogy a drsný humor vyvažují úvahové a lyric
 ## Význam a ohlas
 
 Román získal mezinárodní čtenářský ohlas a v nacistickém Německu byl napadán a zakazován. K adaptacím patří film Lewise Milestonea (1930), televizní zpracování z roku 1979 a film Edwarda Bergera (2022). Film z roku 2022 přesouvá Pavlovu smrt až na poslední den války.
-
-## K ústní zkoušce
-
-**V textu:** Přečti si přechod od Pavlovy poslední úvahy k závěrečnému odstavci. Sleduj změnu osoby, délky vět a tónu.
-
-**Otázka:** Co způsobí přechod do třetí osoby na poslední stránce?
-
-**Na co si dát pozor:** Pavel padne v říjnu 1918. Román nepopisuje přesný okamžik zásahu. Scéna s motýlem pochází z filmu z roku 1930.
-
-## Prameny a ověření
-
-- [Im Westen nichts Neues – Erich Maria Remarque-Friedenszentrum](https://www.remarque.de/de/der-autor-remarque/romane/im-westen-nichts-neues/)
-- [Na západní frontě klid](https://arl.pamatniknarodnihopisemnictvi.cz/arl-pnp/cs/detail/?idx=pnp_us_cat%2A057108)
-- [Biografie – Erich Maria Remarque-Friedenszentrum](https://www.remarque.de/de/der-mensch-remarque/biografie/)
-- ["Im Westen nichts Neues" - WELT](https://www.welt.de/print-welt/article571255/Im-Westen-nichts-Neues.html)
-- [Moravská zemská knihovna – školní vydání Našeho vojska](https://terminals.test.digitalniknihovna.k7.mzk.cz/view/uuid%3Aa0c43830-e189-11e3-b110-005056827e51)

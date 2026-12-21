@@ -30,9 +30,13 @@ George a Lennie putují po kalifornských rančích za prací. Večer si vypráv
 
 ## Postavy a jejich vztahy
 
-- **George** je starostlivý i netrpělivý. **Lennie** se nechce dopouštět násilí, ale nedokáže odhadnout následky své síly. Králíci jsou pro něj zároveň představou něhy a domova.
-- **Candy** se bojí stáří bez práce. **Crooks**, černošský pracovník ve stáji, žije kvůli rasové segregaci odděleně. **Curleyova žena** nedostane vlastní jméno, její řeč však odhalí nenaplněné přání stát se herečkou.
-- **Curley**, syn majitele ranče, si vynucuje respekt agresí. **Slim** má přirozenou autoritu. **Carlson** řeší utrpení Candyho psa jako praktickou nepříjemnost.
+- **George Milton** je bystrý a praktický. Na Lennieho bývá netrpělivý, ale zůstává s ním, i když by sám snáz našel práci. Vyprávěním o hospodářství uklidňuje oba.
+- **Lennie Small** je důvěřivý, přítulný a na Georgovi závislý. Touží hladit hebká zvířata, ale nedokáže odhadnout vlastní sílu. Když se poleká, sevření ještě zesílí.
+- **Candy** je osamělý stárnoucí dělník. Bojí se, že až nebude stačit práci, zbaví se ho stejně jako jeho psa. Do společného snu je ochoten vložit své úspory.
+- **Crooks** je sečtělý, hrdý a zahořklý. Kvůli rasové segregaci bydlí stranou. Zpočátku Lennieho odhání, ale vyhlídka na společný domov ho na chvíli zbaví nedůvěry.
+- **Curley** je žárlivý a útočný syn majitele ranče. Nejistotu zakrývá vyvoláváním potyček s většími muži, proto si vyhlédne Lennieho.
+- **Curleyova žena** je osamělá a touží po uznání. Lenniemu se svěří se snem o herectví, vůči Crooksovi však dovede krutě zneužít svého postavení. V textu zůstává beze jména.
+- **Slim** je klidný, spravedlivý a má přirozenou autoritu. Chápe tíhu rozhodnutí, které George musel udělat. Přímočarému **Carlsonovi**, který dříve zastřelil Candyho psa, zůstává důvod jeho žalu cizí.
 
 ## Kompozice a způsob podání
 
@@ -45,18 +49,3 @@ Lyricky přesný popis řeky kontrastuje s hovorovou, místy hrubou řečí muž
 ## Význam a ohlas
 
 Novela propojuje nesplněný americký sen s osamělostí sezónních dělníků. Georgeovo poslední rozhodnutí ponechává prostor ke sporu o péči, bezmoc a odpovědnost. Steinbeck látku zpracoval i pro jeviště. Ve filmu z roku 1992 hrál George režisér Gary Sinise a Lennieho John Malkovich.
-
-## K ústní zkoušce
-
-**V textu:** Srovnej rozhovor po smrti Candyho psa s poslední scénou u řeky. Kdo má zbraň a kdo za rozhodnutí ponese odpovědnost?
-
-**Otázka:** Jak Candyho lítost po zastřelení psa mění význam poslední scény?
-
-**Na co si dát pozor:** Lennie uteče k řece podle dřívější dohody s Georgem. Návrat na místo z úvodu uzavírá příběh do kruhu.
-
-## Prameny a ověření
-
-- [Manitoba Opera – Of Mice and Men, průvodce předlohou a adaptací](https://mbopera.ca/wp-content/uploads/2018/10/Of-Mice-and-Men-Study-Guide.pdf#page=13)
-- [Of Mice and Men on Broadway | Official Site | Cast & Creative](https://ofmiceandmenonbroadway.com/cast-and-creative)
-- [O myších a lidech – Databáze českého uměleckého překladu](https://www.databaze-prekladu.cz/preklad/000022256)
-- [Národní knihovna ČR – evidence českých překladů](https://katalog.recek.nkp.cz/titles/fd90b7a3-b798-4b66-8cea-c3162fdf7484)

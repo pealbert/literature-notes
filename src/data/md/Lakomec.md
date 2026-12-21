@@ -30,9 +30,15 @@ Harpagon vybírá dětem partnery podle toho, kolik ho budou sňatky stát. Sám
 
 ## Postavy a jejich vztahy
 
-- **Harpagon** využívá otcovskou moc i peníze ke kontrole domácnosti. Ve chvíli ztráty zachází s kasičkou téměř jako s milovanou osobou.
-- **Kleant a Eliška** hledají možnost samostatného sňatku. **Mariana** se má stát ženou otce, přestože miluje syna. **Valér** si získává Harpagonovu přízeň lichocením.
-- **Frosina** zkouší vydělat na dohazování. **La Flèche** jedná ve prospěch Kleanta. **Jakub** je kuchařem i kočím. Velkorysost **Anselma** tvoří protějšek Harpagonovy lakoty.
+- **Harpagon** je lakomý, panovačný a podezíravý vdovec. Dětem vybírá partnery podle výdajů, které mu sňatkem ušetří. Po ztrátě pokladničky naříká, jako by přišel o nejbližšího člověka.
+- **Kleant** je zamilovaný a vzdorovitý. Na rozdíl od otce rád utrácí a kvůli Marianě je ochoten přistoupit i na nevýhodnou půjčku.
+- **Eliška** je opatrnější než její bratr Kleant. Bojí se otcova hněvu, přesto odmítne sňatek s Anselmem a trvá na své volbě Valéra.
+- **Valér** je vynalézavý a oddaný Elišce. Aby mohl zůstat v její blízkosti, slouží u Harpagona a lichotí mu i tehdy, když s ním nesouhlasí.
+- **Mariana** je skromná a starostlivá. Miluje Kleanta, ale kvůli chudobě a ohledu na nemocnou matku uvažuje o sňatku s jeho otcem.
+- **Frosina** je výřečná a vypočítavá dohazovačka. Harpagonovi umí vychválit i jeho stáří, peníze za své služby z něj ale nedostane.
+- **La Flèche** je pohotový a drzý Kleantův sluha. Harpagonovu podezíravost zesměšňuje a ukrytou pokladničku využije ve prospěch svého pána.
+- **Jakub** je kuchař i kočí. Je přímočarý, ale také mstivý. Za ponížení se Valérovi odplatí křivým obviněním z krádeže.
+- **Anselm** je velkorysý otec Mariany a Valéra. Ochotou zaplatit obě svatby vynikne jako pravý opak Harpagona.
 
 ## Kompozice a způsob podání
 
@@ -45,18 +51,3 @@ Harpagon vybírá dětem partnery podle toho, kolik ho budou sňatky stát. Sám
 ## Význam a ohlas
 
 Jméno Harpagon se stalo obecným označením lakomce. Ve francouzském filmu z roku 1980 jej hrál Louis de Funès, v české televizní inscenaci Viktor Preiss. Hra zůstává snadno přenositelná mezi dobami právě díky konfliktu majetku s rodinnou mocí.
-
-## K ústní zkoušce
-
-**V textu:** Při výslechu Valéra v pátém dějství si u každé repliky určuj, o čem mluví Valér a co si pod týmiž slovy představí Harpagon.
-
-**Otázka:** Co si pod Valérovým přiznáním představuje každý z obou mužů?
-
-**Na co si dát pozor:** Svatby umožní Anselm, který se ujme výdajů. Harpagon se své lakoty nevzdá ani v poslední scéně.
-
-## Prameny a ověření
-
-- [l'Avare - LAROUSSE](https://www.larousse.fr/encyclopedie/oeuvre/Avare/106856)
-- [COMÉDIE FRANÇAISE](https://www.comedie-francaise.fr/www/comedie/media/document/moliere-oeuvre-avare.pdf#page=1)
-- [Molière | Château de Versailles](https://www.chateauversailles.fr/decouvrir/histoire/grands-personnages/moliere)
-- [Městská knihovna v Praze – katalog](https://web2.mlp.cz/marc/marc.php?key=2051286)

@@ -30,9 +30,11 @@ Lékař Galén najde lék na smrtelnou nemoc. Chudé léčí hned, od lidí u mo
 
 ## Postavy a jejich vztahy
 
-- **Galén** má zdvořilé, váhavé vystupování. V zásadní věci je neústupný. Přezdívka doktor Dětina kontrastuje s tím, že jako jediný zná účinnou léčbu.
-- **Maršál** chápe dobyvačnou válku jako své poslání. Když onemocní, začne si mír představovat rovněž jako velký státnický úkol. **Krüg** zakusí bezmoc navzdory majetku a kontaktům.
-- **Sigelius** hájí prestiž kliniky a autoritu státu. **Otec, matka a syn** v paralelní rodinné linii ukazují, jak se propaganda i strach z nemoci přenášejí do domácnosti.
+- **Doktor Galén** vystupuje skromně, mluví nejistě a nechává se přerušovat. V otázce míru je však neústupný. Soucit s chudými se u něj střetává s ochotou odepřít lék mocným.
+- **Maršál** je ctižádostivý a přesvědčený o vlastním poslání. I když ho nemoc přiměje přijmout mír, představuje si jej jako další velký úkol pro sebe.
+- **Baron Krüg** je vlivný zbrojař a Maršálův přítel. Tváří v tvář nemoci ztrácí jistotu. Marně spoléhá na osobní vliv, který mu dosud otevíral dveře.
+- **Dvorní rada Sigelius** si zakládá na hodnosti a pověsti kliniky. Galénův úspěch vítá, dokud neohrozí jeho vlastní postavení.
+- **Otec, matka a syn** ukazují, jak se propaganda promítá do rodinného života. Otec vidí v úmrtích kolegů příležitost k postupu, matka má strach o rodinu a syn s nadšením přijímá válečná hesla.
 
 ## Kompozice a způsob podání
 
@@ -45,18 +47,3 @@ Odborné latinské názvy pomáhají Sigeliovi působit autoritativně. Galén u
 ## Význam a ohlas
 
 Spolu s _Válkou s mloky_ a _Matkou_ patří hra k Čapkovým reakcím na ohrožení demokracie. Hugo Haas ji už v roce 1937 zfilmoval a hrál Galéna. Při ústní zkoušce lze otevřít otázku, zda Galénův nátlak obstojí i z hlediska lékařské etiky.
-
-## K ústní zkoušce
-
-**V textu:** V posledním obrazu porovnej Galénovy prosby s krátkými výkřiky davu. Všimni si, jak se mění synovo chování.
-
-**Otázka:** Proč má rozhodující repliku i bezejmenný syn?
-
-**Na co si dát pozor:** Maršál na mír přistoupí dřív, než dav zabije Galéna. Lidé na ulici o jeho rozhodnutí ještě nevědí.
-
-## Prameny a ověření
-
-- [Bílá nemoc – závěrečný obraz](https://cs.wikisource.org/wiki/B%C3%ADl%C3%A1_nemoc/Akt_t%C5%99et%C3%AD_-_Obraz_t%C5%99et%C3%AD)
-- [Karel Čapek](https://www.narodni-divadlo.cz/cs/profil/karel-capek-1595427)
-- [Karel Čapek | Encyklopedie Prahy 2](https://encyklopedie.praha2.cz/osobnost/722-karel-capek)
-- [Národní divadlo Brno – archiv premiéry](https://ndbrno-onlinearchiv.cz/divadelni-inscenace/bila-nemoc-1937/)

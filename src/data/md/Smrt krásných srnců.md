@@ -37,9 +37,11 @@ Syn vzpomíná na tatínkovy obchody, rybaření i cestu pro maso před transpor
 
 ## Postavy a jejich vztahy
 
-- **Leo Popper**, tatínek, spojuje obchodnickou výmluvnost, optimismus a slabost pro odvážné plány. V okupaci používá vynalézavost k ochraně rodiny. **Hermína**, maminka, nese praktické důsledky jeho podniků a zůstává mu nablízku.
-- **Karel Prošek** je převozník, rybář a rodinný přítel. Jeho pes **Holan** v rozhodující chvíli následuje tatínka. Lov si uchovává bolestný význam i přesto, že pomůže dětem.
-- **Hugo a Jiří** jsou starší bratři. Nejmladší **Ota** později uspořádá příběhy rodiny do vyprávění. Čas chápe jinak dítě ve scéně a jinak dospělý, který ví, co přišlo potom.
+- **Leo Popper** je výřečný obchodník, snílek a milující otec. Stejná vynalézavost, s níž oplácí podvod s rybníkem, mu za okupace pomáhá obstarat maso pro syny před transportem.
+- **Hermína** je praktická a trpělivá maminka. Otcovy velké plány posuzuje podle toho, jak dopadnou na rodinu. Její střízlivost vyvažuje jeho nadšení.
+- **Karel Prošek** je zkušený převozník, rybář a věrný rodinný přítel. Jeho pes **Holan** je oddaný především svému pánovi, proto má takovou váhu chvíle, kdy se vydá na lov s Leem.
+- **Ota** je v dětských vzpomínkách vnímavý a otce bezmezně obdivuje. Dospělý vypravěč už vidí i jeho slabosti a dokáže o nich mluvit s humorem i něhou.
+- **Hugo a Jiří** jsou Otovi starší bratři. V titulní povídce je poznáváme hlavně skrze otcovu starost o ně. Blížící se transport dává jeho cestě za srncem naléhavost.
 
 ## Kompozice a způsob podání
 
@@ -52,17 +54,3 @@ Hovorová čeština, domácí oslovení a obchodnické obraty tvoří osobitý h
 ## Význam a ohlas
 
 Pavel zachycuje židovskou zkušenost okupace z pohledu rodiny, která dál miluje rybaření, jídlo a vyprávění. Karel Kachyňa zpracoval látku ve filmu _Smrt krásných srnců_ (1986). Tatínka hrál Karel Heřmánek a Proška Rudolf Hrušínský.
-
-## K ústní zkoušce
-
-**V textu:** V titulní povídce sleduj přechod od lovu s Holanem ke vzpomínce na Proškův pohřeb. Změní se čas vyprávění i jeho nálada.
-
-**Otázka:** Proč se titulní povídka po záchraně masa vrací k Proškovu pohřbu?
-
-**Na co si dát pozor:** Smrt krásných srnců je název celé knihy i jedné povídky. Lov srnce patří k příběhu o transportu, koupě rybníka k povídce Nejdražší ve střední Evropě.
-
-## Prameny a ověření
-
-- [Městská knihovna v Praze – katalog](https://web2.mlp.cz/marc/marc.php?key=2415245)
-- [Ota Pavel: Když jsem umíral, viděl jsem řeku. Pásmo textů z pozůstalosti a dopisů | Vltava](https://vltava.rozhlas.cz/ota-pavel-kdyz-jsem-umiral-videl-jsem-reku-pasmo-textu-z-pozustalosti-a-dopisu-8955828)
-- [Smrt krásných srnců - iVysílání | Česká televize](https://www.ceskatelevize.cz/porady/23803-smrt-krasnych-srncu/)

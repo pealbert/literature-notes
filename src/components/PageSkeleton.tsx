@@ -15,16 +15,17 @@ function ReaderSkeleton() {
 	return (
 		<>
 			<Skeleton className="mb-4 h-5 w-24" />
-			<div className="reader space-y-5">
-				<Skeleton className="h-3 w-1/3" />
-				<Skeleton className="h-11 w-2/3" />
-				<ParagraphSkeleton />
-				<Skeleton className="h-9 w-36" />
+			<div className="reader-layout">
 				<div className="reader-contents">
-					<Skeleton className="h-6 w-40" />
+					<Skeleton className="h-96" />
 				</div>
-				<Skeleton className="h-7 w-1/2" />
-				<ParagraphSkeleton />
+				<div className="reader space-y-5">
+					<Skeleton className="h-11 w-2/3" />
+					<Skeleton className="h-32" />
+					<ParagraphSkeleton />
+					<Skeleton className="h-7 w-1/2" />
+					<ParagraphSkeleton />
+				</div>
 			</div>
 		</>
 	);

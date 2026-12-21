@@ -6,8 +6,9 @@ Začni [spuštěním webu](README.md#spuštění-na-počítači). Při výběru 
 
 1. V [katalogu](src/data/json/index.json) přidej záznam podle Hamleta. Z českého názvu vytvoř jedinečné `id` bez diakritiky, například `maly-princ`. Pole `file` musí přesně odpovídat názvu souboru JSON.
 2. Podle [hamlet.json](src/data/json/hamlet.json) vyplň údaje o díle, včetně `authorBiography` a `oralExam.question`. Zkontroluj shodu názvu, autora, kategorie a literárního druhu s katalogem. Tabulka autorů čerpá životopis z prvního díla autora v katalogu.
-3. Do [src/data/md](src/data/md) přidej rozbor pojmenovaný podle názvu díla, třeba `Hamlet.md`. Zachovej deset nadpisů `##` podle [vzoru](src/data/md/Hamlet.md). Jejich [anglické názvy v URL](src/constants/routes.ts) umožňují odkazovat na jednotlivé části. V poslední části uveď prameny.
-4. Do [answers.ts](src/constants/answers.ts) přidej pod stejným `id` odpověď na otázku z JSONu. Ověř v knihovně odkaz na kapitolu a v kartičkách obě strany.
+3. Do [src/data/md](src/data/md) přidej rozbor pojmenovaný podle názvu díla, třeba `Hamlet.md`. Zachovej osm nadpisů `##` podle [vzoru](src/data/md/Hamlet.md) a jejich [anglické názvy v URL](src/constants/routes.ts). U postav dolož povahové rysy konkrétní situací. Prameny ulož do `sources` v JSONu.
+4. V [reader.ts](src/constants/reader.ts) doplň stručný přehled a rozliš rok vzniku, premiéry nebo vydání. Část Videa se přidá automaticky. U obou videí ověř název a možnost vložení na web. Uveď identifikátor videa, název kanálu a délku. Pro besedu o díle i autorovi nastav `label` na „O díle a autorovi“. U anglického videa s ověřeným automatickým překladem do češtiny nastav `englishWithAutoTranslation: true`. Video o autorovi stačí zadat jednou pro všechna jeho díla.
+5. Do [answers.ts](src/constants/answers.ts) přidej pod stejným `id` odpověď na otázku z JSONu. Ověř v knihovně odkaz na kapitolu a v kartičkách obě strany.
 
 ## Žánry, tropy a figury
 

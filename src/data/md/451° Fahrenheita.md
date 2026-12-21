@@ -30,9 +30,12 @@ Požárník Guy Montag má za úkol pálit knihy. Po setkání s Clarissou se za
 
 ## Postavy a jejich vztahy
 
-- **Montag a Beatty** znají knihy z opačných stran. Beatty umí citovat literaturu a její rozpory využívá k obhajobě cenzury. Montag zpočátku sotva dokáže pojmenovat, proč chce číst.
-- **Clarissa** si všímá počasí, lidí a ticha. **Mildred** uniká před samotou k televizním stěnám a sluchátkům. Jejich rozdílná pozornost odhaluje, co se ze života vytratilo.
-- **Faber** dodává Montagovi znalosti i technickou pomoc. **Granger** představuje jiný způsob odporu. Kniha může přežít v člověku i po zničení posledního výtisku.
+- **Guy Montag** je zpočátku hrdý na svou práci požárníka. Je ale také zvědavý a prudký. Když ho zasáhne smrt čtenářky, chce rychle změnit i druhé a před Mildredinými přítelkyněmi bez rozmyslu otevře knihu.
+- **Clarissa** je všímavá a nekonvenční. Dokáže se zastavit u obyčejné věci, jako je déšť. Upřímnou otázkou po štěstí znejistí i sebejistého Montaga.
+- **Mildred** se bojí ticha a nepříjemných rozhovorů. Televizní „rodina“ je jí bližší než vlastní muž, jehož knihy ohrožují její pohodlí.
+- **Beatty** je sečtělý, pohotový a manipulativní. Proti Montagovi obrací citáty, které si vzájemně odporují, aby v něm podlomil důvěru v četbu.
+- **Faber** je opatrný bývalý profesor. Vyčítá si, že při zavádění cenzury mlčel. Strach překonává postupně, nejprve Montagovi radí na dálku.
+- **Granger** je trpělivý a skromný. Se svými druhy uchovává knihy v paměti pro dobu, kdy o ně lidé znovu projeví zájem.
 
 ## Kompozice a způsob podání
 
@@ -45,19 +48,3 @@ Požárník Guy Montag má za úkol pálit knihy. Po setkání s Clarissou se za
 ## Význam a ohlas
 
 Román spojuje státní cenzuru s dobrovolným ústupem od obtížných otázek. Beattyho výklad dějin je obhajobou jeho profese a je třeba číst jej kriticky. Název odkazuje k teplotě vznícení papíru v autorově mottu. François Truffaut román zfilmoval roku 1966, Ramin Bahrani roku 2018.
-
-## K ústní zkoušce
-
-**V textu:** Porovnej první požár s ohněm u řeky. Sleduj, co Montag cítí a kdo stojí kolem něj.
-
-**Otázka:** Proč závěrečný táborový oheň Montaga překvapí?
-
-**Na co si dát pozor:** Montag má pochybnosti už před smrtí čtenářky. Už po rozhovoru s Clarissou si doma přizná, že není šťastný.
-
-## Prameny a ověření
-
-- [Fahrenheit 451 | National Endowment for the Arts](https://www.arts.gov/initiatives/nea-big-read/fahrenheit-451)
-- [Ray Bradbury - Fahrenheit 451 | American Writers Museum Exhibits](https://exhibits.americanwritersmuseum.org/exhibits/ray-bradbury-inextinguishable/fahrenheit-451/)
-- [Tištěná kniha 451 stupňů Fahrenheita | Svaz českých knihkupců a nakladatelů](https://www.sckn.cz/451-stup-fahrenheita-pn-478-108/)
-- [Překlady – Josef Škvorecký](https://www.skvorecky.cz/preklady/)
-- [Knihovna Památníku národního písemnictví – první český překlad](https://arl.pamatniknarodnihopisemnictvi.cz/arl-pnp/cs/detail-pnp_us_cat-058173-451-stupnu-Fahrenheita/)

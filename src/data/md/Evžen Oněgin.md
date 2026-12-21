@@ -30,9 +30,10 @@ Taťána vyzná Oněginovi lásku v dopise. Když se po letech setkají v Petroh
 
 ## Postavy a jejich vztahy
 
-- **Oněgin** představuje typ „zbytečného člověka“. Má vzdělání, majetek a volnost, ale nedokáže je využít ke smysluplnému životu. Ironie ho neochrání před odpovědností za souboj.
-- **Taťána** vyrůstá mezi romány a lidovými tradicemi. Jako jediná se dvakrát rozhodne samostatně, pokaždé za cenu osobního rizika.
-- **Lenský** je mladý nadšený básník, Oněginův protějšek. **Olga**, společenská a bezprostřední, se po jeho smrti provdá za jiného.
+- **Evžen Oněgin** je vzdělaný, ironický a znuděný. Jako „zbytečný člověk“ má dost peněz i času, ale nenachází smysluplný cíl. Ačkoli se společnosti vysmívá, z obavy před pomluvami přijme souboj.
+- **Taťána** je uzavřená, snivá čtenářka románů. V lásce je odvážnější než Oněgin, sama mu napíše. Později dokáže přiznat trvající cit a přesto zůstat věrná manželovi.
+- **Vladimír Lenský** je nadšený mladý básník, který si Olgu idealizuje. Vážně bere i Oněginovo škádlení a ze zraněné hrdosti vyzve přítele na souboj.
+- **Olga** je na rozdíl od své sestry Taťány společenská a bezstarostná. Tanci s Oněginem nepřikládá takový význam jako žárlivý Lenský.
 
 ## Kompozice a způsob podání
 
@@ -45,17 +46,3 @@ Taťána vyzná Oněginovi lásku v dopise. Když se po letech setkají v Petroh
 ## Význam a ohlas
 
 Bělinskij přirovnal šíři společenského obrazu k encyklopedii ruského života. Čajkovského opera _Evžen Oněgin_ měla premiéru roku 1879. Soustředí se na citové scény, zatímco v románu má samostatnou úlohu také vypravěč.
-
-## K ústní zkoušce
-
-**V textu:** Srovnej rozhovor v zahradě s posledním setkáním v Petrohradě. Kdo se v každé scéně musí smířit s odmítnutím?
-
-**Otázka:** Proč Taťána odmítá Oněgina, i když její cit trvá?
-
-**Na co si dát pozor:** Taťána svůj cit při posledním rozhovoru přizná. Její rozhodnutí zůstat s manželem má jiný důvod než Oněginovo první odmítnutí.
-
-## Prameny a ověření
-
-- [Metropolitan Opera – studijní průvodce románem a operou](https://www.metopera.org/globalassets/discover/education/educator-guides/eugene-onegin-25-26/eugene-onegin.pdf#page=6)
-- [Alexander Pushkin | The Poetry Foundation](https://www.poetryfoundation.org/poets/alexander-pushkin)
-- [Evžen Oněgin – Databáze českého uměleckého překladu](https://www.databaze-prekladu.cz/preklad/000077840)

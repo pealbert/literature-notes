@@ -266,8 +266,16 @@ void test("Platné stránky vracejí 200 a neznámé režimy, knihy a kapitoly 4
 		"/tables",
 		"/books/hamlet",
 		"/books/hamlet/characters",
+		"/books/hamlet/videos",
 	];
-	const invalid = ["/unknown", "/practice/oral-exam", "/books/missing", "/books/hamlet/unknown"];
+	const invalid = [
+		"/unknown",
+		"/practice/oral-exam",
+		"/books/missing",
+		"/books/hamlet/unknown",
+		"/books/hamlet/oral-exam",
+		"/books/hamlet/sources",
+	];
 	for (const path of [...valid, ...invalid]) {
 		const response = await fetch(new URL(path, browser.base), { headers: { accept: "text/html" } });
 		assert.equal(response.status, valid.includes(path) ? 200 : 404, path);
@@ -344,13 +352,123 @@ void test("Opakovaný výběr stejné kapitoly vrátí fokus i stránku na její
 	});
 	await page.wait("document.activeElement.id === 'characters' && scrollY > 0");
 	const historyLength = await page.evaluate("history.length");
+	assert.ok(
+		await page.evaluate(`(() => {
+		const contents = document.querySelector('nav[aria-label="Obsah rozboru"]');
+		const article = document.querySelector('article').getBoundingClientRect();
+		const box = contents.getBoundingClientRect();
+		return box.left >= article.right && box.top >= 0 && box.bottom <= innerHeight;
+	})()`),
+	);
 	await page.evaluate("scrollTo(0,0)");
-	await page.click(".reader-contents button");
 	await page.wait("!!document.querySelector('.reader-contents a[aria-current]')");
 	await page.evaluate("document.querySelector('.reader-contents a[aria-current]').focus()");
 	await enter(page);
 	await page.wait("document.activeElement.id === 'characters' && scrollY > 0");
 	assert.equal(await page.evaluate("history.length"), historyLength);
+});
+
+void test("Přehled Lakomce odliší premiéru a nabídne záložku i na mobilu", async (t) => {
+	const page = await browser.page(t, "/books/lakomec");
+	await page.send("Emulation.setDeviceMetricsOverride", {
+		width: 320,
+		height: 720,
+		mobile: true,
+		deviceScaleFactor: 1,
+	});
+	await page.wait("!!document.querySelector('article h1')");
+	const overview = await page.evaluate("document.querySelector('article dl')?.textContent");
+	for (const value of [
+		"Molière",
+		"Premiéra",
+		"1668",
+		"Světová literatura",
+		"Klasicismus",
+		"Drama",
+		"Komedie",
+	]) {
+		assert.ok(overview?.includes(value), value);
+	}
+	const bookmark = 'article [aria-label="K zopakování: Lakomec"]';
+	assert.equal(await page.evaluate(`document.querySelector('${bookmark}').textContent`), "");
+	await page.click(bookmark);
+	await page.wait("!!document.querySelector('article [aria-pressed=true]')");
+	await page.click(".mobile-contents");
+	await page.click('[role="dialog"] a[href="/books/lakomec/characters"]');
+	await page.wait("document.activeElement.id === 'characters'");
+	assert.ok(await page.evaluate("document.documentElement.scrollWidth <= innerWidth"));
+});
+
+void test("Rozbor nabídne odkazy a načte pouze zvolené video", async (t) => {
+	const page = await browser.page(t, "/books/lakomec/videos");
+	await page.wait("document.activeElement.id === 'videos'");
+	assert.equal(await page.evaluate("document.querySelectorAll('iframe').length"), 0);
+	assert.deepEqual(
+		await page.evaluate(
+			"Array.from(document.querySelectorAll('article a[href*=\"youtube.com/watch\"]'), a => a.href)",
+		),
+		["https://www.youtube.com/watch?v=Y3CEDUmXVn4", "https://www.youtube.com/watch?v=3cQ_oJjJtMU"],
+	);
+	await page.send("Network.enable");
+	await page.send("Network.setBlockedURLs", { urls: ["*youtube-nocookie.com*"] });
+	await page.evaluate(
+		`document.querySelector('button[aria-label="Přehrát rozbor díla Lakomec"]').focus()`,
+	);
+	await enter(page);
+	await page.wait("document.querySelectorAll('iframe').length === 1");
+	assert.equal(await page.evaluate("document.activeElement.tagName"), "IFRAME");
+	assert.equal(
+		await page.evaluate("document.querySelector('iframe').src"),
+		"https://www.youtube-nocookie.com/embed/Y3CEDUmXVn4?autoplay=1",
+	);
+});
+
+void test("U Havlíčka je diskuse o díle oddělená od videa o autorovi", async (t) => {
+	const page = await browser.page(t, "/books/basne-a-epigramy/videos");
+	await page.wait("document.activeElement.id === 'videos'");
+	assert.deepEqual(
+		await page.evaluate(
+			"Array.from(document.querySelectorAll('.book-video h3'), h => h.textContent)",
+		),
+		["O díle a autorovi", "O autorovi"],
+	);
+	assert.deepEqual(
+		await page.evaluate("Array.from(document.querySelectorAll('.book-video a'), a => a.href)"),
+		["https://www.youtube.com/watch?v=RKv5UOs9fBk", "https://www.youtube.com/watch?v=yTlIzqtaaBI"],
+	);
+	assert.equal(
+		await page.evaluate(
+			"document.querySelectorAll('.book-video [data-slot=tooltip-trigger]').length",
+		),
+		0,
+	);
+});
+
+void test("Klára a Slunce vysvětlí automatický překlad bez spuštění videa", async (t) => {
+	const page = await browser.page(t, "/books/klara-a-slunce/videos");
+	await page.wait("document.activeElement.id === 'videos'");
+	assert.deepEqual(
+		await page.evaluate("Array.from(document.querySelectorAll('.book-video a'), a => a.href)"),
+		["https://www.youtube.com/watch?v=3brUEwJnVt0", "https://www.youtube.com/watch?v=IaCr-KHq86w"],
+	);
+	const help = ".book-video [data-slot=tooltip-trigger]";
+	assert.deepEqual(
+		await page.evaluate(`Array.from(document.querySelectorAll('${help}'), b => b.textContent)`),
+		["EN · Automatické titulky CZ"],
+	);
+	await page.evaluate("document.querySelector('.video-preview').focus()");
+	for (const type of ["keyDown", "keyUp"])
+		await page.send("Input.dispatchKeyEvent", {
+			type,
+			key: "Tab",
+			code: "Tab",
+			windowsVirtualKeyCode: 9,
+		});
+	assert.ok(await page.evaluate(`document.activeElement.matches('${help}')`));
+	await page.wait("!!document.querySelector('[role=tooltip]')?.innerText.includes('Čeština')");
+	await page.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape" });
+	await page.wait("!document.querySelector('[role=tooltip]')");
+	assert.equal(await page.evaluate("document.querySelectorAll('iframe').length"), 0);
 });
 
 void test("Sněžení je volitelné, pamatuje si volbu a respektuje motiv i omezení pohybu", async (t) => {

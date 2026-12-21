@@ -293,6 +293,35 @@ export interface MarkedExampleProps {
 	text: string;
 }
 
+export type VideoLabel = "Rozbor díla" | "O díle a autorovi" | "O autorovi";
+
+export interface StudyVideo {
+	id: string;
+	channel: string;
+	duration: string;
+	label?: VideoLabel;
+	englishWithAutoTranslation?: boolean;
+}
+
+export interface BookOverview {
+	literature: "Česká literatura" | "Světová literatura";
+	period: string;
+	genre: string;
+	year: string;
+	dateLabel?: string;
+	video?: StudyVideo;
+}
+
+export interface BookVideosProps {
+	book: Book;
+}
+
+export interface VideoProps {
+	label: VideoLabel;
+	subject: string;
+	video?: StudyVideo;
+}
+
 export interface ReaderProps {
 	book: Book;
 	section?: string;

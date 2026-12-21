@@ -30,9 +30,13 @@ Romeo a Julie se do sebe zamilují dřív, než zjistí, že patří ke znepřá
 
 ## Postavy a jejich vztahy
 
-- **Romeo** zprvu skládá stesky po Rosalině. S Julií vede rovnocenný rozhovor, ale v hněvu a zoufalství jedná okamžitě. **Julii je třináct let**, čtrnácté narozeniny se blíží. Rozhodnutí přijmout nápoj musí učinit sama.
-- **Merkucio** je výřečný přítel, jehož smrt promění milostnou komedii v tragédii. **Tybalt** hájí rodovou čest, **Benvolio** se pokouší tlumit násilí.
-- **Bratr Vavřinec** má smírný cíl, ale jeho plán závisí na doručení zprávy. **Chůva** Julii nejprve pomáhá, později radí ke sňatku s **Parisem**. **Kníže** odpovídá za pořádek ve městě.
+- **Romeo** je citově založený a impulzivní. Po zamilovaných stescích nad Rosalinou najde v Julii rovnocennou partnerku. V hněvu však bez rozmyslu pomstí Merkucia.
+- **Julie** je třináctiletá, zpočátku poslušná dcera Kapuletových. Vztah bere vážně a žádá od Romea jasný závazek. Když ztratí důvěru i v chůvu, sama se odhodlá vypít nápoj.
+- **Merkucio** je vtipný a provokativní přítel Romea. Milostné vzdychání obrací v žert, na Tybaltovu výzvu ale reaguje bojovně. Jeho smrt obrátí děj k tragédii.
+- **Tybalt** je výbušný a háklivý na rodovou čest. Smířlivost považuje za slabost. Rozvážný **Benvolio** se naopak snaží protivníky od sebe odtrhnout.
+- **Bratr Vavřinec** je laskavý prostředník. Doufá, že svatba ukončí spor rodů, ale příliš spoléhá na to, že se zpráva o jeho složitém plánu dostane včas k Romeovi.
+- **Chůva** je hovorná, srdečná a praktická. Julii zprvu kryje, později jí radí přijmout společensky výhodného **Parise**. Tím ztratí její důvěru.
+- **Kníže** je přísný a usiluje o pořádek ve Veroně. V závěru připouští i vlastní podíl na tom, že nepřátelství rodů zašlo tak daleko.
 
 ## Kompozice a způsob podání
 
@@ -45,17 +49,3 @@ V originále se uplatňuje **blankvers**, rýmovaný verš i próza. Prolog má 
 ## Význam a ohlas
 
 Příběh inspiroval Gounodovu operu, Prokofjevův balet i muzikál _West Side Story_. Dvě rozdílné filmové podoby vytvořili Franco Zeffirelli (1968) a Baz Luhrmann (1996). Základním konfliktem zůstává vztah dvou lidí, jejichž příjmení pro okolí znamenají nepřátelství.
-
-## K ústní zkoušce
-
-**V textu:** Při střetu s Tybaltem srovnej, co o Romeově zdrženlivosti ví divák a co může vědět Merkucio. Ten rozdíl vytváří dramatickou ironii.
-
-**Otázka:** Proč Romeova snaha vyhnout se souboji ostatním připadá nepochopitelná?
-
-**Na co si dát pozor:** Juliin nápoj pouze napodobí smrt. Romeo vypije jed, probuzená Julie použije jeho dýku.
-
-## Prameny a ověření
-
-- [Dates and Sources | Romeo and Juliet | Royal Shakespeare Company](https://www.rsc.org.uk/romeo-and-juliet/about-the-play/dates-and-sources)
-- [Romeo and Juliet - Entire Play | Folger Shakespeare Library](https://www.folger.edu/explore/shakespeares-works/romeo-and-juliet/read/)
-- [Shakespeare's life | Folger Shakespeare Library](https://www.folger.edu/explore/shakespeares-life/)

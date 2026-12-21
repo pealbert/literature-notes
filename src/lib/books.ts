@@ -50,6 +50,8 @@ export const books: Book[] = catalogue.map((row) => {
 			return { title, id: sectionSlugs.get(key) ?? key, text: part.slice(cut).trim() };
 		});
 
+	sections.push({ title: "Videa", id: "videos", text: "" });
+
 	return { ...data, sections };
 });
 

@@ -30,9 +30,11 @@ Skupině židovských vězňů slibují nacisté výměnu za německé zajatce. 
 
 ## Postavy a jejich vztahy
 
-- **Kateřina Horovitzová** se od prvních slov hlásí k touze žít. V závěru jedná ve chvíli, kdy už nemůže očekávat záchranu.
-- **Herman Cohen** chce druhým pomoci a stále doufá v účinnost dohody a peněz. **Bedřich Brenske** záměrně napodobuje ohleduplnost. Každý ústupek obětí obrátí v další nástroj nátlaku.
-- **Rabín Dajem z Lodže** zprostředkovává něco, co Brenského účetnictví nezachytí: jméno, odvahu a důstojnost člověka. **Vězněný krejčí** zná táborovou skutečnost lépe než příchozí.
+- **Kateřina Horovitzová** je vnímavá, hrdá a odvážná tanečnice. Otevřeně přizná strach ze smrti. Když pochopí, co vězně čeká, dokáže se ozbrojeným mužům postavit i bez naděje na záchranu.
+- **Herman Cohen** je soucitný a podnikavý. Kateřiny se ujme, ačkoli ji nezná. Zkušenost obchodníka ho vede k osudné důvěře, že i s nacisty lze uzavřít závaznou dohodu.
+- **Bedřich Brenske** je chladný manipulátor. Zdvořilostí budí dojem spolehlivého partnera a každou novou překážku využívá k tomu, aby z vězňů vylákal další peníze.
+- **Rabín Dajem z Lodže** si i v táboře zachovává úctu k jednotlivému člověku. Zpěvem nad mrtvou Kateřinou připomíná její odvahu, kterou Brenského úřední zpráva pomíjí.
+- **Vězněný krejčí** je obezřetný a dobře zná táborové poměry. V jeho opatrných poznámkách lze rozpoznat varování, které příchozím v jejich naději uniká.
 
 ## Kompozice a způsob podání
 
@@ -45,18 +47,3 @@ Brenskeho dlouhá zdvořilá souvětí, tituly a **eufemismy** propůjčují ná
 ## Význam a ohlas
 
 Kniha zkoumá, jak lze zneužít rozumnou lidskou naději. Vinu za podvod nesou jeho původci. Televizní adaptaci natočil Antonín Moskalyk roku 1965, Kateřinu hrála Lenka Fišerová. Novela se stala také předlohou divadelních zpracování.
-
-## K ústní zkoušce
-
-**V textu:** V závěru srovnej Brenskeho úřední zprávu se zpěvem rabína Dajema. Všímej si, jak každý z nich mluví o Kateřině.
-
-**Otázka:** Proč kniha nekončí Kateřininým výstřelem?
-
-**Na co si dát pozor:** Svatba s Cohenem má Kateřině pomoci získat možnost odcestovat. Je součástí vyjednávání o záchraně života.
-
-## Prameny a ověření
-
-- [Modlitba pro Kateřinu Horovitzovou – Městská knihovna v Praze](https://web2.mlp.cz/koweb/00/05/23/08/12/modlitba_pro_katerinu_horovitzovou.pdf)
-- [Arnošt Lustig - Gedenkstätte Buchenwald](https://www.buchenwald.de/geschichte/biografien/ltg-ausstellung/arnost-lustig)
-- [Modlitba pro Kateřinu Horovitzovou - iVysílání | Česká televize](https://www.ceskatelevize.cz/porady/134321-modlitba-pro-katerinu-horovitzovou/)
-- [Modlitba pro Kateřinu Horovitzovou](https://www.gmct.cz/media/files/library/PDF/Modlitba%20pro%20Kate%C5%99inu%20Horovitzovou%20-%20Arno%C5%A1t%20Lustig.pdf#page=2)

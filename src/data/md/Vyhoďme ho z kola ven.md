@@ -30,9 +30,12 @@ Na psychiatrické oddělení přijde McMurphy a začne zpochybňovat pravidla se
 
 ## Postavy a jejich vztahy
 
-- **Náčelník Bromden**, syn původního obyvatele Ameriky a bělošky, je vypravěčem. Předstíraná hluchota mu umožňuje uniknout pozornosti a slyšet rozhovory personálu. Proměna pocitu vlastní velikosti odráží návrat sebeúcty.
-- **McMurphy** je hráč a provokatér s vlastními zájmy. Postupně se vystaví postihu také kvůli ostatním. **Ratchedová** jedná klidně a ponižování umí vydávat za péči.
-- **Billy Bibbit** je zranitelný vůči pohrůžce matkou. **Harding** dokáže poměry pojmenovat, dlouho se jim však přizpůsobuje. **Dr. Spivey** ukazuje, že formální funkce lékaře sama neurčuje, kdo na oddělení rozhoduje.
+- **Náčelník Bromden** je všímavý, ale zastrašený vypravěč. Předstírá hluchotu a němotu, aby unikl pozornosti personálu. S návratem sebeúcty se mění i jeho představa o vlastní tělesné velikosti.
+- **Randle McMurphy** je hlučný, podnikavý hráč a provokatér. Zpočátku mu jde hlavně o vlastní pohodlí a výhry, později riskuje trest i kvůli ostatním pacientům.
+- **Sestra Ratchedová** je chladná, trpělivá a mocenská. Zachovává klidný tón, přitom na společných sezeních využívá slabá místa pacientů, aby je udržela v poslušnosti.
+- **Billy Bibbit** je plachý a touží po přijetí. Krátce nabytou jistotu ztratí, jakmile mu sestra pohrozí, že o jeho chování poví matce.
+- **Harding** je vzdělaný a ironický. Dokáže přesně popsat, jak sestra oddělení ovládá, ale dlouho mu chybí odvaha sám jí vzdorovat.
+- **Doktor Spivey** je vstřícný, ale nejistý. Přestože má jako lékař formální autoritu, často ustupuje sestře. McMurphyho nápady mu dávají příležitost projevit vlastní názor.
 
 ## Kompozice a způsob podání
 
@@ -45,18 +48,3 @@ Hovorový a slangový jazyk, vulgarismy a živé repliky stojí proti odosobněn
 ## Význam a ohlas
 
 Divadelní adaptaci vytvořil Dale Wasserman. Film Miloše Formana _Přelet nad kukaččím hnízdem_ (1975) s Jackem Nicholsonem získal pět hlavních Oscarů. Důležitý rozdíl pro ústní zkoušku: film zprostředkuje konflikt převážně zvenčí, kniha čtenáře uzavírá do Bromdenova vnímání.
-
-## K ústní zkoušce
-
-**V textu:** Porovnej McMurphyho pokus zvednout těžký blok s Bromdenovým útěkem. Tentýž předmět ukáže, co se změnilo ve vypravěčově vztahu k vlastní síle.
-
-**Otázka:** Co by se ztratilo, kdyby celý román vyprávěl McMurphy?
-
-**Na co si dát pozor:** Vypravěčem je Bromden. Obrazy strojů a mlhy vypovídají o jeho strachu a nelze je všechny brát jako doslovný popis léčebny.
-
-## Prameny a ověření
-
-- [Ken Kesey (1935-2001)](https://www.oregonencyclopedia.org/articles/kesey_ken/)
-- [Vyhoďme ho z kola ven - Ken Kesey | KOSMAS.cz - online knihkupectví](https://www.kosmas.cz/knihy/101645/vyhodme-ho-z-kola-ven/)
-- [One Flew Over the Cuckoo's Nest :: Miloš Forman](https://milosforman.com/en/movies/one-flew-over-the-cuckoos-nest)
-- [Argo – životopis a dílo Kena Keseyho](https://argo.cz/autori/kesey-ken/)

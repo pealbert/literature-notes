@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
 import { answers } from "@/constants/answers";
+import { authorVideos, overviews } from "@/constants/reader";
 import { sectionSlugs } from "@/constants/routes";
 import catalogue from "@/data/json/index.json";
 import { books, booksByTitle, authors, bookUrl, fold, slug } from "@/lib/books";
@@ -14,7 +15,7 @@ describe("studijní knihovna", () => {
 			const text = book.sections.map((s) => s.text).join("\n");
 
 			expect(publication, book.title).toContain("**Co číst:** " + book.title);
-			expect(text, book.title).toContain(book.oralExam.question);
+			expect(text, book.title).not.toContain(book.oralExam.question);
 			expect(text, book.title).not.toMatch(
 				/čtené vydání|čtený (text|soubor)|pracovní PDF|možné hodnocení|Knihy k maturitě\/|četla? jsem|jsem (pře)?četla?/i,
 			);
@@ -57,7 +58,11 @@ describe("studijní knihovna", () => {
 		expect(authors).toHaveLength(18);
 
 		for (const book of books) {
-			expect(book.sections).toHaveLength(10);
+			expect(book.sections).toHaveLength(9);
+			expect(book.sections.at(-1)).toMatchObject({ title: "Videa", id: "videos" });
+			expect(matchRoute(bookUrl(book, "oral-exam"))).toBeNull();
+			expect(matchRoute(bookUrl(book, "sources"))).toBeNull();
+			expect(book.oralExam.question.trim()).not.toBe("");
 			expect(new Set(book.sections.map((s) => s.id)).size).toBe(book.sections.length);
 			expect(answers[book.id]).toBeTruthy();
 		}
@@ -80,6 +85,37 @@ describe("studijní knihovna", () => {
 				});
 			}
 		}
+	});
+
+	it("rozlišuje povahu dat v přehledech a vystihuje postavy i v poezii", () => {
+		for (const book of books) {
+			const overview = overviews[book.id];
+			expect(overview, book.title).toBeDefined();
+			expect(overview.year, book.title).toMatch(/^\d{4}(–\d{4})?$/);
+			expect(overview.period.trim(), book.title).not.toBe("");
+			expect(overview.genre.trim(), book.title).not.toBe("");
+			const characters = book.sections.find((s) => s.id === "characters")!.text;
+			expect(characters.match(/^- \*\*/gm)?.length ?? 0, book.title).toBeGreaterThanOrEqual(3);
+		}
+		expect(overviews["basne-a-epigramy"]).toMatchObject({
+			dateLabel: "Cyklus Epigramy",
+			year: "1845",
+		});
+		expect(overviews.rur).toMatchObject({ dateLabel: "Knižní vydání", year: "1920" });
+	});
+
+	it("nabízí u každé knihy video k dílu i k autorovi", () => {
+		const videos = new Set<string>();
+		for (const book of books) {
+			for (const video of [overviews[book.id].video, authorVideos[book.author]]) {
+				expect.assert(video, book.title);
+				expect(video.id).toMatch(/^[\w-]{11}$/);
+				expect(video.channel.trim()).not.toBe("");
+				expect(video.duration).toMatch(/^(?:\d+:)?\d{1,2}:[0-5]\d$/);
+				videos.add(video.id);
+			}
+		}
+		expect(videos.size).toBe(38);
 	});
 
 	it("najde Galéna v postavách bez diakritiky", () => {

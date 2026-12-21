@@ -30,9 +30,12 @@ V saharské poušti se pilot setká s chlapcem z malé planetky. Princ mu vyprá
 
 ## Postavy a jejich vztahy
 
-- **Pilot** má zkušenost dospělého, ale kresbou hroznýše prověřuje, kdo ještě umí vidět jako dítě. Vychází z autorovy zkušenosti, je však postavou.
-- **Princ** se rozhoduje podle toho, jak poznává druhé. **Růže** je marnivá i zranitelná. **Liška** vysvětluje trpělivost, rituál a odpovědnost. **Had** propůjčuje závěru dvojí význam smrti a odchodu.
-- Z dospělých princ nejvíc oceňuje **lampáře**, protože jeho práce slouží něčemu mimo něj. **Zeměpisec** paradoxně nezná vlastní planetu z přímého pozorování.
+- **Malý princ** je zvídavý, vytrvalý a citlivý. Dokud nedostane odpověď, vrací se ke stejné otázce. Na cestě pochopí, proč mu z tisíců podobných růží záleží právě na té jeho.
+- **Pilot** je praktický dospělý, který si uchoval představivost. Kresbou hroznýše zkouší, kdo se ještě dokáže dívat jako dítě. V poušti se učí brát princovy starosti vážně.
+- **Růže** je pyšná, náročná a zranitelná. Za stížnostmi a rozkazy skrývá náklonnost, kterou dokáže otevřeněji projevit až při loučení.
+- **Liška** je trpělivá a moudrá. Žádá prince, aby přicházel v pravidelnou dobu. Vlastní zkušeností ho tak učí, jak vzniká důvěra.
+- **Had** mluví záhadně a sebejistě. Jeho nabídku pomoci lze chápat jako příslib návratu domů i jako předzvěst smrti.
+- **Lampář** je svědomitý až k sebezapření. Princ si ho váží, protože jeho práce slouží i něčemu mimo něj. **Zeměpisec** je učený, ale spoléhá jen na zprávy druhých a vlastní planetu nezná.
 
 ## Kompozice a způsob podání
 
@@ -45,17 +48,3 @@ Jednoduché věty, opakované otázky a krátké dialogy zpomalují četbu u dů
 ## Význam a ohlas
 
 Kniha vychází v mnoha jazycích a má dětské i dospělé čtenáře. Mezi divadelními, hudebními a filmovými variacemi je animovaný film Marka Osborna (2015), který příběh doplňuje jinou dějovou linií.
-
-## K ústní zkoušce
-
-**V textu:** Porovnej první návštěvu růžové zahrady s návratem po rozhovoru s liškou. Růže vypadají pořád stejně, změnil se princův pohled.
-
-**Otázka:** Proč princ potřebuje potkat zahradu růží ještě před liškou?
-
-**Na co si dát pozor:** Pilot vidí prince po uštknutí padnout. Ráno tělo nenajde. O návratu na planetku se čtenář dozvídá jen z pilotovy domněnky.
-
-## Prameny a ověření
-
-- [Les 80 ans du Petit Prince - Le Petit Prince](https://www.lepetitprince.com/les-evenements/les-80-ans-du-petit-prince/)
-- [Saint-Exupéry, Antoine de - Répertoire du patrimoine culturel du Québec](https://www.patrimoine-culturel.gouv.qc.ca/rpcq/detail.do?id=9192&methode=consulter&type=pge)
-- [Příloha 1: Tabulky vydávání _Malého prince_ v nakladatelstvích](https://dspace.cuni.cz/bitstream/handle/20.500.11956/193456/120488643.pdf?isAllowed=y&sequence=4#page=1)

@@ -42,7 +42,11 @@ Erbenovy balady zachycují okamžiky, kdy jediné přání nebo neuvážené slo
 
 ## Postavy a jejich vztahy
 
-Postavy jsou často označovány rodinným vztahem. **Matka** má podle básně odlišnou úlohu: v _Kytici_ utěšuje, v _Pokladu_ chybuje a dostane druhou příležitost, ve _Vodníkovi_ chrání dceru, ale zasahuje do jejího vztahu k vlastnímu dítěti. Vodník, polednice a mrtvý ženich ztělesňují různé formy hrozby. Nadpřirozený zásah není vždy spravedlivým trestem.
+- **Matka** má v každé básni jinou podobu. V _Kytici_ zůstává útěchou dětem i po smrti, v _Pokladu_ podlehne touze po bohatství a během roku odloučení pozná cenu dítěte.
+- **Matka v Polednici** je vyčerpaná a prchlivá. Vzápětí po výhrůžce se snaží dítě chránit. V panice je k sobě přitiskne tak pevně, že se udusí.
+- **Dcera ve Vodníkovi** je zpočátku svéhlavá. Později se jako matka ocitá mezi steskem po vlastní matce a odpovědností za dítě pod vodou.
+- **Vodník** je majetnický a mstivý. Když jeho žena navštíví matku, ponechá si dítě jako záruku jejího návratu a nakonec na něm vykoná pomstu.
+- **Dívka ve Svatebních košilích** z touhy po milém přehlíží varovná znamení. Když pozná, že ji vede mrtvý ženich, projeví duchapřítomnost a hledá ochranu v modlitbě.
 
 ## Kompozice a způsob podání
 
@@ -55,17 +59,3 @@ Střídání stručného vyprávění s přímou řečí urychluje děj. **Opako
 ## Význam a ohlas
 
 Sbírka ovlivnila hudbu, divadlo i film. Antonín Dvořák zpracoval _Vodníka_, _Polednici_, _Zlatý kolovrat_ a _Holoubka_ jako symfonické básně. Filmovou _Kytici_ natočil F. A. Brabec (2000).
-
-## K ústní zkoušce
-
-**V textu:** Porovnej závěry Pokladu a Polednice. Která matka dostane druhou šanci a jak se při návratu do skály zachová?
-
-**Otázka:** Která dvě pojetí mateřství lze porovnat ve Vodníkovi?
-
-**Na co si dát pozor:** První vydání obsahovalo dvanáct básní. Počet třináct platí pro podobu sbírky rozšířenou o Lilii.
-
-## Prameny a ověření
-
-- [Kytice - verze](https://khe.ucl.cas.cz/erben/verze/2653.html)
-- [ERBEN Karel Jaromír 1811–1870 – Biografický slovník českých zemí](https://biography.hiu.cas.cz/wiki/ERBEN_Karel_Jarom%C3%ADr_1811%E2%80%931870)
-- [Životopis – Město Miletín](https://www.miletin.cz/historie/karel-jaromir-erben/zivotopis-2/)

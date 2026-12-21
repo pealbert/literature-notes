@@ -30,9 +30,14 @@ Po vyhnání hospodáře si zvířata sepíšou pravidla společného života. P
 
 ## Postavy a jejich vztahy
 
-- **Napoleon** soustřeďuje moc jako Stalin. **Kuliš** připomíná Trockého. **Starý Major** spojuje rysy ideového předchůdce a revolučního vůdce. **Pištík** představuje propagandu.
-- **Boxer** dává revoluci svou sílu a věří ve více práce. **Benjamin** umí číst a nevěří slibům. Když se pokusí zasáhnout při Boxerově odvozu, je pozdě.
-- **Psi** představují donucovací moc, **ovce** zaplňují diskusi hesly. **Mollie** se nechce vzdát cukru a stuh, **Jones** připomíná svrženého panovníka.
+- **Starý Major** je přesvědčivý řečník a idealista. Zvířata nadchne představou rovnosti, sám se uskutečnění svého snu nedožije.
+- **Napoleon** je vypočítavý a mocichtivý. Zatímco ostatní diskutují, vychová si věrné psy. Jako Stalin se zbaví soupeře a postupně ovládne i výklad minulosti.
+- **Kuliš** je nápaditý organizátor a schopný řečník. Věří, že větrný mlýn ušetří všem práci. Jeho vyhnání připomíná osud Trockého.
+- **Pištík** je obratný demagog. Výsady prasat dokáže vylíčit jako oběť pro ostatní a při pochybnostech zvířat připomíná hrozbu Jonesova návratu.
+- **Boxer** je obětavý a důvěřivý kůň. Na každý neúspěch odpovídá větší námahou, a proto ho vedení farmy snadno využije.
+- **Benjamin** je vzdělaný, skeptický a dlouho pasivní. Teprve kvůli příteli Boxerovi přečte ostatním nápis na voze. Na pomoc je už pozdě.
+- **Psi a ovce** poslouchají Napoleona každý po svém. Psi zastrašují odpůrce silou, ovce bezmyšlenkovitým opakováním hesel znemožňují diskusi.
+- **Mollie** je marnivá klisna, pro kterou mají cukr a stuhy větší cenu než samostatnost. Někdejší hospodář **Jones** je nedbalý a panovačný, zanedbáním krmení vyvolá vzpouru.
 
 ## Kompozice a způsob podání
 
@@ -45,18 +50,3 @@ Jednoduché věty a opakování připomínají bajku. Hymna _Zvířata Anglie_ n
 ## Význam a ohlas
 
 Spolu s _1984_ patří dílo k nejznámějším literárním rozborům totalitní moci. V Československu po roce 1948 na dlouho zmizelo z oficiálního vydávání, šířilo se i samizdatem a v exilu. Adaptace zahrnují animovaný film z roku 1954 a televizní film z roku 1999.
-
-## K ústní zkoušce
-
-**V textu:** U zákazu spaní v postelích sleduj, jak dodatek o prostěradlech změní význam celého pravidla. Kdo si ještě pamatuje původní znění?
-
-**Otázka:** Proč má přepsání zdi větší účinek než jednorázová lež?
-
-**Na co si dát pozor:** Zvířata vyženou Jonese společně. Napoleon upevní osobní moc až později, když s pomocí psů vypudí Kuliše.
-
-## Prameny a ověření
-
-- [Biography | The Orwell Foundation](https://www.orwellfoundation.com/the-orwell-foundation/orwell/biography/)
-- [Animal Farm | The Orwell Foundation](https://www.orwellfoundation.com/the-orwell-foundation/orwell/books-by-orwell/animal-farm/)
-- [George Orwell v českých překladech – Plav](https://www.svetovka.cz/2008/12/12-2008-biblio/)
-- [Městská knihovna v Praze – katalog](https://web2.mlp.cz/marc/marc.php?key=35388)

@@ -1,6 +1,7 @@
-import { ArrowLeft, Bookmark, List } from "lucide-react";
+import { ArrowLeft, Bookmark, ChevronDown, ChevronRight } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
 
+import { BookVideos } from "@/components/BookVideos";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
 import {
 	Sheet,
@@ -18,7 +19,9 @@ import {
 	TableHead,
 } from "@/components/ui/table";
 import { Toggle } from "@/components/ui/toggle";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { buttonVariants } from "@/constants/button";
+import { overviews } from "@/constants/reader";
 import { bookUrl } from "@/lib/books";
 import type { BodyProps, ReaderProps } from "@/types";
 
@@ -121,6 +124,7 @@ function focusSection(id: string) {
 }
 
 export function Reader({ book, section, marked, toggle }: ReaderProps) {
+	const overview = overviews[book.id];
 	const [sheetOpen, setSheetOpen] = useState(false);
 	const target = useRef<string | null>(null);
 	const contents = (
@@ -156,57 +160,91 @@ export function Reader({ book, section, marked, toggle }: ReaderProps) {
 			<a className="back" href="/">
 				<ArrowLeft size={16} /> Knihovna
 			</a>
-			<article className="reader">
-				<div className="eyebrow">
-					{book.classification.literaryType} · {book.author}
-				</div>
-				<h1>{book.title}</h1>
-				<p className="lead">{book.summary}</p>
-				<Toggle
-					className={buttonVariants({ variant: "outline" })}
-					aria-label={"K zopakování: " + book.title}
-					pressed={marked}
-					onPressedChange={toggle}
-				>
-					<Bookmark fill={marked ? "currentColor" : "none"} />K zopakování
-				</Toggle>
-				<Sheet
-					open={sheetOpen}
-					onOpenChange={(open) => {
-						if (open) target.current = null;
-						setSheetOpen(open);
-					}}
-					onOpenChangeComplete={(open) => {
-						if (!open && target.current) focusSection(target.current);
-					}}
-				>
-					<SheetTrigger className="mobile-contents">
-						<List size={17} />
-						Obsah rozboru
-					</SheetTrigger>
-					<SheetContent
-						finalFocus={() => (target.current ? document.getElementById(target.current) : true)}
-					>
-						<SheetTitle>Obsah rozboru</SheetTitle>
-						<SheetDescription>{book.title}</SheetDescription>
-						{contents}
-					</SheetContent>
-				</Sheet>
-				<Collapsible className="reader-contents">
+			<div className="reader-layout">
+				<Collapsible className="reader-contents" defaultOpen>
 					<CollapsibleTrigger>
-						<List size={17} /> Obsah rozboru
+						Obsah rozboru <ChevronDown size={17} />
 					</CollapsibleTrigger>
 					<CollapsibleContent>{contents}</CollapsibleContent>
 				</Collapsible>
-				{book.sections.map((s) => (
-					<Fragment key={s.id}>
-						<h2 id={s.id} tabIndex={-1}>
-							{s.title}
-						</h2>
-						<Body text={s.text} sectionId={s.id} />
-					</Fragment>
-				))}
-			</article>
+				<article className="reader">
+					<header className="reader-title">
+						<h1>{book.title}</h1>
+						<Tooltip>
+							<TooltipTrigger
+								render={<Toggle pressed={marked} onPressedChange={toggle} />}
+								aria-label={"K zopakování: " + book.title}
+								className={buttonVariants({ variant: "outline", size: "icon-lg" })}
+							>
+								<Bookmark fill={marked ? "currentColor" : "none"} />
+							</TooltipTrigger>
+							<TooltipContent>
+								{marked ? "Odebrat z opakování" : "Přidat k zopakování"}
+							</TooltipContent>
+						</Tooltip>
+					</header>
+					<dl className="reader-overview" aria-label="Rychlý přehled">
+						<div>
+							<dt>Autor</dt>
+							<dd>{book.author}</dd>
+						</div>
+						<div>
+							<dt>{overview.dateLabel ?? "První vydání"}</dt>
+							<dd>{overview.year}</dd>
+						</div>
+						<div>
+							<dt>Zařazení</dt>
+							<dd>{overview.literature}</dd>
+						</div>
+						<div>
+							<dt>Období a směr</dt>
+							<dd>{overview.period}</dd>
+						</div>
+						<div>
+							<dt>Literární druh</dt>
+							<dd>{book.classification.literaryType}</dd>
+						</div>
+						<div>
+							<dt>Žánr</dt>
+							<dd>{overview.genre}</dd>
+						</div>
+					</dl>
+					<p className="lead">{book.summary}</p>
+					<Sheet
+						open={sheetOpen}
+						onOpenChange={(open) => {
+							if (open) target.current = null;
+							setSheetOpen(open);
+						}}
+						onOpenChangeComplete={(open) => {
+							if (!open && target.current) focusSection(target.current);
+						}}
+					>
+						<SheetTrigger className="mobile-contents">
+							Obsah rozboru <ChevronRight size={17} />
+						</SheetTrigger>
+						<SheetContent
+							finalFocus={() => (target.current ? document.getElementById(target.current) : true)}
+						>
+							<SheetTitle>Obsah rozboru</SheetTitle>
+							<SheetDescription>{book.title}</SheetDescription>
+							{contents}
+						</SheetContent>
+					</Sheet>
+					{book.sections.map((s) => (
+						<Fragment key={s.id}>
+							<h2 id={s.id} tabIndex={-1}>
+								{s.title}
+							</h2>
+							{s.id === "videos" ? (
+								<BookVideos key={book.id} book={book} />
+							) : (
+								<Body text={s.text} sectionId={s.id} />
+							)}
+						</Fragment>
+					))}
+				</article>
+			</div>
 		</>
 	);
 }

@@ -30,9 +30,12 @@ Město Hammeln odmítne zaplatit za vyhnání krys. Krysař přesto zůstává k
 
 ## Postavy a jejich vztahy
 
-- **Krysař** je cizinec, který odmítá sdělit vlastní jméno. Píšťala mu dává moc, ale nepomůže mu ovládnout vlastní zármutek.
-- **Agnes** spojuje touhu po lásce s pocitem viny. **Dlouhý Kristián**, její milenec, očekává dědictví a společenský vzestup.
-- **Sepp Jörgen** je vysmívaný rybář, jemuž věci docházejí se zpožděním. Zachrání se díky reakci na potřebu druhého. **Konšelé** se dovolávají prospěchu obce, když mají splnit dohodu. **Magistr Faust** rozvíjí motiv moci, pokušení a ceny za splněné přání.
+- **Krysař** je hrdý samotář, který neprozradí ani své jméno. Láska k Agnes ho na čas připoutá k městu. Píšťalou ovládá ostatní, vlastní žal a touhu po odplatě ale nezvládne.
+- **Agnes** je citlivá a nerozhodná. Miluje krysaře, vztah s Kristiánem v ní ale vzbuzuje pocit viny. V pověsti o zemi sedmihradské hledá naději na únik.
+- **Dlouhý Kristián** je pohodlný a sebejistý. Počítá s dědictvím i s Agnes, jejíž vnitřní trápení mu uniká.
+- **Sepp Jörgen** je dobrosrdečný rybář, kterému se ostatní vysmívají pro pomalé chápání. Právě zpoždění ho chrání před píšťalou a soucit ho obrátí k plačícímu dítěti.
+- **Konšelé** jsou vypočítaví a pokrytečtí. Když mají krysaři zaplatit, vydávají vlastní lakotu za péči o obec.
+- **Magistr Faust** je sebevědomý pokušitel. Slibem splněných přání zkouší, zda i krysaře zláká nabídka větší moci.
 
 ## Kompozice a způsob podání
 
@@ -45,18 +48,3 @@ Krátké věty, odmlky, řečnické otázky a návraty slov rytmizují prózu. *
 ## Význam a ohlas
 
 Novela patří k Dykovým prózám o rozporu mezi snem a skutečností. Hamelnskou látku zpracovali rovněž Jiří Barta v loutkovém filmu z roku 1985 a Daniel Landa v muzikálu. Každé zpracování má vlastní podobu postav a závěru.
-
-## K ústní zkoušce
-
-**V textu:** V poslední kapitole zaznívají pro Seppa dva zvuky zároveň. Sleduj, jak se z posluchače písně stane člověk, který jedná.
-
-**Otázka:** Co má pro Seppa větší váhu než příslib jiného světa?
-
-**Na co si dát pozor:** Pověst vypráví o odvedených dětech. V Dykově novele odcházejí za krysařem obyvatelé města, zatímco nemluvně přežije.
-
-## Prameny a ověření
-
-- [Krysař – kapitola XXVI](https://cs.wikisource.org/wiki/Krysa%C5%99/XXVI)
-- [Lexikon české literatury I](https://edicee.ucl.cas.cz/images/data/prirucky/obsah/1/Dragoni%20K%C5%99enovsk%C3%BD%20-%20Dyk%20%28s.%20595-646%29.pdf#page=49)
-- [Dyk, Viktor: Krysař | Městská knihovna v Praze](https://m.mlp.cz/katalog/titul/krysar/2474347)
-- [Česká televize – film Jiřího Barty](https://www.ceskatelevize.cz/porady/22898-krysar/)

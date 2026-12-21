@@ -30,7 +30,10 @@ Havlíček v několika verších obrací role mocných a bezmocných. V epigramu
 
 ## Postavy a jejich vztahy
 
-**Mluvčí epigramu** může radit, polemizovat nebo věcně konstatovat zdánlivý nesmysl. Nelze ho automaticky ztotožnit s autorem. Pán, sedlák, kněz či úředník fungují jako společenské typy. Vašek je oslovený člověk, ne hrdina jednotného příběhu.
+- **Mluvčí epigramu** bývá ironický a pohotový. Často se tváří jako ochotný rádce, ale jeho rada odhalí nespravedlnost. Jeho hlas nelze automaticky ztotožnit s autorem.
+- **Vašek** je v básni _Demokratský_ důvěrně oslovený posluchač. O jeho povaze se nic určitého nedozvíme. Díky oslovení zní politická satira jako rada mezi známými.
+- **Pán a sedlák** v témže epigramu představují společenské protiklady. Mocný pán může chybovat bez následků, kdežto bezmocný sedlák odnáší i cizí chybu.
+- **Cenzor a tiskař** v _Obráceném světě_ předvedou výměnu rolí. Obvykle má nad tiskem moc cenzor, v pointě se sám ocitne v rukou tiskaře.
 
 ## Kompozice a způsob podání
 
@@ -43,18 +46,3 @@ Havlíček v několika verších obrací role mocných a bezmocných. V epigramu
 ## Význam a ohlas
 
 Havlíček stojí u počátků české moderní politické žurnalistiky. Přesnost pojmenování, na které stojí jeho novinová polemika, v básni soustředí do několika veršů. Brixenské skladby rozvíjejí stejný postup v rozsáhlejším příběhu.
-
-## K ústní zkoušce
-
-**V textu:** V závěru Obráceného světa si všímej, kdo má tisknout knihy a kdo o nich rozhoduje. Básník obě činnosti prohodí.
-
-**Otázka:** Které slovo v Obráceném světě nese dvojí význam?
-
-**Na co si dát pozor:** Mluvčí, který radí Vaškovi, vyjadřuje postoj ironií. Radu vyhnout se ledu nelze brát doslova.
-
-## Prameny a ověření
-
-- [Obrácený svět – Česká elektronická knihovna](https://www.ceska-poezie.cz/basen/17500065/v-knize)
-- [Karel Havlíček Borovský: Epigramy](https://texty.citanka.cz/havlicek/eptoc.html)
-- [Městská knihovna Jihlava – Čteník, medailon K. Havlíčka Borovského](https://www.knihovna-ji.cz/www/files/%C4%8Cten%C3%ADk/PDF/Ctenik_2019-1.pdf#page=10)
-- [Havlíček Borovský Karel — ReČeK](https://katalog.recek.nkp.cz/authors/3e66f2f2-826d-4dac-8edf-dafd66b2ac82)
