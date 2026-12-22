@@ -342,6 +342,33 @@ void test("Po odebrání díla přejde fokus na sousední záložku nebo odkaz d
 	assert.ok(await page.evaluate("document.activeElement.matches('.empty a[href=\"/\"]')"));
 });
 
+void test("Obsah rozboru sleduje čtení v obou směrech bez změny adresy a fokusu", async (t) => {
+	const page = await browser.page(t, "/books/hamlet/characters");
+	await page.send("Emulation.setDeviceMetricsOverride", {
+		width: 1200,
+		height: 800,
+		mobile: false,
+		deviceScaleFactor: 1,
+	});
+	const current = (id) =>
+		page.wait(
+			`document.querySelector('.reader-contents a[aria-current="location"]')?.pathname === '/books/hamlet/${id}'`,
+		);
+	await page.wait("document.activeElement.id === 'characters'");
+	await current("characters");
+	const before = await page.evaluate("[location.href, history.length, document.activeElement.id]");
+	await page.evaluate("document.getElementById('language-and-style').scrollIntoView()");
+	await current("language-and-style");
+	await page.evaluate("scrollTo(0,document.documentElement.scrollHeight)");
+	await current("videos");
+	await page.evaluate("document.getElementById('author').scrollIntoView()");
+	await current("author");
+	assert.deepEqual(
+		await page.evaluate("[location.href, history.length, document.activeElement.id]"),
+		before,
+	);
+});
+
 void test("Opakovaný výběr stejné kapitoly vrátí fokus i stránku na její nadpis", async (t) => {
 	const page = await browser.page(t, "/books/hamlet/characters");
 	await page.send("Emulation.setDeviceMetricsOverride", {
@@ -361,8 +388,10 @@ void test("Opakovaný výběr stejné kapitoly vrátí fokus i stránku na její
 	})()`),
 	);
 	await page.evaluate("scrollTo(0,0)");
-	await page.wait("!!document.querySelector('.reader-contents a[aria-current]')");
-	await page.evaluate("document.querySelector('.reader-contents a[aria-current]').focus()");
+	await page.wait(
+		`!!document.querySelector('.reader-contents a[href$="/publication"][aria-current]')`,
+	);
+	await page.evaluate(`document.querySelector('.reader-contents a[href$="/characters"]').focus()`);
 	await enter(page);
 	await page.wait("document.activeElement.id === 'characters' && scrollY > 0");
 	assert.equal(await page.evaluate("history.length"), historyLength);
@@ -476,10 +505,10 @@ void test("Sněžení je volitelné, pamatuje si volbu a respektuje motiv i omez
 	await home.evaluate("localStorage.setItem('cetba.theme','dark')");
 	const page = await browser.page(t, "/saved");
 	await page.send("Emulation.setDeviceMetricsOverride", {
-		width: 1100,
-		height: 780,
+		width: 1102,
+		height: 782,
 		mobile: false,
-		deviceScaleFactor: 1,
+		deviceScaleFactor: 1.25,
 	});
 	const motion = (value) =>
 		page.send("Emulation.setEmulatedMedia", {
@@ -495,6 +524,13 @@ void test("Sněžení je volitelné, pamatuje si volbu a respektuje motiv i omez
 	const snowColor = "document.querySelector('.snowfall')?.getContext('2d').fillStyle";
 	await page.wait(snowColor + " !== '#000000'");
 	const originalColor = await page.evaluate(snowColor);
+	// At 125% zoom, rounding to whole pixels must not leave a strip uncleared.
+	await page.wait(`(() => {
+		const canvas = document.querySelector('.snowfall');
+		const { a, d } = canvas.getContext('2d').getTransform();
+		return Math.abs(a * canvas.clientWidth - canvas.width) < 0.001 &&
+			Math.abs(d * canvas.clientHeight - canvas.height) < 0.001;
+	})()`);
 	assert.equal(
 		await page.evaluate("getComputedStyle(document.querySelector('.snowfall')).pointerEvents"),
 		"none",

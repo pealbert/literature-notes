@@ -23,6 +23,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { buttonVariants } from "@/constants/button";
 import { overviews } from "@/constants/reader";
 import { bookUrl } from "@/lib/books";
+import { useReadingSection } from "@/lib/reading-section";
 import type { BodyProps, ReaderProps } from "@/types";
 
 function inline(text: string) {
@@ -127,6 +128,7 @@ export function Reader({ book, section, marked, toggle }: ReaderProps) {
 	const overview = overviews[book.id];
 	const [sheetOpen, setSheetOpen] = useState(false);
 	const target = useRef<string | null>(null);
+	const { article, current } = useReadingSection(book);
 	const contents = (
 		<nav aria-label="Obsah rozboru">
 			{book.sections.map((s) => (
@@ -142,7 +144,7 @@ export function Reader({ book, section, marked, toggle }: ReaderProps) {
 						}
 					}}
 					href={bookUrl(book, s.id)}
-					aria-current={section === s.id ? "location" : undefined}
+					aria-current={current === s.id ? "location" : undefined}
 				>
 					{s.title}
 				</a>
@@ -167,7 +169,7 @@ export function Reader({ book, section, marked, toggle }: ReaderProps) {
 					</CollapsibleTrigger>
 					<CollapsibleContent>{contents}</CollapsibleContent>
 				</Collapsible>
-				<article className="reader">
+				<article ref={article} className="reader">
 					<header className="reader-title">
 						<h1>{book.title}</h1>
 						<Tooltip>

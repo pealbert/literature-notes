@@ -33,7 +33,8 @@ export default function Snowfall() {
 			const scale = Math.min(window.devicePixelRatio, 2);
 			canvas.width = Math.round(width * scale);
 			canvas.height = Math.round(height * scale);
-			context.scale(scale, scale);
+			// Cover the entire bitmap, including the last pixel at fractional zoom.
+			if (width && height) context.scale(canvas.width / width, canvas.height / height);
 			context.fillStyle = getComputedStyle(canvas).color;
 			count = Math.min(flakes.length, Math.ceil((width * height) / 8500));
 		};
@@ -50,15 +51,13 @@ export default function Snowfall() {
 				const flake = flakes[i];
 				flake.y = (flake.y + (flake.speed * delta) / (height + 6)) % 1;
 				const drift = Math.sin(elapsed * 0.45 + flake.phase) * flake.speed * 0.65;
-				context.globalAlpha = flake.opacity;
+				const x = flake.x * width + drift;
+				const edge = Math.min(x, width - x) - flake.radius;
+				if (edge <= 0) continue;
+
+				context.globalAlpha = flake.opacity * Math.min(1, edge / 8);
 				context.beginPath();
-				context.arc(
-					flake.x * width + drift,
-					flake.y * (height + 6) - 3,
-					flake.radius,
-					0,
-					2 * Math.PI,
-				);
+				context.arc(x, flake.y * (height + 6) - 3, flake.radius, 0, 2 * Math.PI);
 				context.fill();
 			}
 		};
