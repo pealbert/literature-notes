@@ -1,3 +1,16 @@
+export const authorPronunciations: Partial<Record<string, string>> = {
+	"Antoine de Saint-Exupéry": "antoan de sentegziperi",
+	"Erich Maria Remarque": "érich maríja remark",
+	"George Orwell": "džordž orvel",
+	"John Steinbeck": "džon stajnbek",
+	"Kazuo Ishiguro": "kazuo išiguro",
+	"Ken Kesey": "ken kízi",
+	Molière: "moljér",
+	"Ray Bradbury": "rej bredberi",
+	"Romain Rolland": "romen rolan",
+	"William Shakespeare": "viljem šejkspír",
+};
+
 export const tableViews = [
 	{
 		id: "authors",

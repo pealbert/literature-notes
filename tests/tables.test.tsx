@@ -39,6 +39,22 @@ describe("zobrazení rychlých tabulek", () => {
 		expect(table).not.toContain("<h2>");
 	});
 
+	it.each([true, false])("ukáže výslovnost jen u vybraných autorů (mobil: %s)", (mobile) => {
+		const html = renderToStaticMarkup(<Tables mobile={mobile} search="view=authors" />);
+		expect(html).toContain("[viljem šejkspír]");
+		expect(html).toContain("[antoan de sentegziperi]");
+		expect(html).toContain("Karel Čapek</");
+		expect(html).toContain("Karel Jaromír Erben</");
+
+		const result = renderToStaticMarkup(
+			<Tables mobile={mobile} search="view=authors&q=sejkspir" />,
+		);
+		expect(result).toContain("1 autor");
+		expect(result).toContain("William Shakespeare");
+		expect(result).toContain('href="/books/hamlet"');
+		expect(result).toContain('href="/books/romeo-a-julie"');
+	});
+
 	it("přiřadí údaje Hamleta ke správným pojmenovaným sloupcům bez ohledu na pořadí", () => {
 		const books = tableViews.find((view) => view.id === "books")!;
 		const html = renderToStaticMarkup(<Tables mobile={false} search="view=books&q=hamlet" />);

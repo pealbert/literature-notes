@@ -57,6 +57,7 @@ export type TableLayout = "list" | "table";
 
 export interface TableEntry {
 	name: string;
+	pronunciation?: string;
 	href?: string;
 	category?: string;
 	summary: React.ReactNode;
@@ -301,6 +302,13 @@ export interface StudyVideo {
 	duration: string;
 	label?: VideoLabel;
 	englishWithAutoTranslation?: boolean;
+}
+
+export interface Recording {
+	id: string;
+	kind: "Audiokniha" | "Divadelní představení" | "Film" | "Opera";
+	channel: string;
+	detail?: string;
 }
 
 export interface BookOverview {

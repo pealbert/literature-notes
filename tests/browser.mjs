@@ -436,7 +436,12 @@ void test("Rozbor nabídne odkazy a načte pouze zvolené video", async (t) => {
 		await page.evaluate(
 			"Array.from(document.querySelectorAll('article a[href*=\"youtube.com/watch\"]'), a => a.href)",
 		),
-		["https://www.youtube.com/watch?v=Y3CEDUmXVn4", "https://www.youtube.com/watch?v=3cQ_oJjJtMU"],
+		[
+			"https://www.youtube.com/watch?v=Y3CEDUmXVn4",
+			"https://www.youtube.com/watch?v=3cQ_oJjJtMU",
+			"https://www.youtube.com/watch?v=-vdUw6YY028",
+			"https://www.youtube.com/watch?v=UeadKEa7m1k",
+		],
 	);
 	await page.send("Network.enable");
 	await page.send("Network.setBlockedURLs", { urls: ["*youtube-nocookie.com*"] });

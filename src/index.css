@@ -1351,6 +1351,27 @@
 		}
 	}
 
+	.book-recordings {
+		@apply col-span-full divide-y divide-border border-y border-border text-sm;
+
+		a {
+			@apply flex items-center justify-between gap-3 py-3 text-foreground no-underline;
+			overflow-wrap: anywhere;
+
+			strong {
+				@apply font-semibold text-primary;
+			}
+
+			&:hover strong {
+				@apply underline;
+			}
+
+			svg {
+				@apply shrink-0 text-primary;
+			}
+		}
+	}
+
 	.book-video {
 		@apply min-w-0 text-sm;
 

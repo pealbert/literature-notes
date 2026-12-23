@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { authorVideos, overviews } from "@/constants/reader";
+import { recordings } from "@/constants/recordings";
 import type { BookVideosProps, VideoProps } from "@/types";
 
 function focusPlayer(player: HTMLIFrameElement | null) {
@@ -94,10 +95,33 @@ function Video({ label: defaultLabel, subject, video }: VideoProps) {
 }
 
 export function BookVideos({ book }: BookVideosProps) {
+	const extra = recordings[book.id];
+
 	return (
 		<div className="book-videos">
 			<Video label="Rozbor díla" subject={book.title} video={overviews[book.id].video} />
 			<Video label="O autorovi" subject={book.author} video={authorVideos[book.author]} />
+			{extra?.length ? (
+				<div className="book-recordings">
+					{extra.map(({ id, kind, channel, detail }) => (
+						<a
+							key={id}
+							href={"https://www.youtube.com/watch?v=" + id}
+							target="_blank"
+							rel="noreferrer"
+							aria-description="Otevře se na nové kartě."
+						>
+							<span>
+								<strong>{kind}</strong>
+								{detail && " · " + detail}
+								<span className="sr-only"> · {book.title} na YouTube</span>
+								<span className="block text-muted-foreground">{channel}</span>
+							</span>
+							<ArrowUpRight size={16} aria-hidden="true" />
+						</a>
+					))}
+				</div>
+			) : null}
 		</div>
 	);
 }

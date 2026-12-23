@@ -21,7 +21,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { deviceFilters, deviceGroups } from "@/constants/devices";
 import { genreFilters } from "@/constants/genres";
 import { storageKeys } from "@/constants/storage";
-import { tableSearch, tableViews } from "@/constants/tables";
+import { authorPronunciations, tableSearch, tableViews } from "@/constants/tables";
 import { biographies } from "@/lib/biographies";
 import { authors, books, booksByTitle, bookUrl, fold } from "@/lib/books";
 import { searchDevices } from "@/lib/devices";
@@ -277,8 +277,15 @@ function authorSurname(name: string) {
 	return name.slice(name.lastIndexOf(" ") + 1);
 }
 
-function entryTitle({ name, href }: TableEntry) {
+function entryTitle({ name, href, pronunciation }: TableEntry) {
 	const title = rowLabel(name);
+
+	if (pronunciation)
+		return (
+			<>
+				{title} <span className="font-normal text-muted-foreground">[{pronunciation}]</span>
+			</>
+		);
 
 	return href ? <a href={href}>{title}</a> : title;
 }
@@ -374,7 +381,11 @@ function tableRows(view: TableView, query: string, filters: TableFilters): Table
 
 	if (view.id === "authors") {
 		const matchingAuthors = authors
-			.filter((name) => matches.some((b) => b.author === name))
+			.filter(
+				(name) =>
+					matches.some((b) => b.author === name) ||
+					fold(authorPronunciations[name] ?? "").includes(term),
+			)
 			.sort(
 				(a, b) =>
 					authorSurname(a).localeCompare(authorSurname(b), "cs") || a.localeCompare(b, "cs"),
@@ -392,6 +403,7 @@ function tableRows(view: TableView, query: string, filters: TableFilters): Table
 
 			return {
 				name,
+				pronunciation: authorPronunciations[name],
 				summary: (
 					<div aria-label={view.columns.works} role="group">
 						{works}
