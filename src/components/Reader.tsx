@@ -1,6 +1,7 @@
 import { ArrowLeft, Bookmark, ChevronDown, ChevronRight } from "lucide-react";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, use, useEffect, useRef, useState } from "react";
 
+import { BookNote } from "@/components/BookNote";
 import { BookVideos } from "@/components/BookVideos";
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
 import {
@@ -20,18 +21,29 @@ import {
 } from "@/components/ui/table";
 import { Toggle } from "@/components/ui/toggle";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { answers } from "@/constants/answers";
 import { buttonVariants } from "@/constants/button";
 import { overviews } from "@/constants/reader";
-import { bookUrl } from "@/lib/books";
+import { bookUrl, loadSections } from "@/lib/books";
 import { useReadingSection } from "@/lib/reading-section";
-import type { BodyProps, ReaderProps } from "@/types";
+import type { BodyProps, BookSource, ReaderProps } from "@/types";
 
+const references = import.meta.glob<BookSource[]>(
+	["@/data/json/*.json", "!@/data/json/index.json"],
+	{ eager: true, query: "?references", import: "default" },
+);
 function inline(text: string) {
 	return text
 		.split(/(\[[^\]]+\]\((?:<[^>]+>|[^)]+)\)|\*\*[^*]+\*\*|\*[^*]+\*|_[^_\n]+_)/g)
 		.map((token, i) => {
 			const link = token.match(/^\[([^\]]+)\]\(<?(.+?)>?\)$/);
 
+			if (link?.[2].startsWith("/books/"))
+				return (
+					<a key={i} href={link[2]}>
+						{link[1]}
+					</a>
+				);
 			if (link)
 				return /^https?:\/\//.test(link[2]) ? (
 					<a
@@ -58,6 +70,26 @@ function inline(text: string) {
 }
 
 function Body({ text, sectionId }: BodyProps) {
+	const [main, ...extra] = text.split(/^### /m);
+	return (
+		<>
+			<Blocks text={main.trim()} sectionId={sectionId} />
+			{extra.map((part, index) => {
+				const cut = part.indexOf("\n");
+				const title = part.slice(0, cut);
+				return (
+					<details key={title} id={sectionId + "-" + (index + 1)}>
+						<summary>{inline(title)}</summary>
+						<Blocks text={part.slice(cut).trim()} sectionId={sectionId} />
+					</details>
+				);
+			})}
+		</>
+	);
+}
+
+function Blocks({ text, sectionId }: BodyProps) {
+	if (!text) return null;
 	return text.split(/\n\s*\n/).map((block, i) => {
 		const lines = block.split("\n");
 
@@ -112,7 +144,6 @@ function Body({ text, sectionId }: BodyProps) {
 
 		if (block.startsWith(">"))
 			return <blockquote key={i}>{inline(block.replace(/^> ?/gm, ""))}</blockquote>;
-		if (block.startsWith("### ")) return <h3 key={i}>{inline(block.slice(4))}</h3>;
 
 		return <p key={i}>{inline(block)}</p>;
 	});
@@ -124,14 +155,18 @@ function focusSection(id: string) {
 	heading?.scrollIntoView();
 }
 
-export function Reader({ book, section, marked, toggle }: ReaderProps) {
+export function Reader({ book, section, detail, marked, toggle }: ReaderProps) {
+	const sections = use(loadSections(book));
+	const sources = Object.entries(references).find(([path]) =>
+		path.endsWith("/" + book.id + ".json"),
+	)?.[1];
 	const overview = overviews[book.id];
 	const [sheetOpen, setSheetOpen] = useState(false);
 	const target = useRef<string | null>(null);
 	const { article, current } = useReadingSection(book);
 	const contents = (
 		<nav aria-label="Obsah rozboru">
-			{book.sections.map((s) => (
+			{sections.map((s) => (
 				<a
 					key={s.id}
 					onClick={(event) => {
@@ -153,9 +188,14 @@ export function Reader({ book, section, marked, toggle }: ReaderProps) {
 	);
 
 	useEffect(() => {
-		if (section) focusSection(section);
+		const block = detail && section ? document.getElementById(section + "-" + detail) : null;
+		if (block instanceof HTMLDetailsElement) {
+			block.open = true;
+			block.querySelector("summary")?.focus({ preventScroll: true });
+			block.scrollIntoView();
+		} else if (section) focusSection(section);
 		else window.scrollTo(0, 0);
-	}, [section, book]);
+	}, [section, detail, book]);
 
 	return (
 		<>
@@ -207,6 +247,10 @@ export function Reader({ book, section, marked, toggle }: ReaderProps) {
 							<dd>{book.classification.literaryType}</dd>
 						</div>
 						<div>
+							<dt>Výrazová forma</dt>
+							<dd>{book.classification.form}</dd>
+						</div>
+						<div>
 							<dt>Žánr</dt>
 							<dd>{overview.genre}</dd>
 						</div>
@@ -233,7 +277,7 @@ export function Reader({ book, section, marked, toggle }: ReaderProps) {
 							{contents}
 						</SheetContent>
 					</Sheet>
-					{book.sections.map((s) => (
+					{sections.map((s) => (
 						<Fragment key={s.id}>
 							<h2 id={s.id} tabIndex={-1}>
 								{s.title}
@@ -241,7 +285,42 @@ export function Reader({ book, section, marked, toggle }: ReaderProps) {
 							{s.id === "videos" ? (
 								<BookVideos key={book.id} book={book} />
 							) : (
-								<Body text={s.text} sectionId={s.id} />
+								<>
+									<Body text={s.text} sectionId={s.id} />
+									{s.id === "publication" && <BookNote key={book.id} book={book} />}
+									{s.id === "exam-preparation" && (
+										<>
+											<h3>Otázka k procvičení</h3>
+											<p>{inline(book.oralExam.question)}</p>
+											<details>
+												<summary>Ukázat odpověď</summary>
+												<p>{inline(answers[book.id])}</p>
+											</details>
+											<p>
+												<a href={"/practice/flashcards?book=" + book.id}>Procvičit na kartičce</a>
+											</p>
+											{sources?.length ? (
+												<details>
+													<summary>Zdroje a literatura</summary>
+													<ul>
+														{sources.map(({ href, label }) => (
+															<li key={href}>
+																<a
+																	href={href}
+																	target="_blank"
+																	rel="noreferrer"
+																	aria-description="Otevře se na nové kartě."
+																>
+																	{label}
+																</a>
+															</li>
+														))}
+													</ul>
+												</details>
+											) : null}
+										</>
+									)}
+								</>
 							)}
 						</Fragment>
 					))}

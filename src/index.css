@@ -1334,6 +1334,19 @@
 			@apply mx-0 my-1.75;
 		}
 
+		details {
+			@apply my-2 rounded-lg border border-border px-4;
+			overflow-wrap: anywhere;
+			summary {
+				@apply cursor-pointer py-3 font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2;
+			}
+			&[open] {
+				@apply pb-2;
+			}
+		}
+		h3 {
+			@apply mt-5 mb-2 font-semibold;
+		}
 		.lead {
 			@apply text-[17px];
 		}
@@ -1444,6 +1457,10 @@
 	}
 
 	.reader-overview {
+		> div:last-child {
+			@apply col-span-full;
+		}
+
 		@apply my-5 grid grid-cols-3 gap-x-4 gap-y-3 border-y border-border py-4 text-sm leading-snug;
 		overflow-wrap: anywhere;
 

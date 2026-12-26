@@ -8,7 +8,7 @@ import { nav, notFoundTitle, siteTitle } from "@/constants/navigation";
 import { modes } from "@/constants/practice";
 import { books, bookUrl } from "@/lib/books";
 
-// Vercel serves these files at extensionless URLs and uses 404.html for misses.
+// Vercel serves these files at URLs without an extension and uses 404.html for misses.
 export async function writePages(dir: string) {
 	const html = await readFile(join(dir, "index.html"), "utf8");
 	const paths = [

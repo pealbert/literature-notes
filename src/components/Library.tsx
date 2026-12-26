@@ -14,30 +14,13 @@ import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { actions, coverStyles } from "@/constants/library";
-import { books, booksByTitle, authors, bookUrl, fold } from "@/lib/books";
+import { books, authors, bookUrl, fold } from "@/lib/books";
+import { catalogue, searchCatalogue } from "@/lib/catalogue";
 import type { CoverProps, LibraryProps } from "@/types";
 
 const QuickDefinitions = lazy(() => import("@/components/QuickDefinitions"));
 const SavedFlashcards = lazy(() => import("@/components/SavedFlashcards"));
 const DailyReview = lazy(() => import("@/components/DailyReview"));
-
-const catalogue = booksByTitle.map((book) => ({
-	book,
-	info: fold([book.title, book.author, book.summary, book.category].join(" ")),
-	sections: book.sections.map(({ id, title, text }) => ({
-		id,
-		title,
-		searchable: fold(
-			title +
-				" " +
-				text
-					.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-					.replace(/[*_]/g, "")
-					.replace(/^(?:#{3} |[->] |\d+\. )/gm, "")
-					.replace(/[|\s]+/g, " "),
-		),
-	})),
-}));
 
 function Cover({ b }: CoverProps) {
 	const { Icon, color } = coverStyles[books.indexOf(b) % coverStyles.length];
@@ -90,6 +73,12 @@ export function Library({ marks, toggle, saved, stars }: LibraryProps) {
 	const searchInput = useRef<HTMLInputElement>(null);
 	const catalogueSection = useRef<HTMLElement>(null);
 	const removedIndex = useRef<number | null>(null);
+	const [fullIndex, setFullIndex] = useState<Awaited<ReturnType<typeof searchCatalogue>>>();
+	const [failed, setFailed] = useState(false);
+	function prepareSearch() {
+		if (fullIndex) return;
+		void searchCatalogue().then(setFullIndex, () => setFailed(true));
+	}
 	const [query, search] = useState(""),
 		[kind, setKind] = useState("Vše");
 
@@ -114,14 +103,21 @@ export function Library({ marks, toggle, saved, stars }: LibraryProps) {
 	const needle = fold(query.trim()).replace(/\s+/g, " ");
 	const genres = ["Vše", ...new Set(books.map((b) => b.classification.literaryType))];
 
-	const matches = catalogue
+	const matches = (fullIndex ?? catalogue)
 		.filter(
 			({ book: b }) =>
 				(!saved || marks.includes(b.id)) &&
 				(kind === "Vše" || b.classification.literaryType === kind),
 		)
 		.flatMap(({ book: b, info, sections: entries }) => {
-			const sections = needle ? entries.filter((s) => s.searchable.includes(needle)) : [];
+			const sections = needle
+				? entries.flatMap((s) => {
+						const part = s.parts.findIndex((text) => text.includes(needle));
+						return part < 0
+							? []
+							: [{ ...s, href: bookUrl(b, s.id) + (part ? "?detail=" + part : "") }];
+					})
+				: [];
 			if (needle && !info.includes(needle) && !sections.length) return [];
 
 			sections.sort((a, c) => Number(c.id === "characters") - Number(a.id === "characters"));
@@ -173,7 +169,13 @@ export function Library({ marks, toggle, saved, stars }: LibraryProps) {
 						{matches.length}
 					</span>
 				</div>
-				<SearchStatus label="Počet nalezených děl" count={matches.length} />
+				{needle && !fullIndex ? (
+					<p role="status">
+						{failed ? "Rozbory se nepodařilo načíst. Hledám jen v přehledech." : "Načítám rozbory…"}
+					</p>
+				) : (
+					<SearchStatus label="Počet nalezených děl" count={matches.length} />
+				)}
 				<search>
 					<InputGroup>
 						<InputGroupAddon>
@@ -191,7 +193,11 @@ export function Library({ marks, toggle, saved, stars }: LibraryProps) {
 							aria-describedby={searchId + "-hint"}
 							placeholder="Hledat dílo, autora nebo pojem v rozborech…"
 							value={query}
-							onChange={(e) => search(e.target.value)}
+							onFocus={prepareSearch}
+							onChange={(e) => {
+								prepareSearch();
+								search(e.target.value);
+							}}
 						/>
 						{query && (
 							<InputGroupButton aria-label="Vymazat hledání" onClick={clearSearch}>
@@ -247,7 +253,7 @@ export function Library({ marks, toggle, saved, stars }: LibraryProps) {
 							{sections.length > 0 && (
 								<div className="hit-links">
 									{sections.map((s) => (
-										<a key={s.id} href={bookUrl(b, s.id)} aria-label={`${s.title} – ${b.title}`}>
+										<a key={s.id} href={s.href} aria-label={`${s.title} – ${b.title}`}>
 											{s.title} ↗
 										</a>
 									))}
@@ -256,7 +262,7 @@ export function Library({ marks, toggle, saved, stars }: LibraryProps) {
 						</article>
 					))}
 				</div>
-				{!matches.length && (
+				{!matches.length && (!needle || fullIndex || failed) && (
 					<Empty>
 						<EmptyTitle>
 							<BookOpen />

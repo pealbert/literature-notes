@@ -110,6 +110,42 @@
 			"label": "Životopis – Město Miletín",
 			"href": "https://www.miletin.cz/historie/karel-jaromir-erben/zivotopis-2/",
 			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Erben – Polednice",
+			"href": "https://cs.wikisource.org/wiki/Kytice_z_pov%C4%9Bst%C3%AD_n%C3%A1rodn%C3%ADch/Polednice",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Erben – Vodník",
+			"href": "https://cs.wikisource.org/wiki/Kytice_z_pov%C4%9Bst%C3%AD_n%C3%A1rodn%C3%ADch/Vodn%C3%ADk",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Erben – Zlatý kolovrat",
+			"href": "https://cs.wikisource.org/wiki/Kytice_z_pov%C4%9Bst%C3%AD_n%C3%A1rodn%C3%ADch/Zlat%C3%BD_kolovrat",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Erben – Poklad",
+			"href": "https://cs.wikisource.org/wiki/Kytice_z_pov%C4%9Bst%C3%AD_n%C3%A1rodn%C3%ADch/Poklad",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Erben – Svatební košile",
+			"href": "https://cs.wikisource.org/wiki/Kytice_z_pov%C4%9Bst%C3%AD_n%C3%A1rodn%C3%ADch/Svatebn%C3%AD_ko%C5%A1ile",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Erben – Kytice",
+			"href": "https://cs.wikisource.org/wiki/Kytice_z_pov%C4%9Bst%C3%AD_n%C3%A1rodn%C3%ADch/Kytice",
+			"note": null
 		}
 	]
 }

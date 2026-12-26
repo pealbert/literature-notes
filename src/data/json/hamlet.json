@@ -64,6 +64,12 @@
 			"label": "Shakespeare's life | Folger Shakespeare Library",
 			"href": "https://www.folger.edu/explore/shakespeares-life/",
 			"note": null
+		},
+		{
+			"type": "web",
+			"label": "ReČeK – Tragédie, Praha 2012",
+			"href": "https://katalog.recek.nkp.cz/titles/0b235e04-67ab-453c-93d4-cad62f765a2b",
+			"note": null
 		}
 	]
 }

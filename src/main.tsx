@@ -334,11 +334,20 @@ function App() {
 						) : page === "tables" ? (
 							<Tables key={searchRevision + route} search={search} mobile={mobile} />
 						) : match?.page === "practice" ? (
-							<Practice mode={match.mode} marks={marks} stars={stars} leaveQuiz={leaveQuiz} />
+							<Practice
+								key={search}
+								bookId={new URLSearchParams(search).get("book")}
+								mode={match.mode}
+								marks={marks}
+								stars={stars}
+								leaveQuiz={leaveQuiz}
+							/>
 						) : match?.page === "books" ? (
 							<Reader
+								key={match.book.id}
 								book={match.book}
 								section={section}
+								detail={Number(new URLSearchParams(search).get("detail"))}
 								marked={marks.includes(match.book.id)}
 								toggle={() => toggle(match.book.id)}
 							/>

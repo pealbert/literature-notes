@@ -71,6 +71,12 @@
 			"label": "Městská knihovna v Praze – katalog",
 			"href": "https://web2.mlp.cz/marc/marc.php?key=2051286",
 			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Obálky knih – Lakomec, Misantrop a Tartuffe, 1966",
+			"href": "https://www.obalkyknih.cz/view?nbn=cnb000490666&oclc=%28OCoLC%2935813176",
+			"note": null
 		}
 	]
 }

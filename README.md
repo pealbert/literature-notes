@@ -6,6 +6,8 @@
 
 Zkus v knihovně vyhledat `ofelie`. Odtud se dostaneš rovnou k postavám v Hamletovi. Pak si můžeš dát rychlý test, otočit pár kartiček nebo si v tabulkách připomenout rozdíl mezi metaforou a anaforou.
 
+V části **U maturity** si zkus rozebrat ukázku, pak si rozbal vzorovou odpověď. Pod **Dílo a vydání** si můžeš zapsat vlastní vydání a citát. Poznámky zůstávají jen v daném prohlížeči a smazáním dat webu o ně přijdeš.
+
 <a href="docs/screenshots/library.png"><img src="docs/screenshots/library.png" width="74%" alt="Knihovna ve světlém režimu s vyhledáváním a filtrem podle literárního druhu"></a>
 <a href="docs/screenshots/devices.png"><img src="docs/screenshots/devices.png" width="23%" alt="Mobilní seznam tropů a figur v tmavém režimu s rozbalenou alegorií"></a>
 

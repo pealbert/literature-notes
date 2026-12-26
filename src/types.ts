@@ -12,7 +12,7 @@ import type { storageKeys } from "@/constants/storage";
 import type { tableViews } from "@/constants/tables";
 import type { matchRoute } from "@/lib/routes";
 
-export type StorageKey = (typeof storageKeys)[keyof typeof storageKeys];
+export type StorageKey = (typeof storageKeys)[keyof typeof storageKeys] | `cetba.note.${string}`;
 
 interface BookEdition {
 	firstPublicationOrPerformance: string;
@@ -39,14 +39,18 @@ export interface BookRecord {
 	oralExam: OralExam;
 }
 
-interface BookSection {
+export interface BookSource {
+	label: string;
+	href: string;
+}
+export interface BookSection {
 	id: string;
 	title: string;
 	text: string;
 }
 
 export interface Book extends BookRecord {
-	sections: BookSection[];
+	sections: Pick<BookSection, "id">[];
 }
 
 export type TableView = (typeof tableViews)[number];
@@ -211,6 +215,7 @@ export interface PendingQuizAction {
 }
 
 export interface PracticeProps {
+	bookId?: string | null;
 	mode: Mode;
 	marks: readonly string[];
 	stars: FlashcardStars;
@@ -320,6 +325,9 @@ export interface BookOverview {
 	video?: StudyVideo;
 }
 
+export interface BookNoteProps {
+	book: Book;
+}
 export interface BookVideosProps {
 	book: Book;
 }
@@ -333,6 +341,7 @@ export interface VideoProps {
 export interface ReaderProps {
 	book: Book;
 	section?: string;
+	detail?: number;
 	marked: boolean;
 	toggle: () => void;
 }

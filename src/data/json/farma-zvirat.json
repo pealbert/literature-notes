@@ -70,6 +70,12 @@
 			"label": "Městská knihovna v Praze – katalog",
 			"href": "https://web2.mlp.cz/marc/marc.php?key=35388",
 			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Katalog městské knihovny ve Slavičíně – Aurora, 2004",
+			"href": "https://katalog.mesto-slavicin.cz/documents/33837?back=https%3A%2F%2Fkatalog.mesto-slavicin.cz%2Fauthorities%2F58808&group=98473%2C65578%2C69883%2C88647%2C88645%2C88646%2C108521%2C33837%2C36119%2C36121&locale=fr",
+			"note": null
 		}
 	]
 }

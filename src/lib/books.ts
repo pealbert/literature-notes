@@ -2,7 +2,7 @@ import { sectionSlugs } from "@/constants/routes";
 import { storageKeys } from "@/constants/storage";
 import catalogue from "@/data/json/index.json";
 import { readPref } from "@/lib/storage";
-import type { Book, BookRecord } from "@/types";
+import type { Book, BookRecord, BookSection } from "@/types";
 
 export function fold(value: string) {
 	return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -21,7 +21,6 @@ const records = import.meta.glob<BookRecord>(["@/data/json/*.json", "!@/data/jso
 });
 
 const texts = import.meta.glob<string>("@/data/md/*.md", {
-	eager: true,
 	query: "?raw",
 	import: "default",
 });
@@ -39,21 +38,39 @@ export const books: Book[] = catalogue.map((row) => {
 
 	if (!md || !data) throw new Error("Chybí rozbor: " + row.title);
 
-	const sections = md
-		.replace(/\r/g, "")
-		.split(/^## /m)
-		.slice(1)
-		.map((part) => {
-			const cut = part.indexOf("\n");
-			const title = part.slice(0, cut).trim();
-			const key = slug(title);
-			return { title, id: sectionSlugs.get(key) ?? key, text: part.slice(cut).trim() };
-		});
-
-	sections.push({ title: "Videa", id: "videos", text: "" });
-
-	return { ...data, sections };
+	return { ...data, sections: Array.from(sectionSlugs.values(), (id) => ({ id })) };
 });
+
+const readings = new Map<string, Promise<BookSection[]>>();
+
+export function loadSections(book: Book) {
+	let reading = readings.get(book.id);
+	if (!reading) {
+		const load = byTitle.get(slug(book.title))!;
+		reading = load().then((md) => {
+			const sections = md
+				.replace(/\r/g, "")
+				.split(/^## /m)
+				.slice(1)
+				.map((part) => {
+					const cut = part.indexOf("\n");
+					const title = part.slice(0, cut).trim();
+					const id = sectionSlugs.get(slug(title));
+					if (!id) throw new Error("Neznámá kapitola: " + title);
+					return { id, title, text: part.slice(cut).trim() };
+				});
+			sections.push({ title: "Videa", id: "videos", text: "" });
+			if (
+				sections.length !== book.sections.length ||
+				sections.some((s, i) => s.id !== book.sections[i].id)
+			)
+				throw new Error("Neúplný rozbor: " + book.title);
+			return sections;
+		});
+		readings.set(book.id, reading);
+	}
+	return reading;
+}
 
 export const booksByTitle: readonly Book[] = books.toSorted((a, b) =>
 	a.title.localeCompare(b.title, "cs"),

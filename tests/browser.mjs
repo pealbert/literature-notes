@@ -604,3 +604,69 @@ void test("Uložené téma se nastaví před načtením aplikace", async (t) => 
 		);
 	}
 });
+
+void test("Rozbor ukázky, literatura a kartička patří vybrané knize", async (t) => {
+	const page = await browser.page(t, "/books/hamlet/exam-preparation");
+	await page.wait("document.activeElement.id==='exam-preparation'");
+	await page.evaluate("document.querySelector('#exam-preparation ~ details summary').focus()");
+	await enter(page);
+	await page.wait("!!document.querySelector('#exam-preparation ~ details[open]')");
+	assert.ok(
+		await page.evaluate(
+			"document.querySelector('#exam-preparation ~ details[open]').innerText.includes('Horacia')",
+		),
+	);
+	assert.ok(await page.evaluate("!!document.querySelector('article details a[href*=folger]')"));
+	await page.click('article a[href="/practice/flashcards?book=hamlet"]');
+	await page.wait("!!document.querySelector('.flashcard')");
+	assert.ok(
+		await page.evaluate("document.querySelector('.flashcard').textContent.includes('Hamlet')"),
+	);
+});
+void test("Rozšířené rozbory se vejdou na mobil i desktop v obou motivech", async (t) => {
+	for (const id of ["hamlet", "kytice", "farma-zvirat"]) {
+		const page = await browser.page(t, "/books/" + id + "/themes");
+		await page.wait("document.activeElement.id==='themes'");
+		for (const width of [320, 1200]) {
+			await page.send("Emulation.setDeviceMetricsOverride", {
+				width,
+				height: 800,
+				mobile: width === 320,
+				deviceScaleFactor: 1,
+			});
+			for (const dark of [true, false]) {
+				await page.evaluate(
+					"document.documentElement.classList.toggle('dark'," +
+						dark +
+						");document.querySelectorAll('article details').forEach(el=>el.open=true)",
+				);
+				assert.ok(
+					await page.evaluate(
+						"document.documentElement.scrollWidth<=innerWidth && document.querySelectorAll('article h2').length===11",
+					),
+					id,
+				);
+			}
+		}
+	}
+});
+
+void test("Výsledek hledání otevře příslušnou podkapitolu a poznámka zůstane u svého díla", async (t) => {
+	const page = await browser.page(t, "/");
+	await page.wait("!!document.querySelector('search input')");
+	await page.evaluate("document.querySelector('search input').focus()");
+	await page.send("Input.insertText", { text: "yorickova lebka" });
+	await page.click('.hit-links a[href="/books/hamlet/exam-preparation?detail=2"]');
+	await page.wait(
+		"document.activeElement?.parentElement?.id==='exam-preparation-2' && document.activeElement.parentElement.open",
+	);
+	await page.evaluate(
+		"document.querySelector('#book-note').closest('details').open=true;document.querySelector('#book-note').focus()",
+	);
+	await page.send("Input.insertText", { text: "Zápis z četby" });
+	await page.wait("localStorage.getItem('cetba.note.hamlet')==='Zápis z četby'");
+	const other = await browser.page(t, "/books/kytice");
+	await other.wait("document.querySelector('#book-note')?.value===''");
+	const again = await browser.page(t, "/books/hamlet");
+	await again.wait("document.querySelector('#book-note')?.value==='Zápis z četby'");
+});

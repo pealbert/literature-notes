@@ -62,7 +62,7 @@
 		"Ota je v dětských vzpomínkách vnímavý a otce bezmezně obdivuje. Dospělý vypravěč už vidí i jeho slabosti a dokáže o nich mluvit s humorem i něhou.",
 		"Hugo a Jiří jsou Otovi starší bratři. V titulní povídce je poznáváme hlavně skrze otcovu starost o ně. Blížící se transport dává jeho cestě za srncem naléhavost."
 	],
-	"composition": "Samostatné povídky propojují postava tatínka a opakované návraty k Berounce. Převládá retrospektivní ich-forma. Vypravěč někdy rekonstruuje scény druhých nebo předběhne děj k jejich pozdějším osudům. Anekdotická příprava a pointa se střídají s elegickým zakončením. V prvním vydání mj. chyběla povídka Prase nebude!, proto nelze počet textů přenášet mezi vydáními. Příkladem vzpomínkového zakončení je Proškův pohřeb v titulní povídce.",
+	"composition": "Samostatné povídky propojují postava tatínka a opakované návraty k Berounce. Převládá retrospektivní ich-forma. Vypravěč někdy rekonstruuje scény druhých nebo předběhne děj k jejich pozdějším osudům. Anekdotická příprava a pointa se střídají s elegickým zakončením. První vydání z roku 1971 obsahovalo povídku Prase nebude!. V některých pozdějších souborech Pavlových próz chyběla. Příkladem vzpomínkového zakončení je Proškův pohřeb v titulní povídce.",
 	"languageAndStyle": "Hovorová čeština, domácí oslovení a obchodnické obraty tvoří osobitý hlas rodiny. Nadsázku tlumí přesný detail. Při lovu srnce se věty zpomalují a zvukové vjemy zvýrazní zvířecí zápas. V závěru knihy stačí rozdíl mezi obyčejným nápisem na vrátkách a poslední větou, aby vypravěč vyjádřil smrt.",
 	"reception": "Pavel zachycuje židovskou zkušenost okupace z pohledu rodiny, která dál miluje rybaření, jídlo a vyprávění. Karel Kachyňa zpracoval látku ve filmu Smrt krásných srnců (1986). Tatínka hrál Karel Heřmánek a Proška Rudolf Hrušínský.",
 	"oralExam": {
@@ -89,6 +89,12 @@
 			"type": "web",
 			"label": "Smrt krásných srnců - iVysílání | Česká televize",
 			"href": "https://www.ceskatelevize.cz/porady/23803-smrt-krasnych-srncu/",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "ÚČL AV ČR – Dějiny české literatury 1945–1989, IV, s. 479–480",
+			"href": "https://edicee.ucl.cas.cz/images/data/dejiny/dcl_1945-1989/IV/dejiny_IV_celek.pdf#page=479",
 			"note": null
 		}
 	]

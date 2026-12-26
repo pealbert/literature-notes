@@ -29,18 +29,24 @@ import type {
 	QuizSessionProps,
 } from "@/types";
 
-export function Practice({ mode, marks, stars, leaveQuiz }: PracticeProps) {
+export function Practice({ bookId, mode, marks, stars, leaveQuiz }: PracticeProps) {
 	const onlyId = useId();
 	const lengthId = useId();
 	const [only, setOnly] = useState(false);
-	const [topic, setTopic] = useState<PracticeTopic>("all");
+	const single = mode === "flashcards" ? books.find((b) => b.id === bookId) : undefined;
+	const [topic, setTopic] = useState<PracticeTopic>(single ? "books" : "all");
 	const [selectedLength, setLength] = useState<QuizLength>(quizLengths[0]);
 	const [previewIndex, setPreviewIndex] = useState<number | null>(null);
 	const [started, setStarted] = useState(false);
 	const [pending, setPending] = useState<PendingQuizAction | null>(null);
 	const [sessionMarks, setSessionMarks] = useState<readonly string[] | null>(null);
 	const selected = mode === "quiz" ? (sessionMarks ?? marks) : marks;
-	const pool = topic === "books" && only ? books.filter((b) => selected.includes(b.id)) : books;
+	const pool =
+		topic === "books" && single
+			? [single]
+			: topic === "books" && only
+				? books.filter((b) => selected.includes(b.id))
+				: books;
 	const poolKey = only && topic === "books" ? pool.map((book) => book.id).join("/") : "";
 	const lengths = quizLengths.filter(
 		(length) => topic !== "books" || length === "all" || length <= pool.length,
@@ -140,7 +146,15 @@ export function Practice({ mode, marks, stars, leaveQuiz }: PracticeProps) {
 					</div>
 				)}
 			</div>
-			{topic === "books" && (
+			{topic === "books" && single && (
+				<p>
+					{single.title} ·{" "}
+					<a className="text-primary underline" href="/practice/flashcards">
+						Všechny kartičky
+					</a>
+				</p>
+			)}
+			{topic === "books" && !single && (
 				<label className="check" htmlFor={onlyId}>
 					<Checkbox
 						id={onlyId}

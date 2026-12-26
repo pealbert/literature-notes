@@ -5,7 +5,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, runnerImport, type Plugin } from "vite-plus";
 
 import { storageKeys } from "./src/constants/storage";
-import type { BookRecord } from "./src/types";
+import type { BookRecord, BookSource } from "./src/types";
 
 const resolve = { alias: { "@": path.resolve(import.meta.dirname, "./src") } };
 
@@ -32,6 +32,13 @@ const bookMetadataPlugin: Plugin = {
 	name: "book-metadata",
 	enforce: "pre",
 	transform(code, id) {
+		if (id.endsWith(".json?references")) {
+			const sources = JSON.parse(code).sources.map(({ label, href }: BookSource) => ({
+				label,
+				href,
+			}));
+			return { code: `export default ${JSON.stringify(sources)};`, moduleType: "js" };
+		}
 		if (!id.endsWith(".json?book")) return;
 
 		const metadata = bookMetadata(JSON.parse(code));

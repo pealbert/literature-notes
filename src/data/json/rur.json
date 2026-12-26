@@ -70,6 +70,18 @@
 			"label": "Bibliografie českých vydání R.U.R.",
 			"href": "https://www.legie.info/kniha/2488-r-u-r-rossum-s-universal-robots/vydani",
 			"note": null
+		},
+		{
+			"type": "web",
+			"label": "R.U.R. – první dějství",
+			"href": "https://cs.wikisource.org/wiki/R.U.R./D%C4%9Bjstv%C3%AD_prvn%C3%AD",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "R.U.R. – druhé dějství",
+			"href": "https://cs.wikisource.org/wiki/R.U.R./D%C4%9Bjstv%C3%AD_druh%C3%A9",
+			"note": null
 		}
 	]
 }

@@ -4,11 +4,34 @@ import { answers } from "@/constants/answers";
 import { authorVideos, overviews } from "@/constants/reader";
 import { sectionSlugs } from "@/constants/routes";
 import catalogue from "@/data/json/index.json";
-import { books, booksByTitle, authors, bookUrl, fold, slug } from "@/lib/books";
+import {
+	books as catalogueBooks,
+	loadSections,
+	booksByTitle,
+	authors,
+	bookUrl,
+	fold,
+	slug,
+} from "@/lib/books";
 import { questions } from "@/lib/quiz";
 import { matchRoute } from "@/lib/routes";
 
+const books = await Promise.all(
+	catalogueBooks.map(async (book) => ({ ...book, sections: await loadSections(book) })),
+);
+
 describe("studijní knihovna", () => {
+	it("rozlišuje první vydání Pavlových povídek a předmět cenzury u Havlíčka", () => {
+		const text = (id: string) =>
+			books
+				.find((b) => b.id === id)!
+				.sections.map((s) => s.text)
+				.join(" ");
+		expect(text("smrt-krasnych-srncu")).toMatch(
+			/První vydání z roku 1971 obsahovalo povídku _Prase nebude!_/,
+		);
+		expect(text("basne-a-epigramy")).not.toContain("sám ocitne v rukou tiskaře");
+	});
 	it("doporučí četbu podle školního seznamu bez osobních poznámek a místních souborů", () => {
 		for (const book of books) {
 			const publication = book.sections.find((s) => s.id === "publication")!.text;
@@ -44,7 +67,7 @@ describe("studijní knihovna", () => {
 	it("zachovává údaje z katalogu bez duplicitního textu rozborů v JSON", () => {
 		expect(books).toHaveLength(catalogue.length);
 
-		for (const [index, book] of books.entries()) {
+		for (const [index, book] of catalogueBooks.entries()) {
 			const { id, title, author, category, literaryType } = catalogue[index];
 			expect(book).toMatchObject({ id, title, author, category, classification: { literaryType } });
 			expect(book).not.toHaveProperty("content");
@@ -58,7 +81,7 @@ describe("studijní knihovna", () => {
 		expect(authors).toHaveLength(18);
 
 		for (const book of books) {
-			expect(book.sections).toHaveLength(9);
+			expect(book.sections).toHaveLength(11);
 			expect(book.sections.at(-1)).toMatchObject({ title: "Videa", id: "videos" });
 			expect(matchRoute(bookUrl(book, "oral-exam"))).toBeNull();
 			expect(matchRoute(bookUrl(book, "sources"))).toBeNull();
