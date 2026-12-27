@@ -1,5 +1,5 @@
-import { ArrowLeft, Bookmark, ChevronDown, ChevronRight } from "lucide-react";
-import { Fragment, use, useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowUpRight, Bookmark, ChevronDown, ChevronRight, Layers } from "lucide-react";
+import { Fragment, use, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { BookNote } from "@/components/BookNote";
 import { BookVideos } from "@/components/BookVideos";
@@ -32,7 +32,7 @@ const references = import.meta.glob<BookSource[]>(
 	["@/data/json/*.json", "!@/data/json/index.json"],
 	{ eager: true, query: "?references", import: "default" },
 );
-function inline(text: string) {
+function inline(text: string): ReactNode {
 	return text
 		.split(/(\[[^\]]+\]\((?:<[^>]+>|[^)]+)\)|\*\*[^*]+\*\*|\*[^*]+\*|_[^_\n]+_)/g)
 		.map((token, i) => {
@@ -61,9 +61,9 @@ function inline(text: string) {
 					</span>
 				);
 
-			if (token.startsWith("**")) return <strong key={i}>{token.slice(2, -2)}</strong>;
+			if (token.startsWith("**")) return <strong key={i}>{inline(token.slice(2, -2))}</strong>;
 			if (token.startsWith("*") || (token.startsWith("_") && token.endsWith("_")))
-				return <em key={i}>{token.slice(1, -1)}</em>;
+				return <em key={i}>{inline(token.slice(1, -1))}</em>;
 
 			return token;
 		});
@@ -290,17 +290,28 @@ export function Reader({ book, section, detail, marked, toggle }: ReaderProps) {
 									{s.id === "publication" && <BookNote key={book.id} book={book} />}
 									{s.id === "exam-preparation" && (
 										<>
-											<h3>Otázka k procvičení</h3>
-											<p>{inline(book.oralExam.question)}</p>
-											<details>
-												<summary>Ukázat odpověď</summary>
-												<p>{inline(answers[book.id])}</p>
-											</details>
-											<p>
-												<a href={"/practice/flashcards?book=" + book.id}>Procvičit na kartičce</a>
-											</p>
+											<Collapsible className="reader-practice">
+												<h3>Otázka k procvičení</h3>
+												<p>{inline(book.oralExam.question)}</p>
+												<CollapsibleTrigger className={buttonVariants({ size: "lg" })}>
+													<span className="grid">
+														<span>Ukázat odpověď</span>
+														<span>Skrýt odpověď</span>
+													</span>
+													<ChevronDown aria-hidden="true" />
+												</CollapsibleTrigger>
+												<a
+													className={buttonVariants({ variant: "outline", size: "lg" })}
+													href={"/practice/flashcards?book=" + book.id}
+												>
+													<Layers aria-hidden="true" /> Procvičit na kartičce
+												</a>
+												<CollapsibleContent keepMounted>
+													{inline(answers[book.id])}
+												</CollapsibleContent>
+											</Collapsible>
 											{sources?.length ? (
-												<details>
+												<details className="reader-sources">
 													<summary>Zdroje a literatura</summary>
 													<ul>
 														{sources.map(({ href, label }) => (
@@ -312,6 +323,7 @@ export function Reader({ book, section, detail, marked, toggle }: ReaderProps) {
 																	aria-description="Otevře se na nové kartě."
 																>
 																	{label}
+																	<ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
 																</a>
 															</li>
 														))}

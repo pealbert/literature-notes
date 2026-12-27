@@ -25,6 +25,11 @@ it("vykreslí úplné rozbory s funkčními odkazy, otázkami a prameny", async 
 		for (const s of sections) {
 			expect(html, book.title).toContain('id="' + s.id + '"');
 			expect(html).toContain('href="' + bookUrl(book, s.id) + '"');
+			for (const [, title, href] of s.text.matchAll(/\[([^\]]+)\]\((\/books\/[^)]+)\)/g))
+				expect(
+					html.includes('<a href="' + href + '">' + title + "</a>"),
+					book.title + " → " + title,
+				).toBe(true);
 			if (s.id !== "videos")
 				expect(s.text.trim().length, book.title + " " + s.id).toBeGreaterThan(50);
 		}

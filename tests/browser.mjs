@@ -230,9 +230,66 @@ void test("Mobilní menu se otevře od pravého okraje a zavře tahem zpět", as
 	await page.wait("!document.querySelector('[data-navigation]')");
 });
 
+async function positions(page, selector) {
+	await page.evaluate("document.fonts.ready.then(() => true)");
+	return page.evaluate(`Array.from(document.querySelectorAll(${JSON.stringify(selector)}), el => {
+		const { x, y } = el.getBoundingClientRect();
+		return [x, y];
+	})`);
+}
+
+void test("Přepnutí testu a kartiček neposune témata ani ikony", async (t) => {
+	const page = await browser.page(t, "/practice/quiz");
+	await page.send("Emulation.setDeviceMetricsOverride", {
+		width: 1200,
+		height: 800,
+		mobile: false,
+		deviceScaleFactor: 1,
+	});
+	await page.wait("!!document.querySelector('.quiz-length')");
+	const controls = ".tabs svg, .practice-controls button, .study-panel, .flashcards";
+	const quiz = await positions(page, controls);
+	await page.click('.tabs a[href="/practice/flashcards"]');
+	await page.wait("!!document.querySelector('.flashcards')");
+	assert.deepEqual(await positions(page, controls), quiz);
+});
+
+void test("Změna zobrazení tabulek neposune přepínač ani začátek výsledků", async (t) => {
+	const page = await browser.page(t, "/tables");
+	const controls = ".layout-switch, .layout-switch svg, .table-list, .data-table";
+	for (const width of [320, 1440]) {
+		await page.send("Emulation.setDeviceMetricsOverride", {
+			width,
+			height: 800,
+			mobile: width === 320,
+			deviceScaleFactor: 1,
+		});
+		await page.click(".layout-switch button:first-child");
+		await page.wait("!!document.querySelector('.table-list')");
+		const list = await positions(page, controls);
+		await page.click(".layout-switch button:last-child");
+		await page.wait("!!document.querySelector('.data-table')");
+		assert.deepEqual(await positions(page, controls), list);
+	}
+	const icons = await positions(page, ".layout-switch svg");
+	await page.evaluate("document.querySelector('search input').focus()");
+	await page.send("Input.insertText", { text: "xyzxyz" });
+	await page.wait("!!document.querySelector('.empty')");
+	assert.deepEqual(await positions(page, ".layout-switch svg"), icons);
+});
+
 void test("Tabulky rozbalí jen filtrované položky a zachovají výběr při změně zobrazení", async (t) => {
 	const page = await browser.page(t, "/tables");
 	await page.click(".layout-switch button:first-child");
+	assert.ok(
+		await page.evaluate(`(() => {
+			const group = document.querySelector('.layout-switch');
+			const [list, table] = Array.from(group.querySelectorAll('button'), b => b.getBoundingClientRect());
+			return list.left === group.getBoundingClientRect().left + group.clientLeft &&
+				list.right === table.left && table.right === group.getBoundingClientRect().right - group.clientLeft &&
+				list.height === group.clientHeight && table.height === group.clientHeight;
+		})()`),
+	);
 	const openCount = "document.querySelectorAll('li [aria-expanded=true]').length";
 	for (const [index, count] of [18, 20, 48, 34].entries()) {
 		await page.click("[role=tab]:nth-child(" + (index + 1) + ")");
@@ -617,6 +674,14 @@ void test("Rozbor ukázky, literatura a kartička patří vybrané knize", async
 		),
 	);
 	assert.ok(await page.evaluate("!!document.querySelector('article details a[href*=folger]')"));
+	await page.evaluate("document.querySelector('.reader-practice button').focus()");
+	await enter(page);
+	await page.wait("document.activeElement.matches('.reader-practice button[aria-expanded=true]')");
+	await page.wait(
+		"!!document.querySelector('.reader-practice [data-slot=collapsible-content]')?.offsetHeight",
+	);
+	await enter(page);
+	await page.wait("document.activeElement.matches('.reader-practice button[aria-expanded=false]')");
 	await page.click('article a[href="/practice/flashcards?book=hamlet"]');
 	await page.wait("!!document.querySelector('.flashcard')");
 	assert.ok(

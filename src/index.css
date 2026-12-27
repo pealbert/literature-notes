@@ -39,6 +39,7 @@
 
 :root {
 	color-scheme: light;
+	scrollbar-gutter: stable;
 	--bg: oklch(0.980883 0.002518 228.784);
 	--hero-background: linear-gradient(
 		112deg in srgb,
@@ -952,7 +953,8 @@
 		@apply mb-4 flex max-w-205 flex-wrap items-center justify-between gap-x-4 gap-y-3;
 
 		.filterbar {
-			@apply m-0;
+			/* Match the question slider even when only the topic buttons are visible. */
+			@apply m-0 min-h-11;
 		}
 	}
 
@@ -1334,14 +1336,94 @@
 			@apply mx-0 my-1.75;
 		}
 
-		details {
-			@apply my-2 rounded-lg border border-border px-4;
-			overflow-wrap: anywhere;
-			summary {
-				@apply cursor-pointer py-3 font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2;
+		summary {
+			@apply cursor-pointer list-none;
+
+			&::-webkit-details-marker {
+				display: none;
 			}
+		}
+
+		> details {
+			@apply my-2.5 scroll-m-5 rounded-xl border border-border px-4;
+			overflow-wrap: anywhere;
+
+			summary {
+				@apply -mx-4 flex items-center justify-between gap-4 rounded-[11px] px-4 py-3 font-semibold text-primary hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2;
+
+				&::after {
+					@apply mr-1 mb-1 size-2 shrink-0 rotate-45 border-r-2 border-b-2 content-[''];
+				}
+			}
+
 			&[open] {
-				@apply pb-2;
+				@apply border-primary/35 pb-1;
+
+				summary {
+					@apply mb-3 rounded-b-none border-b border-primary/15 bg-muted/60 hover:bg-muted;
+
+					&::after {
+						@apply mt-1 mb-0 rotate-225;
+					}
+				}
+
+				li::marker {
+					@apply text-primary;
+				}
+			}
+		}
+
+		.reader-sources {
+			ul {
+				@apply -mt-2 mb-0 list-none divide-y divide-border pl-0;
+			}
+
+			li {
+				@apply my-0;
+			}
+
+			a {
+				@apply flex items-center justify-between gap-3 py-2.5 text-sm font-medium no-underline hover:underline;
+			}
+		}
+
+		.reader-practice {
+			@apply my-4 flex flex-wrap items-start gap-2 rounded-xl border border-border bg-muted/35 p-4;
+
+			h3 {
+				@apply m-0 w-full text-sm text-primary;
+			}
+
+			> p {
+				@apply mt-0 mb-1.5 w-full text-base font-medium;
+			}
+
+			button span span {
+				@apply col-start-1 row-start-1;
+			}
+
+			button[aria-expanded="false"] span span:last-child,
+			button[aria-expanded="true"] span span:first-child {
+				@apply invisible;
+			}
+
+			button[aria-expanded="true"] svg {
+				@apply rotate-180;
+			}
+
+			[data-slot="collapsible-content"] {
+				@apply mt-1 w-full border-l-2 border-primary/50 pl-3;
+			}
+
+			a {
+				@apply border-primary/30 no-underline;
+			}
+
+			@media (max-width: 500px) {
+				button,
+				a {
+					@apply min-h-10 w-full;
+				}
 			}
 		}
 		h3 {
@@ -1553,22 +1635,23 @@
 		@apply my-4 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground;
 
 		.table-actions {
-			@apply flex items-center justify-between gap-3;
+			@apply flex min-h-10 items-center justify-between gap-3;
 
 			@media (max-width: 440px) {
-				&:has(button) {
-					@apply w-full;
-				}
+				@apply w-full;
 			}
 		}
 
 		.layout-switch {
-			@apply flex gap-0.75 rounded-[10px] border border-border bg-background p-0.75;
+			@apply flex min-h-10 rounded-[10px] border border-border bg-background;
 
 			button {
-				@apply flex items-center gap-1.5 rounded-[7px] px-2.5 py-1.25 leading-5 font-semibold;
+				@apply flex min-h-9 items-center gap-1.5 px-3 leading-5 font-semibold first:rounded-l-[9px] last:rounded-r-[9px] focus-visible:relative;
 
-				&:hover,
+				&:hover {
+					@apply bg-muted/50 text-foreground;
+				}
+
 				&[aria-pressed="true"] {
 					@apply bg-muted text-primary;
 				}
