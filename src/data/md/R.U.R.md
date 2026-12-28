@@ -12,7 +12,17 @@
 
 **Karel Čapek** (9. 1. 1890, Malé Svatoňovice – 25. 12. 1938, Praha) vystudoval filozofii. Pracoval v _Lidových novinách_, překládal francouzskou poezii a působil ve vinohradském divadle. S bratrem Josefem napsal například _Ze života hmyzu_. S T. G. Masarykem vedl rozhovory, z nichž vznikly _Hovory s T. G. Masarykem_. K jeho tvorbě patří také _Věc Makropulos_, _Válka s mloky_, _Matka_ a povídkové soubory. Zemřel na zápal plic za druhé republiky.
 
-**V kontextu autorovy tvorby.** Čapek ve _Válce s mloky_ znovu zkoumá, kam vede využití jiné bytosti jako levné pracovní síly. Román dovoluje znát i reakce veřejnosti, hra soustředí dění do továrny.
+**V kontextu autorovy tvorby.** _R.U.R._ patří do druhého období. Ve _Válce s mloky_ se Čapek k využívání jiné bytosti jako levné pracovní síly vrací. Zatímco hra soustředí dění do továrny, román zachycuje i reakce veřejnosti.
+
+### Pět období Čapkovy tvorby
+
+Hranice mezi obdobími jsou přibližné. Například novinářské práci se Čapek věnoval i v době, kdy psal romány a hry.
+
+1. **Počátky a filozofické povídky (do roku 1920).** S bratrem Josefem napsal _Krakonošovu zahradu_. V samostatné sbírce _Boží muka_ se ptá, zda lze každou záhadu rozumově vysvětlit.
+2. **Utopie a vynálezy (první polovina 20. let).** V dílech _R.U.R._, _Věc Makropulos_ a _Krakatit_ zkoumá, kdo odpovídá za následky vědeckého objevu.
+3. **Fejetony a krátké prózy (přelom 20. a 30. let).** V _Zahradníkově roce_ s humorem líčí každodenní starosti. V _Povídkách z jedné kapsy_ a _Povídkách z druhé kapsy_ ho vedle řešení zločinu zajímá i to, jak lidé posuzují vinu.
+4. **Noetická trilogie (1933–1934).** Romány _Hordubal_, _Povětroň_ a _Obyčejný život_ spojuje otázka, jak dobře můžeme poznat druhého člověka i sebe sama. V _Povětroni_ si například několik postav představuje minulost neznámého letce pokaždé jinak.
+5. **Obrana demokracie (druhá polovina 30. let).** _Válka s mloky_, _Bílá nemoc_ a _Matka_ reagují na vzestup fašismu a hrozbu války. Čapek zkoumá, jak se člověk rozhoduje, když násilí ohrožuje jeho blízké i celou společnost.
 
 ## Literární zařazení a vznik
 

@@ -283,6 +283,7 @@ export interface ReviewSet {
 
 export interface ReviewSessionProps {
 	review: ReviewSet;
+	refreshIn: string;
 }
 
 export interface BodyProps {

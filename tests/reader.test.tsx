@@ -22,6 +22,11 @@ it("vykreslí úplné rozbory s funkčními odkazy, otázkami a prameny", async 
 		const html = await new Response(stream).text();
 		expect(html.includes("Moje poznámka k Hamletovi")).toBe(book.id === "hamlet");
 		const sections = await loadSections(book);
+		if (book.author === "Karel Čapek") {
+			const author = sections.find((s) => s.id === "author")!;
+			expect(author.text).toContain("Pět období Čapkovy tvorby");
+			expect(author.text.match(/^[1-5]\. /gm)).toHaveLength(5);
+		}
 		for (const s of sections) {
 			expect(html, book.title).toContain('id="' + s.id + '"');
 			expect(html).toContain('href="' + bookUrl(book, s.id) + '"');

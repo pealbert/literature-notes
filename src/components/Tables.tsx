@@ -392,7 +392,7 @@ function tableRows(view: TableView, query: string, filters: TableFilters): Table
 			);
 
 		return matchingAuthors.map((name) => {
-			const biography = biographies.get(name);
+			const biography = <span className="whitespace-pre-line">{biographies.get(name)}</span>;
 			const works = books
 				.filter((b) => b.author === name)
 				.map((b) => (

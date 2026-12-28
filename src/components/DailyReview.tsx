@@ -1,33 +1,41 @@
-import { ArrowRight, Check, RotateCcw } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Check, Clock, RotateCcw } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { MarkedExample } from "@/components/MarkedExample";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { storageKeys } from "@/constants/storage";
-import { dailyReview, resumeReview, reviewDay } from "@/lib/daily-review";
+import { dailyReview, resumeReview, reviewDay, timeUntilRefresh } from "@/lib/daily-review";
 import { flashcardFront } from "@/lib/quiz";
 import { readPref, savePref } from "@/lib/storage";
 import type { DailyReviewProps, Flashcard, ReviewSessionProps } from "@/types";
 
 export default function DailyReview({ marks, starred }: DailyReviewProps) {
-	const [day, setDay] = useState(() => reviewDay(new Date()));
+	const [now, setNow] = useState(() => new Date());
+	const day = reviewDay(now);
+	const review = useMemo(() => dailyReview(marks, starred, day), [marks, starred, day]);
 
 	useEffect(() => {
-		const midnight = new Date();
-		midnight.setHours(24, 0, 0, 0);
-		const timer = window.setTimeout(
-			() => setDay(reviewDay(new Date())),
-			midnight.getTime() - Date.now(),
-		);
-		return () => window.clearTimeout(timer);
-	}, [day]);
+		let timer: number;
+		function refresh() {
+			window.clearTimeout(timer);
+			if (document.hidden) return;
+			const current = new Date();
+			setNow(current);
+			timer = window.setTimeout(refresh, 60_000 - (current.getTime() % 60_000));
+		}
+		refresh();
+		document.addEventListener("visibilitychange", refresh);
+		return () => {
+			window.clearTimeout(timer);
+			document.removeEventListener("visibilitychange", refresh);
+		};
+	}, []);
 
-	const review = dailyReview(marks, starred, day);
-	return <ReviewSession key={review.key} review={review} />;
+	return <ReviewSession key={review.key} review={review} refreshIn={timeUntilRefresh(now)} />;
 }
 
-function ReviewSession({ review }: ReviewSessionProps) {
+function ReviewSession({ review, refreshIn }: ReviewSessionProps) {
 	const [queue, setQueue] = useState(() => resumeReview(review, readPref(storageKeys.dailyReview)));
 	const [active, setActive] = useState(false);
 	const [revealed, reveal] = useState(false);
@@ -42,6 +50,18 @@ function ReviewSession({ review }: ReviewSessionProps) {
 	const front = card && flashcardFront(card);
 	const done = review.cards.length - queue.length;
 	const progress = "Hotovo " + done + " z " + review.cards.length;
+	const countdown = (
+		<span
+			className="daily-countdown"
+			role="timer"
+			title="Nová sada každý den o půlnoci podle místního času"
+		>
+			<Clock size={16} aria-hidden="true" />
+			<span>
+				Nová sada za <strong>{refreshIn}</strong>
+			</span>
+		</span>
+	);
 
 	function updateQueue(next: Flashcard[]) {
 		setQueue(next);
@@ -91,7 +111,9 @@ function ReviewSession({ review }: ReviewSessionProps) {
 					aria-label="Dnešní opakování"
 					aria-valuetext={progress}
 				/>
+				{card && countdown}
 			</div>
+			{!card && countdown}
 			{card && front ? (
 				<div className="daily-question">
 					<p className="daily-label" id="daily-caption">

@@ -39,6 +39,12 @@ describe("zobrazení rychlých tabulek", () => {
 		expect(table).not.toContain("<h2>");
 	});
 
+	it("u Čapka připomene všech pět období tvorby", () => {
+		const html = renderToStaticMarkup(<Tables mobile={false} search="view=authors&q=capek" />);
+		for (const title of ["Boží muka", "Krakatit", "Zahradníkův rok", "Hordubal", "Matka"])
+			expect(html.includes(title), title).toBe(true);
+	});
+
 	it.each([true, false])("ukáže výslovnost jen u vybraných autorů (mobil: %s)", (mobile) => {
 		const html = renderToStaticMarkup(<Tables mobile={mobile} search="view=authors" />);
 		expect(html).toContain("[viljem šejkspír]");

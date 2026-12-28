@@ -9,7 +9,7 @@
 		"studyEdition": "Bílá nemoc – celou hru o třech dějstvích.",
 		"schoolEdition": null
 	},
-	"authorBiography": "Karel Čapek (9. 1. 1890, Malé Svatoňovice – 25. 12. 1938, Praha) vystudoval filozofii. Pracoval v Lidových novinách, překládal francouzskou poezii a působil ve vinohradském divadle. S bratrem Josefem napsal například Ze života hmyzu. S T. G. Masarykem vedl rozhovory, z nichž vznikly Hovory s T. G. Masarykem. K jeho tvorbě patří také Věc Makropulos, Válka s mloky, Matka a povídkové soubory. Zemřel na zápal plic za druhé republiky.",
+	"authorBiography": "Karel Čapek (9. 1. 1890, Malé Svatoňovice – 25. 12. 1938, Praha) vystudoval filozofii. Pracoval v Lidových novinách, překládal francouzskou poezii a působil ve vinohradském divadle. S bratrem Josefem napsal například Ze života hmyzu. S T. G. Masarykem vedl rozhovory, z nichž vznikly Hovory s T. G. Masarykem. Zemřel na zápal plic za druhé republiky.\n\nPět období Čapkovy tvorby\n1. Do roku 1920 – spolupráce s Josefem a filozofické povídky (Boží muka).\n2. První polovina 20. let – utopie a odpovědnost za vynálezy (R.U.R., Věc Makropulos, Krakatit).\n3. Přelom 20. a 30. let – fejetony a krátké prózy (Zahradníkův rok, Povídky z jedné kapsy).\n4. Léta 1933–1934 – noetická trilogie o možnostech poznání (Hordubal, Povětroň, Obyčejný život).\n5. Druhá polovina 30. let – obrana demokracie před fašismem a válkou (Válka s mloky, Bílá nemoc, Matka).",
 	"classification": {
 		"literaryType": "Drama",
 		"form": "próza",
@@ -44,6 +44,18 @@
 		"sampleAssessment": "Maršál na mír přistoupí dřív, než dav zabije Galéna. Lidé na ulici o jeho rozhodnutí ještě nevědí."
 	},
 	"sources": [
+		{
+			"type": "web",
+			"label": "Dílo Karla Čapka – přehled podle roku vydání",
+			"href": "https://www.capekkarel.cz/cze/dilo-karla-capka",
+			"note": null
+		},
+		{
+			"type": "web",
+			"label": "Český rozhlas Vltava – Čapkova noetická trilogie",
+			"href": "https://vltava.rozhlas.cz/karel-capek-obycejny-zivot-8129380",
+			"note": null
+		},
 		{
 			"type": "web",
 			"label": "Bílá nemoc – závěrečný obraz",

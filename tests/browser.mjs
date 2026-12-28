@@ -50,15 +50,26 @@ void test("Dnešní opakování spojí uložená díla s kartičkami a po pauze 
 	`);
 	const page = await browser.page(t, "/saved");
 	await page.wait("document.querySelector('.daily-meta')?.textContent.includes('0 z 2')");
+	const timer = "document.querySelector('.daily-review [role=timer]')?.innerText";
+	assert.match(await page.evaluate(timer), /Nová sada za (\d+ h )?\d+ min/);
+	assert.equal(
+		await page.evaluate(
+			"getComputedStyle(document.querySelector('.daily-review [role=timer]')).fontSize",
+		),
+		await page.evaluate("getComputedStyle(document.querySelector('.daily-meta')).fontSize"),
+	);
 	assert.equal(await page.evaluate("!!document.querySelector('.daily-question')"), false);
 	await page.click(".daily-review > button");
 	await page.wait("document.activeElement.matches('.daily-question h3')");
+	assert.ok(await page.evaluate(timer));
 	const question = await page.evaluate("document.activeElement.textContent");
 	await page.click(".daily-actions button");
 	await page.wait("document.activeElement.matches('.daily-answer')");
 	await page.click(".daily-actions button:first-child");
-	await page.wait("document.activeElement.textContent === 'Epika'");
+	await page.wait("document.activeElement.matches('.daily-question h3')");
+	assert.notEqual(await page.evaluate("document.activeElement.textContent"), question);
 	await page.click(".daily-actions button");
+	await page.wait("document.activeElement.matches('.daily-answer')");
 	await page.click(".daily-actions button:nth-child(2)");
 	await page.wait("document.querySelector('.daily-meta').textContent.includes('1 z 2')");
 	await page.click(".daily-actions button:last-child");
@@ -78,6 +89,7 @@ void test("Dnešní opakování spojí uložená díla s kartičkami a po pauze 
 	);
 	const complete = await browser.page(t, "/saved");
 	await complete.wait("document.querySelector('.daily-meta')?.textContent.includes('2 z 2')");
+	assert.ok(await complete.evaluate(timer));
 	await complete.click(".daily-review > button");
 	await complete.wait("document.querySelector('.daily-meta').textContent.includes('0 z 2')");
 	assert.equal(

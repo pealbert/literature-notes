@@ -1053,6 +1053,36 @@
 			@apply grow;
 		}
 
+		.daily-countdown {
+			@apply flex items-center gap-1.5 text-sm whitespace-nowrap text-muted-foreground;
+
+			strong {
+				@apply font-semibold text-foreground tabular-nums;
+			}
+		}
+
+		&:not(:has(.daily-question)) {
+			@media (max-width: 760px) {
+				@apply gap-y-4;
+
+				.daily-summary {
+					@apply w-full;
+				}
+			}
+
+			@media (max-width: 460px) {
+				@apply gap-y-3;
+
+				> button {
+					@apply w-full;
+				}
+
+				.daily-countdown {
+					@apply order-last w-full justify-center;
+				}
+			}
+		}
+
 		.daily-meta {
 			@apply mt-1 text-sm text-muted-foreground;
 		}
@@ -1065,6 +1095,10 @@
 			@apply grid items-start gap-6;
 			background: var(--surface);
 			grid-template-columns: minmax(15rem, 1fr) 3fr;
+
+			.daily-countdown {
+				@apply mt-4;
+			}
 
 			@media (max-width: 700px) {
 				@apply grid-cols-1 gap-4;

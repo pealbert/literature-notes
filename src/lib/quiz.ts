@@ -33,7 +33,7 @@ function definitionCard(
 	};
 }
 
-function topicCards(pool: readonly Book[], topic: SingleTopic): Flashcard[] {
+export function topicCards(pool: readonly Book[], topic: SingleTopic): Flashcard[] {
 	if (topic === "books") {
 		return pool.map((book) => ({
 			id: "books/" + book.id,
