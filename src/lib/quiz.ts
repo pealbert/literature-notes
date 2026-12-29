@@ -1,8 +1,9 @@
 import { answers } from "@/constants/answers";
 import { devices } from "@/constants/devices";
 import { genres } from "@/constants/genres";
-import { quizLengths, singleTopics } from "@/constants/practice";
+import { quizLengths, singleTopics, theoryTopics } from "@/constants/practice";
 import { basicDefinitions, overlappingTerms, questionFormats } from "@/constants/quiz";
+import { theorySets } from "@/constants/theory-practice";
 import { books, slug } from "@/lib/books";
 import { shuffle } from "@/lib/shuffle";
 import type {
@@ -47,7 +48,7 @@ export function topicCards(pool: readonly Book[], topic: SingleTopic): Flashcard
 	if (topic === "genres") {
 		return genres.map((genre) => ({
 			id: "genres/" + slug(genre.name.split(" (")[0]),
-			prompt: "Který žánr nejlépe odpovídá popisu?",
+			prompt: "Který žánr nebo útvar nejlépe odpovídá popisu?",
 			detail: genre.clue,
 			correct: genre.name,
 			explanation: genre.features + " Příklad: " + genre.examples[0],
@@ -66,6 +67,14 @@ export function topicCards(pool: readonly Book[], topic: SingleTopic): Flashcard
 				definitionCard(name, description, example, group === "trope" ? "tropes" : "figures"),
 			),
 		];
+	}
+
+	if (topic === "theory") return theoryTopics.flatMap(({ id }) => topicCards(pool, id));
+	if (topic !== "tropes" && topic !== "figures") {
+		return theorySets[topic].flat().map(({ section, choices, ...card }) => ({
+			...card,
+			theory: { href: "/theory/" + topic + "/" + section, choices },
+		}));
 	}
 
 	const tropes = topic === "tropes";
@@ -109,6 +118,10 @@ function theoryTerm(card: StudyCard) {
 }
 
 function theoryOptions(card: StudyCard, cards: readonly StudyCard[]) {
+	if (card.theory) {
+		const alternatives = card.theory.choices.filter((choice) => choice !== card.correct);
+		return shuffle([card.correct, ...shuffle(alternatives).slice(0, 3)]);
+	}
 	const term = theoryTerm(card);
 	const excluded = new Set(overlappingTerms.filter((group) => group.includes(term)).flat());
 	const alternatives = cards
@@ -159,9 +172,11 @@ export function questions(
 	length: QuizLength = quizLengths[0],
 ): QuizQuestion[] {
 	const limit = length === "all" ? undefined : length;
-	if (topic !== "all") return topicQuestions(pool, topic, limit);
+	if (topic !== "all" && topic !== "theory") return topicQuestions(pool, topic, limit);
 
-	const groups = shuffle(singleTopics).map((id) => topicQuestions(pool, id, limit));
+	const selected: readonly SingleTopic[] =
+		topic === "theory" ? theoryTopics.map(({ id }) => id) : singleTopics;
+	const groups = shuffle(selected).map((id) => topicQuestions(pool, id, limit));
 	if (length === "all") return shuffle(groups.flat());
 
 	// Střídáme témata, dokud nenaplníme test. Vyčerpané skupiny přeskočíme.

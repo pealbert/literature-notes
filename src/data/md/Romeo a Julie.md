@@ -79,7 +79,7 @@ Romeo a Julie se do sebe zamilují dřív, než zjistí, že patří ke znepřá
 
 ## Jazyk a styl
 
-V originále se uplatňuje **blankvers**, rýmovaný verš i próza. Prolog má podobu sonetu a první společné repliky milenců vytvářejí další sonet: každý je schopen dopovědět řádky druhého. Světlo a tma, slavík a skřivan rozvíjejí protiklad soukromé noci a nebezpečného dne. Slovní hříčky Merkucia a tělesný humor chůvy narušují vznešený milostný slovník.
+V originále se uplatňuje [blankvers](/theory/literary-theory/verse), rýmovaný verš i próza. Prolog má podobu sonetu a první společné repliky milenců vytvářejí další sonet: každý je schopen dopovědět řádky druhého. Světlo a tma, slavík a skřivan rozvíjejí protiklad soukromé noci a nebezpečného dne. Slovní hříčky Merkucia a tělesný humor chůvy narušují vznešený milostný slovník.
 
 ### Jazykové prostředky a jejich funkce
 

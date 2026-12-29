@@ -96,6 +96,16 @@ export function FlashcardStage({
 						<BookOpen size={17} aria-hidden="true" /> Rozbor
 					</a>
 				)}
+				{card.theory && flipped && (
+					<a
+						href={card.theory.href}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="Vysvětlení v teorii (nová karta)"
+					>
+						<BookOpen size={17} aria-hidden="true" /> Teorie
+					</a>
+				)}
 				<Tooltip>
 					<TooltipTrigger
 						render={<Button size="icon-lg" variant="ghost" />}

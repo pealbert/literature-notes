@@ -18,7 +18,7 @@ import { Empty, EmptyTitle, EmptyContent } from "@/components/ui/empty";
 import { Progress } from "@/components/ui/progress";
 import { Slider } from "@/components/ui/slider";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { modes, quizLengths, topics } from "@/constants/practice";
+import { modes, quizLengths, theoryTopics, topics } from "@/constants/practice";
 import { books } from "@/lib/books";
 import { questions } from "@/lib/quiz";
 import type {
@@ -35,6 +35,7 @@ export function Practice({ bookId, mode, marks, stars, leaveQuiz }: PracticeProp
 	const [only, setOnly] = useState(false);
 	const single = mode === "flashcards" ? books.find((b) => b.id === bookId) : undefined;
 	const [topic, setTopic] = useState<PracticeTopic>(single ? "books" : "all");
+	const isTheory = topic === "theory" || theoryTopics.some(({ id }) => id === topic);
 	const [selectedLength, setLength] = useState<QuizLength>(quizLengths[0]);
 	const [previewIndex, setPreviewIndex] = useState<number | null>(null);
 	const [started, setStarted] = useState(false);
@@ -91,7 +92,9 @@ export function Practice({ bookId, mode, marks, stars, leaveQuiz }: PracticeProp
 		<>
 			<header className="page-heading">
 				<h1>Procvičování</h1>
-				<p>Ověř si znalosti v testu nebo si zopakuj četbu a literární teorii na kartičkách.</p>
+				<p>
+					Ověř si znalosti v testu nebo si zopakuj četbu, jazyk a literární teorii na kartičkách.
+				</p>
 			</header>
 			<nav className="tabs" aria-label="Způsob procvičování">
 				{modes.map((m) => (
@@ -108,9 +111,10 @@ export function Practice({ bookId, mode, marks, stars, leaveQuiz }: PracticeProp
 			<div className="practice-controls">
 				<ToggleGroup
 					aria-label="Téma procvičování"
-					value={[topic]}
+					value={[isTheory ? "theory" : topic]}
 					onValueChange={([next]) => {
-						if (next && next !== topic) requestRestart(() => setTopic(next));
+						if (next && next !== topic && !(next === "theory" && isTheory))
+							requestRestart(() => setTopic(next));
 					}}
 				>
 					{topics.map(({ id, label }) => (
@@ -146,6 +150,22 @@ export function Practice({ bookId, mode, marks, stars, leaveQuiz }: PracticeProp
 					</div>
 				)}
 			</div>
+			{isTheory && (
+				<ToggleGroup
+					aria-label="Kapitola teorie"
+					value={[topic]}
+					onValueChange={([next]) => {
+						if (next && next !== topic) requestRestart(() => setTopic(next));
+					}}
+				>
+					<ToggleGroupItem value="theory">Všechny kapitoly</ToggleGroupItem>
+					{theoryTopics.map(({ id, label }) => (
+						<ToggleGroupItem key={id} value={id}>
+							{label}
+						</ToggleGroupItem>
+					))}
+				</ToggleGroup>
+			)}
 			{topic === "books" && single && (
 				<p>
 					{single.title} ·{" "}
@@ -341,7 +361,25 @@ function QuizSession({ topic, quizLength, pool, onProgress, onRestart }: QuizSes
 								? "Správně."
 								: "Správná odpověď: " + q.correct.replace(/\.?$/, ".")}
 						</AlertTitle>
-						{q.explanation && <AlertDescription> {q.explanation}</AlertDescription>}
+						{q.explanation && (
+							<AlertDescription>
+								{" "}
+								{q.explanation}
+								{q.theory && (
+									<>
+										{" "}
+										<a
+											className="text-primary underline"
+											href={q.theory.href}
+											target="_blank"
+											rel="noopener noreferrer"
+										>
+											Vysvětlení v teorii<span className="sr-only"> (nová karta)</span>
+										</a>
+									</>
+								)}
+							</AlertDescription>
+						)}
 					</Alert>
 					<Button ref={continueButton} aria-describedby={feedbackId} onClick={next}>
 						{index + 1 === total ? "Zobrazit výsledek" : "Další otázka"}

@@ -176,8 +176,13 @@
 			@apply min-h-16;
 		}
 
+		@media (max-width: 940px) {
+			.site-nav svg {
+				@apply hidden;
+			}
+		}
 		&:has(.snow-toggle) {
-			@media (max-width: 1040px) {
+			@media (max-width: 1140px) {
 				.open-search {
 					@apply px-0;
 
@@ -192,7 +197,7 @@
 				width: calc(100% - 42px);
 			}
 
-			@media (max-width: 870px) {
+			@media (max-width: 980px) {
 				.site-nav svg {
 					@apply hidden;
 				}
@@ -209,7 +214,7 @@
 			a {
 				@apply flex items-center gap-1.75 rounded-lg px-3.25 py-2.25 text-[13px] font-[570] text-muted-foreground;
 
-				@media (max-width: 930px) {
+				@media (max-width: 1050px) {
 					@apply p-2;
 				}
 			}
@@ -270,14 +275,14 @@
 	}
 
 	.open-search {
-		@media (min-width: 980px) {
+		@media (min-width: 1080px) {
 			@apply px-3;
 		}
 
 		kbd {
 			@apply hidden font-sans text-xs font-medium text-muted-foreground;
 
-			@media (min-width: 980px) {
+			@media (min-width: 1080px) {
 				@apply block;
 			}
 		}
@@ -959,7 +964,7 @@
 	}
 
 	.quiz-length {
-		@apply flex w-full max-w-90 items-center gap-3 text-[13px] text-muted-foreground;
+		@apply flex max-w-90 min-w-0 flex-[1_1_18rem] items-center gap-3 text-[13px] text-muted-foreground;
 
 		output {
 			@apply w-14 font-semibold text-foreground tabular-nums;
@@ -1550,6 +1555,70 @@
 		}
 	}
 
+	.theory-grid {
+		@apply grid gap-5 md:grid-cols-2;
+		article {
+			@apply flex min-w-0 flex-col rounded-2xl border border-border bg-background p-5 sm:p-6;
+			box-shadow: var(--shadow);
+		}
+		h2 {
+			@apply m-0 text-xl;
+			a {
+				@apply flex items-center gap-3 hover:text-primary;
+			}
+			svg {
+				@apply shrink-0 text-primary last:ml-auto;
+			}
+		}
+		p {
+			@apply mt-2 mb-5 text-muted-foreground;
+		}
+		ul {
+			@apply mt-auto flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-4 text-sm font-medium text-primary;
+		}
+		li a:hover {
+			@apply underline underline-offset-4;
+		}
+	}
+
+	.theory-reader {
+		overflow-wrap: anywhere;
+		.table-scroll {
+			@apply my-4 rounded-lg border border-border;
+			tbody tr:last-child > * {
+				@apply border-b-0;
+			}
+			tbody th {
+				@apply font-semibold;
+			}
+			@media (max-width: 700px) {
+				thead {
+					@apply sr-only;
+				}
+				table,
+				tbody,
+				tr,
+				th,
+				td {
+					@apply block;
+				}
+				tr {
+					@apply border-b border-border pb-3 last:border-none;
+				}
+				tbody th {
+					@apply mb-2 border-0 bg-muted px-3 py-2 text-primary;
+				}
+				td {
+					@apply border-0 px-3 py-1;
+					&::before {
+						content: attr(data-label);
+						@apply block text-xs font-semibold text-muted-foreground;
+					}
+				}
+			}
+		}
+	}
+
 	.reader-layout {
 		@apply mx-auto max-w-205;
 
@@ -1631,6 +1700,9 @@
 
 	.table-scroll {
 		@apply max-w-full overflow-auto;
+		th:first-child {
+			@apply whitespace-nowrap;
+		}
 
 		table {
 			@apply w-full border-collapse text-[14px];
@@ -1775,9 +1847,12 @@
 
 		th:first-child {
 			@apply sticky left-0 z-1;
+			@media (max-width: 700px) {
+				@apply static;
+			}
 
 			@media (max-width: 980px) {
-				@apply w-32.5 border-r border-border wrap-anywhere;
+				@apply border-r border-border;
 			}
 		}
 

@@ -1,0 +1,90 @@
+import type { TheoryChapter } from "@/types";
+
+export const chapters: TheoryChapter[] = [
+	{
+		id: "lexicology",
+		title: "Lexikologie a slovní zásoba",
+		description: "Jak vznikají pojmenování, co slova znamenají a jak spolu souvisejí.",
+		sections: {
+			vocabulary: "Slovní zásoba",
+			disciplines: "Jazykovědné disciplíny",
+			naming: "Jednoslovná a víceslovná pojmenování",
+			changes: "Univerbizace a multiverbizace",
+			phraseology: "Frazeologie a frazémy",
+			meaning: "Význam slova a polysémie",
+			"semantic-relations": "Významové vztahy mezi slovy",
+			hierarchy: "Významová hierarchie",
+		},
+	},
+	{
+		id: "stylistics",
+		title: "Stylistika a sloh",
+		description: "Jak z účelu, adresáta a jazyka ukázky určit styl, postup a útvar.",
+		sections: {
+			style: "Styl a stylistika",
+			factors: "Slohotvorné činitele",
+			functions: "Funkce textu",
+			"functional-styles": "Funkční styly",
+			procedures: "Slohové postupy",
+			forms: "Slohové útvary",
+			comparison: "Funkce, styl, postup a útvar",
+			analysis: "Rozbor neuměleckého textu",
+		},
+	},
+	{
+		id: "literary-theory",
+		title: "Literární teorie",
+		description: "Jak rozebrat prózu, báseň i drama a doložit své závěry v textu.",
+		sections: {
+			kinds: "Literární druhy a výrazové formy",
+			lyric: "Druhy lyriky",
+			genres: "Literární žánry",
+			fantastic: "Fantastická literatura",
+			narrator: "Vypravěč a lyrický subjekt",
+			speech: "Druhy promluv",
+			"reported-speech": "Formy řeči",
+			drama: "Výstavba dramatu",
+			verse: "Verš a jeho výstavba",
+			typography: "Grafické prostředky poezie",
+			rhyme: "Rým a rýmová schémata",
+			rhythm: "Rytmus, metrum a stopa",
+			prosody: "Sylabotónický prozodický systém",
+			devices: "Tropy a figury",
+		},
+	},
+	{
+		id: "literary-history",
+		title: "Literární historie",
+		description:
+			"Od moderny k avantgardě. Jak se proměnily česká a světová literatura na přelomu století a mezi válkami.",
+		sections: {
+			timeline: "Moderna a avantgarda v čase",
+			modernism: "Literární moderna",
+			impressionism: "Impresionismus",
+			symbolism: "Symbolismus",
+			decadence: "Dekadence",
+			"czech-modernism": "Česká moderna",
+			rebels: "Anarchističtí buřiči",
+			civilism: "Civilismus",
+			vitalism: "Vitalismus",
+			avantgarde: "Světová avantgarda",
+			futurism: "Futurismus",
+			cubism: "Kubismus",
+			cubofuturism: "Kubofuturismus",
+			expressionism: "Expresionismus",
+			dada: "Dadaismus",
+			surrealism: "Surrealismus",
+			imagism: "Imagismus",
+			imaginism: "Imažinismus",
+			"proletarian-art": "Proletářské umění",
+			poetism: "Poetismus",
+			ruralism: "Ruralismus",
+			"socialist-realism": "Socialistický realismus",
+			contrasts: "Jak rozlišit směry",
+		},
+	},
+];
+
+export function theoryUrl(chapter: TheoryChapter, section?: string) {
+	return "/theory/" + chapter.id + (section ? "/" + section : "");
+}

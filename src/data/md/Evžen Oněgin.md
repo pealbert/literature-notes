@@ -78,7 +78,7 @@ Taťána vyzná Oněginovi lásku v dopise. Když se po letech setkají v Petroh
 
 ## Jazyk a styl
 
-**Oněginská strofa** má čtrnáct veršů čtyřstopého jambu se schématem **abab ccdd effe gg**. V ruském originále se střídají mužská a ženská zakončení podle pevného vzorce. Dopisy mají odlišnou stavbu. Francouzština šlechtických salonů stojí vedle lidových zvyků a přírodních obrazů. Důležité jsou apostrofy, ironie i protiklady města a venkova.
+**Oněginská strofa** má čtrnáct veršů [čtyřstopého jambu](/theory/literary-theory/prosody) se schématem **abab ccdd effe gg**. V ruském originále se střídají mužská a ženská zakončení podle pevného vzorce. Dopisy mají odlišnou stavbu. Francouzština šlechtických salonů stojí vedle lidových zvyků a přírodních obrazů. Důležité jsou apostrofy, ironie i protiklady města a venkova.
 
 ### Jazykové prostředky a jejich funkce
 

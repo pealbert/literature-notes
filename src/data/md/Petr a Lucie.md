@@ -76,7 +76,7 @@ Děj postupuje **chronologicky v krátkých výjevech**. Rozhovory se střídaj�
 
 ### Jak rozlišit typy řeči
 
-Následující věty jsou cvičné obměny situace, nikoli citace z překladu. V ukázce rozhoduje přesné znění i okolní věty.
+Porovnej [formy řeči](/theory/literary-theory/reported-speech) na jediné situaci. Následující věty jsou cvičné obměny situace, nikoli citace z překladu. V ukázce rozhoduje přesné znění i okolní věty.
 
 - **Přímá řeč.** Petr si řekl: „Za půl roku musím k vojsku.“ Promluva je graficky oddělená a má první osobu.
 - **Nepřímá řeč.** Petr si řekl, že za půl roku musí k vojsku. Obsah přebírá vypravěč ve vedlejší větě.

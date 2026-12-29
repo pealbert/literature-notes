@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import type { Book } from "@/types";
+import type { BookSection } from "@/types";
 
 export function readingIndex(tops: number[], height: number, remaining: number) {
 	// A short final section may never reach the reading line.
@@ -13,9 +13,9 @@ export function readingIndex(tops: number[], height: number, remaining: number) 
 	);
 }
 
-export function useReadingSection(book: Book) {
+export function useReadingSection(sections: BookSection[]) {
 	const article = useRef<HTMLElement>(null);
-	const [current, setCurrent] = useState(book.sections[0].id);
+	const [current, setCurrent] = useState(sections[0].id);
 
 	useEffect(() => {
 		const reader = article.current;
@@ -38,7 +38,7 @@ export function useReadingSection(book: Book) {
 			window.removeEventListener("scroll", update);
 			window.removeEventListener("resize", update);
 		};
-	}, [book]);
+	}, [sections]);
 
 	return { article, current };
 }

@@ -59,6 +59,12 @@ export default function QuickDefinitions({ defaultOpen }: QuickDefinitionsProps)
 						</dd>
 					</div>
 				</dl>
+				<a
+					className="text-sm font-semibold text-primary hover:underline"
+					href="/theory/literary-theory"
+				>
+					Přejít na literární teorii →
+				</a>
 			</CollapsibleContent>
 		</Collapsible>
 	);

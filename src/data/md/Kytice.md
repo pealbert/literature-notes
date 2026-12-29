@@ -16,7 +16,7 @@ Erbenovy balady zachycují okamžiky, kdy jediné přání nebo neuvážené slo
 
 ## Literární zařazení a vznik
 
-**Lyricko-epické dílo · poezie · sbírka s převahou balad.** Sevřený příběh spojuje děj s náladou, rytmem a často tragickým koncem. Úvodní báseň je také programovou básní o sbírání tradice, závěrečná _Věštkyně_ obsahuje vlastenecké věštby. Český romantismus se projevuje zájmem o lidovou slovesnost, minulost, tajemství přírody a osud jednotlivce. Erben látky umělecky přetvořil.
+**Lyricko-epické dílo · poezie · sbírka s převahou balad.** Sevřený příběh [balady](/tables?view=genres&q=balada) spojuje děj s náladou, rytmem a často tragickým koncem. Úvodní báseň je také programovou básní o sbírání tradice, závěrečná _Věštkyně_ obsahuje vlastenecké věštby. Český romantismus se projevuje zájmem o lidovou slovesnost, minulost, tajemství přírody a osud jednotlivce. Erben látky umělecky přetvořil.
 
 - **Období a směr:** český romantismus a zájem o lidovou slovesnost.
 

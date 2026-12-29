@@ -51,11 +51,12 @@ function TablesSkeleton() {
 }
 
 export function PageSkeleton({ match }: PageSkeletonProps) {
+	const reader = match?.page === "books" || (match?.page === "theory" && !!match.chapter);
 	return (
 		<div role="status">
 			<span className="sr-only">Načítání obsahu…</span>
 			<div aria-hidden="true">
-				{match?.page !== "books" && (
+				{!reader && (
 					<>
 						<div className="page-heading">
 							<Skeleton className="mb-4 h-10 w-2/3 max-w-80 sm:h-14" />
@@ -64,7 +65,7 @@ export function PageSkeleton({ match }: PageSkeletonProps) {
 						<Skeleton className="mb-4 h-10 max-w-md" />
 					</>
 				)}
-				{match?.page === "books" && <ReaderSkeleton />}
+				{reader && <ReaderSkeleton />}
 				{match?.page === "tables" && <TablesSkeleton />}
 				{match?.page === "practice" && (
 					<>

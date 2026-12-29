@@ -303,7 +303,7 @@ void test("Tabulky rozbalí jen filtrované položky a zachovají výběr při z
 		})()`),
 	);
 	const openCount = "document.querySelectorAll('li [aria-expanded=true]').length";
-	for (const [index, count] of [18, 20, 48, 34].entries()) {
+	for (const [index, count] of [18, 20, 48, 51].entries()) {
 		await page.click("[role=tab]:nth-child(" + (index + 1) + ")");
 		await page.wait("document.querySelectorAll('.table-list > li').length === " + count);
 		await page.click(".table-actions button");
@@ -321,7 +321,7 @@ void test("Tabulky rozbalí jen filtrované položky a zachovají výběr při z
 	await page.wait("document.querySelectorAll('tbody tr').length === 3");
 	await page.click(".layout-switch button:first-child");
 	await page.click(".filterbar button:first-child");
-	await page.wait("document.querySelectorAll('.table-list > li').length === 34");
+	await page.wait("document.querySelectorAll('.table-list > li').length === 51");
 	assert.equal(await page.evaluate(openCount), 3);
 });
 
@@ -336,9 +336,16 @@ void test("Platné stránky vracejí 200 a neznámé režimy, knihy a kapitoly 4
 		"/books/hamlet",
 		"/books/hamlet/characters",
 		"/books/hamlet/videos",
+		"/theory",
+		"/theory/lexicology",
+		"/theory/literary-theory/rhyme",
+		"/theory/literary-history/poetism",
 	];
 	const invalid = [
 		"/unknown",
+		"/theory/missing",
+		"/theory/lexicology/rhyme",
+		"/theory/literary-history/poetism/unknown",
 		"/practice/oral-exam",
 		"/books/missing",
 		"/books/hamlet/unknown",
@@ -746,4 +753,96 @@ void test("Výsledek hledání otevře příslušnou podkapitolu a poznámka zů
 	await other.wait("document.querySelector('#book-note')?.value===''");
 	const again = await browser.page(t, "/books/hamlet");
 	await again.wait("document.querySelector('#book-note')?.value==='Zápis z četby'");
+});
+void test("Teorie propojí hledání, obsah kapitoly a mobilní přehledy", async (t) => {
+	const page = await browser.page(t, "/theory");
+	await page.send("Emulation.setDeviceMetricsOverride", {
+		width: 1200,
+		height: 800,
+		mobile: false,
+		deviceScaleFactor: 1,
+	});
+	await page.wait("document.querySelectorAll('.theory-grid article').length===4");
+	await page.click(".open-search");
+	await page.wait("document.activeElement.matches('[role=combobox]')");
+	await page.send("Input.insertText", { text: "ABBA" });
+	await page.wait("document.querySelector('[role=option]')?.innerText.includes('ABBA')");
+	await page.click("[role=option]");
+	await page.wait("document.activeElement.id === 'rhyme'");
+	assert.equal(await page.evaluate("location.pathname"), "/theory/literary-theory/rhyme");
+	await page.click('.reader-contents a[href$="/prosody"]');
+	await page.wait("document.activeElement.id === 'prosody'");
+	await page.send("Emulation.setDeviceMetricsOverride", {
+		width: 320,
+		height: 780,
+		mobile: false,
+		deviceScaleFactor: 1,
+	});
+	await page.click(".mobile-contents");
+	await page.click('[role=dialog] a[href$="/reported-speech"]');
+	await page.wait("document.activeElement.id === 'reported-speech'");
+	assert.ok(
+		await page.evaluate(
+			"document.documentElement.scrollWidth <= innerWidth && Array.from(document.querySelectorAll('.table-scroll')).every(e=>e.scrollWidth<=e.clientWidth+1)",
+		),
+	);
+});
+
+void test("V prvním sloupci tabulek zůstávají názvy na jednom řádku", async (t) => {
+	const page = await browser.page(t, "/tables?view=genres");
+	await page.send("Emulation.setDeviceMetricsOverride", {
+		width: 1024,
+		height: 780,
+		mobile: false,
+		deviceScaleFactor: 1,
+	});
+	await page.click(".layout-switch button:last-child");
+	await page.wait("document.querySelectorAll('tbody th').length===51");
+	const nowrap =
+		"Array.from(document.querySelectorAll('tbody th')).every(el=>getComputedStyle(el).whiteSpace==='nowrap')";
+	assert.ok(await page.evaluate(nowrap));
+	await page.click('tbody a[href="/theory/literary-theory/fantastic"]');
+	await page.wait("document.activeElement.id==='fantastic'");
+	assert.ok(await page.evaluate(nowrap));
+});
+
+void test("Teorie přepíná kapitoly, vysvětlí volbu a uloží kartičku k opakování", async (t) => {
+	const page = await browser.page(t, "/practice/quiz");
+	const theory = ".practice-controls .filterbar button:last-child";
+	const chapter = '[aria-label="Kapitola teorie"] button';
+	await page.click(theory);
+	await page.click(chapter + ":nth-child(2)");
+	await page.click(".options button");
+	await page.wait(
+		"document.querySelector('[role=alert] a')?.pathname.startsWith('/theory/lexicology/')",
+	);
+	assert.ok(
+		await page.evaluate(
+			"document.querySelector('[data-slot=alert-description]').textContent.startsWith(' ')",
+		),
+	);
+	await page.click(chapter + ":nth-child(3)");
+	await page.wait("!!document.querySelector('[role=alertdialog]')");
+	await page.click("[role=alertdialog] button:first-child");
+	await page.wait("!!document.querySelector('.options .correct')");
+	const cards = await browser.page(t, "/practice/flashcards");
+	await cards.click(theory);
+	await cards.click(chapter + ":last-child");
+	await cards.click(".flashcard");
+	await cards.wait(
+		"document.querySelector('.card-tools a')?.pathname.startsWith('/theory/literary-history/')",
+	);
+	const title = await cards.evaluate("document.querySelector('.card-back .card-main').textContent");
+	await cards.click(".card-tools button");
+	await cards.wait(
+		"document.querySelector('.card-tools button').getAttribute('aria-pressed')==='true'",
+	);
+	const saved = await browser.page(t, "/saved");
+	await saved.wait("!!document.querySelector('.saved-cards .flashcard')");
+	assert.equal(
+		await saved.evaluate(
+			"document.querySelector('.saved-cards .card-back .card-main').textContent",
+		),
+		title,
+	);
 });

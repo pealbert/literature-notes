@@ -4,8 +4,8 @@ import { genreFilters, genres } from "@/constants/genres";
 import { searchGenres } from "@/lib/genres";
 
 describe("tabulka žánrů", () => {
-	it("uvádí u každého z 34 žánrů alespoň jeden příklad", () => {
-		expect(genres).toHaveLength(34);
+	it("uvádí u každého z 51 žánrů alespoň jeden příklad", () => {
+		expect(genres).toHaveLength(51);
 		expect(new Set(genres.map((g) => g.name)).size).toBe(genres.length);
 		expect(searchGenres("  ")).toEqual(genres);
 
@@ -31,7 +31,7 @@ describe("tabulka žánrů", () => {
 	it("rozdělí žánry podle druhu a všechny tři rozsahy epiky spojí do jednoho filtru", () => {
 		const groups = genreFilters.slice(1).map((filter) => searchGenres("", filter));
 
-		expect(groups.map((group) => group.length)).toEqual([18, 7, 3, 3, 3]);
+		expect(groups.map((group) => group.length)).toEqual([20, 8, 3, 3, 9, 3, 5]);
 		expect(groups.flat()).toEqual(genres);
 		expect(new Set(searchGenres("", "Epika").map((g) => g.literaryType))).toEqual(
 			new Set(["Malá epika", "Střední epika", "Velká epika"]),

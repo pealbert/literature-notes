@@ -7,7 +7,7 @@ import type { LucideIcon } from "lucide-react";
 import type { buttonVariants } from "@/constants/button";
 import type { deviceFilters, deviceGroups } from "@/constants/devices";
 import type { genreFilters, genreGroups } from "@/constants/genres";
-import type { quizLengths } from "@/constants/practice";
+import type { quizLengths, theoryTopics } from "@/constants/practice";
 import type { storageKeys } from "@/constants/storage";
 import type { tableViews } from "@/constants/tables";
 import type { matchRoute } from "@/lib/routes";
@@ -107,7 +107,23 @@ export interface LiteraryDevice {
 
 export type Mode = "quiz" | "flashcards";
 
-export type PracticeTopic = "all" | "books" | "genres" | "tropes" | "figures" | "definitions";
+export type TheoryTopic = (typeof theoryTopics)[number]["id"];
+export type TheoryExercise = [
+	key: string,
+	section: string,
+	detail: string,
+	correct: string,
+	explanation: string,
+];
+export type PracticeTopic =
+	| "all"
+	| "books"
+	| "genres"
+	| "tropes"
+	| "figures"
+	| "definitions"
+	| "theory"
+	| TheoryTopic;
 export type SingleTopic = Exclude<PracticeTopic, "all">;
 export type QuizLength = (typeof quizLengths)[number];
 
@@ -172,6 +188,7 @@ export interface StudyCard {
 	detail: string;
 	correct: string;
 	explanation?: string;
+	theory?: { href: string; choices: readonly string[] };
 	definitionGroup?: "basics" | "genres" | "tropes" | "figures";
 }
 
@@ -337,6 +354,35 @@ export interface VideoProps {
 	label: VideoLabel;
 	subject: string;
 	video?: StudyVideo;
+}
+
+export interface ReadingLayoutProps {
+	sections: BookSection[];
+	section?: string;
+	detail?: number;
+	title: string;
+	basePath: string;
+	intro: React.ReactNode;
+	children: React.ReactNode;
+	theory?: boolean;
+}
+
+export interface TheoryChapter {
+	id: string;
+	title: string;
+	description: string;
+	sections: Record<string, string>;
+}
+
+export interface SearchGroup {
+	id: string;
+	label: string;
+	items: { name: string; detail: string; href: string; aliases?: string[] }[];
+}
+
+export interface TheoryProps {
+	chapter?: TheoryChapter;
+	section?: string;
 }
 
 export interface ReaderProps {

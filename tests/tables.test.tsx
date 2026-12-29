@@ -17,7 +17,7 @@ describe("zobrazení rychlých tabulek", () => {
 		["authors", "18 autorů", "Život a tvorba"],
 		["books", "20 děl", "První vydání nebo uvedení"],
 		["devices", "48 pojmů", "Funkce v textu"],
-		["genres", "34 žánrů", "Příklady děl"],
+		["genres", "51 žánrů", "Příklady děl"],
 	])("zachová v seznamu i tabulce pořadí a počet položek pro %s", (view, count, detail) => {
 		const search = "view=" + view;
 		const list = renderToStaticMarkup(<Tables mobile search={search} />);

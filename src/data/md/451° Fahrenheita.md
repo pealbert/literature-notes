@@ -19,7 +19,7 @@ Požárník Guy Montag má za úkol pálit knihy. Po setkání s Clarissou se za
 
 **Epika · próza · dystopický sci-fi román.** Požárníci místo hašení požárů sami zakládají ohně. Tato záměna ukazuje, komu v románu slouží státní moc. Text vznikal v atmosféře studené války, mccarthismu a rozmachu televize, v živé paměti zůstávalo nacistické pálení knih. Bradbury rozpracoval kratší prózu _The Fireman_, kterou psal na pronajatém stroji v knihovně UCLA.
 
-- **Období a směr:** americká poválečná sci-fi, 50. léta 20. století.
+- **Období a směr:** americká poválečná [sci-fi](/theory/literary-theory/fantastic), 50. léta 20. století.
 
 ### Další autoři a díla v souvislostech
 

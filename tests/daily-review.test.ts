@@ -24,6 +24,7 @@ describe("Dnes k zopakování", () => {
 		"definitions/epika",
 		"genres/bajka",
 		"figures/anafora",
+		"theory/polysemie",
 		"tropes/metafora",
 	])("obmění otázku i při jediné uložené kartičce %s", (id) => {
 		const questions = [1, 2, 3].map((day) => {

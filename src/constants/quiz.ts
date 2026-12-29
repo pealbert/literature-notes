@@ -46,7 +46,15 @@ export const basicDefinitions = [
 
 // U jedné ukázky mohou platit obecný pojem i jeho podtyp nebo příbuzný prostředek.
 export const overlappingTerms = [
-	["Novela", "Romaneto", "Povídka"],
+	["Novela", "Romaneto", "Povídka", "Historka"],
+	["Historka", "Anekdota"],
+	["Podobenství", "Bajka", "Evangelium"],
+	["Hymnus", "Óda", "Píseň"],
+	["Cestopis", "Umělecká reportáž"],
+	["Autobiografie", "Memoáry"],
+	["Pranostika", "Přísloví"],
+	["Opereta", "Komedie"],
+	["Divadelní revue", "Satira"],
 	["Satira", "Epigram", "Bajka"],
 	["Satira", "Komedie", "Fejeton"],
 	[

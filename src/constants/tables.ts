@@ -58,7 +58,7 @@ export const tableViews = [
 		caption: "Literární žánry, jejich znaky a příklady děl",
 		rowHeading: "Žánr",
 		columns: {
-			literaryType: "Literární druh",
+			literaryType: "Zařazení",
 			features: "Charakteristické znaky",
 			examples: "Příklady děl",
 		},
@@ -79,3 +79,14 @@ export const tableSearch = {
 		hint: "Hledej podle názvu, zařazení, charakteristiky, příkladu nebo funkce v textu.",
 	},
 } as const;
+
+export const genreLinks: Partial<Record<string, [string, string]>> = {
+	Anekdota: ["Porovnat s historkou", "/tables?view=genres&q=historka"],
+	Bajka: ["Porovnat s podobenstvím", "/tables?view=genres&q=podobenství"],
+	Evangelium: ["Podobenství v evangeliu", "/tables?view=genres&q=podobenství"],
+	Óda: ["Porovnat s hymnem", "/tables?view=genres&q=hymnus"],
+	Román: ["Sci-fi a fantasy", "/theory/literary-theory/fantastic"],
+	Esej: ["Esejistický styl", "/theory/stylistics/functional-styles"],
+	"Umělecká reportáž": ["Publicistický styl", "/theory/stylistics/functional-styles"],
+	"Pásmo (zone)": ["Apollinaire a kubofuturismus", "/theory/literary-history/cubofuturism"],
+};

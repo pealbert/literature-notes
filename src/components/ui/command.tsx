@@ -19,7 +19,7 @@ export function CommandDialog({
 				>
 					<Dialog.Title className="sr-only">Hledat na webu</Dialog.Title>
 					<Dialog.Description className="sr-only">
-						Hledej díla, autory, žánry, tropy a figury. Diakritiku můžeš vynechat.
+						Hledej díla, autory, žánry, tropy, figury a pojmy z teorie. Diakritiku můžeš vynechat.
 					</Dialog.Description>
 					{children}
 				</Dialog.Popup>

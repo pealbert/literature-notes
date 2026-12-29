@@ -16,7 +16,7 @@ Město Hammeln odmítne zaplatit za vyhnání krys. Krysař přesto zůstává k
 
 ## Literární zařazení a vznik
 
-**Epika · próza · symbolistní novela s baladickými rysy.** Dyk přepracoval středověkou pověst o pištci z Hamelnu. V pověsti odvádí pištec za nedodržený slib děti. U Dyka následuje píšťalu téměř celé město a důležitým motivem se stává krysařova láska. Osamělý příchozí má rysy novoromantického hrdiny.
+**Epika · próza · symbolistní novela s baladickými rysy.** Dyk, jeden z [anarchistických buřičů](/theory/literary-history/rebels), přepracoval středověkou pověst o pištci z Hamelnu. V pověsti odvádí pištec za nedodržený slib děti. U Dyka následuje píšťalu téměř celé město a důležitým motivem se stává krysařova láska. Osamělý příchozí má rysy novoromantického hrdiny.
 
 - **Období a směr:** česká literatura počátku 20. století, symbolismus a novoromantismus.
 

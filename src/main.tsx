@@ -18,6 +18,7 @@ import type { BookmarkNotice, LeaveQuiz } from "@/types";
 
 import "@/index.css";
 
+const Theory = lazy(() => import("@/components/Theory"));
 const Reader = lazy(() => import("@/components/Reader").then((m) => ({ default: m.Reader })));
 const Practice = lazy(() => import("@/components/Practice").then((m) => ({ default: m.Practice })));
 const Tables = lazy(() => import("@/components/Tables").then((m) => ({ default: m.Tables })));
@@ -63,12 +64,14 @@ function App() {
 	const [pathname, search = ""] = route.split("?");
 	const match = matchRoute(pathname);
 	const page = match?.page;
-	const section = match?.page === "books" ? match.section : undefined;
+	const section = match?.page === "books" || match?.page === "theory" ? match.section : undefined;
 	const activePage = page === "books" ? "" : page;
 	const title =
 		match?.page === "books"
 			? match.book.title
-			: (nav.find((n) => n.id === page)?.name ?? notFoundTitle);
+			: match?.page === "theory" && match.chapter
+				? match.chapter.title
+				: (nav.find((n) => n.id === page)?.name ?? notFoundTitle);
 
 	function navigateTo(href: string, fromSearch = false) {
 		setMenuOpen(false);
@@ -330,6 +333,12 @@ function App() {
 								marks={marks}
 								toggle={toggle}
 								stars={stars}
+							/>
+						) : match?.page === "theory" ? (
+							<Theory
+								key={searchRevision + (match.id ?? "")}
+								chapter={match.chapter}
+								section={section}
 							/>
 						) : page === "tables" ? (
 							<Tables key={searchRevision + route} search={search} mobile={mobile} />

@@ -45,6 +45,14 @@ function dailyPrompt(card: Flashcard, day: number, index: number): Flashcard {
 		};
 	}
 	if (day % 2 === 0) return card;
+	if (card.theory && card.explanation)
+		return {
+			...card,
+			prompt: "Zdůvodni uvedenou odpověď.",
+			detail: card.detail + " → " + card.correct,
+			correct: card.explanation,
+			explanation: undefined,
+		};
 	if (card.definitionGroup)
 		return {
 			...card,

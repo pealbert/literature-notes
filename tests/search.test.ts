@@ -2,6 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { devices } from "@/constants/devices";
 import { tableViews } from "@/constants/tables";
+import { chapters } from "@/constants/theory";
 import { biographies } from "@/lib/biographies";
 import { authors } from "@/lib/books";
 import { searchDevices } from "@/lib/devices";
@@ -32,12 +33,24 @@ describe("hledání na webu", () => {
 	});
 
 	it("odkazuje na existující knihy a odpovídající položky tabulek", () => {
-		expect(searchGroups.map((group) => group.items.length)).toEqual([20, 18, 34, devices.length]);
+		expect(searchGroups.map((group) => group.items.length)).toEqual([
+			20,
+			18,
+			51,
+			devices.length,
+			chapters.reduce((n, c) => n + 1 + Object.keys(c.sections).length, 0),
+		]);
 		const items = searchGroups.flatMap((group) => group.items);
 		expect(new Set(items.map((item) => item.href)).size).toBe(items.length);
 		for (const { name, href } of items) {
 			const { pathname, searchParams } = new URL(href, "https://example.test");
 			const route = matchRoute(pathname);
+			if (route?.page === "theory") {
+				expect(route.section ? route.chapter?.sections[route.section] : route.chapter?.title).toBe(
+					name,
+				);
+				continue;
+			}
 			if (route?.page === "books") {
 				expect(route.book.title).toBe(name);
 				continue;

@@ -21,7 +21,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { deviceFilters, deviceGroups } from "@/constants/devices";
 import { genreFilters } from "@/constants/genres";
 import { storageKeys } from "@/constants/storage";
-import { authorPronunciations, tableSearch, tableViews } from "@/constants/tables";
+import { authorPronunciations, genreLinks, tableSearch, tableViews } from "@/constants/tables";
 import { biographies } from "@/lib/biographies";
 import { authors, books, booksByTitle, bookUrl, fold } from "@/lib/books";
 import { searchDevices } from "@/lib/devices";
@@ -109,7 +109,7 @@ export function Tables({ search, mobile }: TablesProps) {
 			</search>
 			{view.id === "genres" && (
 				<ToggleGroup
-					aria-label="Literární druh"
+					aria-label="Zařazení žánru"
 					value={[filters.genre]}
 					onValueChange={([genre]) => {
 						if (genre) setFilters({ ...filters, genre });
@@ -347,6 +347,17 @@ function tableRows(view: TableView, query: string, filters: TableFilters): Table
 		return searchGenres(query, filters.genre)
 			.sort(compareByName)
 			.map((genre) => {
+				const related = genreLinks[genre.name];
+				const features = (
+					<>
+						{genre.features}
+						{related && (
+							<a className="mt-1 block" href={related[1]}>
+								{related[0]}
+							</a>
+						)}
+					</>
+				);
 				const examples = genre.examples.map((title) => {
 					const book = books.find((b) => b.title === title);
 
@@ -362,12 +373,12 @@ function tableRows(view: TableView, query: string, filters: TableFilters): Table
 				return {
 					name: genre.name,
 					category: genre.literaryType,
-					summary: <p>{genre.features}</p>,
+					summary: <p>{features}</p>,
 					detailLabel: view.columns.examples,
 					detail: examples,
 					cells: {
 						literaryType: genre.literaryType,
-						features: genre.features,
+						features,
 						examples,
 					} satisfies TableCells<typeof view>,
 				};

@@ -81,7 +81,7 @@ Duch zavražděného krále žádá syna Hamleta o pomstu. Princ chce nejdřív 
 
 ## Jazyk a styl
 
-V originále se střídá **blankvers**, nerýmovaný pětistopý jamb, s prózou. Slovní hříčky dovolují Hamletovi provokovat dvůr a přitom předstírat zmatek. Obrazy hniloby a nemoci vztahují porušený rodinný řád na stát. Hrobníkův humor vedle lebky šaška Yoricka zpřítomní tělesnost smrti.
+V originále se střídá **blankvers**, nerýmovaný pětistopý [jamb](/theory/literary-theory/prosody), s prózou. Slovní hříčky dovolují Hamletovi provokovat dvůr a přitom předstírat zmatek. Obrazy hniloby a nemoci vztahují porušený rodinný řád na stát. Hrobníkův humor vedle lebky šaška Yoricka zpřítomní tělesnost smrti.
 
 ### Jazykové prostředky a jejich funkce
 

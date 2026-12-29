@@ -8,13 +8,33 @@ export const genreGroups = {
 	"Lyricko-epické dílo": "Lyricko-epické dílo",
 	Drama: "Drama",
 	"Literatura faktu a publicistika": "Literatura faktu a publicistika",
+	"Ústní lidová slovesnost": "Ústní lidová slovesnost",
+	"Hudebně-dramatické a příbuzné žánry": "Hudební divadlo a melodram",
 } as const;
 
 export const genreFilters = ["Vše", ...new Set(Object.values(genreGroups))] as const;
 
-// Členění podle příručky Literatura v kostce, s. 9–11.
+// Základ podle příručky Literatura v kostce, s. 9–11. Doplňky viz Teorie → Literární žánry.
 // Žánry bez příkladu ze školního seznamu doplňují známá díla a lidová slovesnost.
 export const genres: readonly Genre[] = [
+	{
+		name: "Historka",
+		clue: "Spolucestující krátce vypráví, jak se jednou ocitl v nesprávném vlaku. Zaujme neobvyklá příhoda, i když jí chybí vtipná pointa.",
+		literaryType: "Malá epika",
+		features:
+			"Krátké vyprávění o zajímavé příhodě, často podané jako vlastní zážitek. Nemusí končit vtipnou pointou jako anekdota.",
+		examples: [
+			"Švejkova vyprávění v Osudech dobrého vojáka Švejka za světové války (Jaroslav Hašek)",
+		],
+	},
+	{
+		name: "Podobenství (parabola)",
+		clue: "Vyprávění o cizinci, který pomůže zraněnému člověku, vede posluchače k úvaze, kdo se vůči druhému zachoval jako bližní.",
+		literaryType: "Malá epika",
+		features:
+			"Krátký příběh názorně vyjadřuje obecnou pravdu. Posluchač přenáší vztahy z vyprávěné situace na vlastní jednání.",
+		examples: ["Podobenství o milosrdném Samařanovi (Lk 10,25–37)"],
+	},
 	{
 		name: "Anekdota",
 		clue: "Učitel se ptá, proč žák přišel pozdě. Žák odpoví: „Před školou je přece značka Zpomal!“",
@@ -169,6 +189,14 @@ export const genres: readonly Genre[] = [
 		examples: ["Kníška"],
 	},
 	{
+		name: "Hymnus",
+		clue: "Shromáždění se ve slavnostním zpěvu obrací k patronu země, vzdává mu úctu a žádá ho o ochranu.",
+		literaryType: "Lyrika",
+		features:
+			"Slavnostní oslavná báseň nebo píseň. Často se obrací k božstvu či ke světci a vyjadřuje úctu celého společenství. Je blízká ódě.",
+		examples: ["Svatý Václave, vévodo české země"],
+	},
+	{
 		name: "Óda",
 		clue: "Básník slavnostním tónem oslavuje svobodu a obrací se k ní s obdivem.",
 		literaryType: "Lyrika",
@@ -283,6 +311,122 @@ export const genres: readonly Genre[] = [
 		literaryType: "Literatura faktu a publicistika",
 		features:
 			"Autor osobitě rozvíjí úvahu o odborné, kulturní či společenské otázce. Spojuje argumenty s působivým jazykem.",
-		examples: ["Bojové meditace (F. X. Šalda)"],
+		examples: ["Boje o zítřek (F. X. Šalda, soubor esejů)"],
+	},
+
+	{
+		name: "Cestopis",
+		clue: "Autor sleduje trasu své cesty Anglií, popisuje navštívená města a srovnává místní zvyky s domácími.",
+		literaryType: "Literatura faktu a publicistika",
+		features:
+			"Autor líčí cestu, navštívená místa i zvyky obyvatel a připojuje osobní dojmy. Cestopisnou formu může mít i vyprávění o smyšlené cestě.",
+		examples: ["Anglické listy (Karel Čapek)"],
+	},
+	{
+		name: "Biografie (životopis)",
+		clue: "Spisovatel z dopisů, dobových zpráv a dalších pramenů rekonstruuje život skladatele od dětství po poslední léta.",
+		literaryType: "Literatura faktu a publicistika",
+		features:
+			"Autor na základě pramenů zpracovává život jiné osoby a zasazuje jej do dobových souvislostí.",
+		examples: ["Život Beethovenův (Romain Rolland)"],
+	},
+	{
+		name: "Autobiografie (vlastní životopis)",
+		clue: "Autor se ohlíží za vlastním životem od dětství. Osu vyprávění tvoří proměny jeho osobnosti a rozhodnutí, která ho formovala.",
+		literaryType: "Literatura faktu a publicistika",
+		features:
+			"Autor zpětně vypráví o vlastním životě. Vybírá události, které utvářely jeho osobnost.",
+		examples: [
+			"Vita Caroli (prvních 14 kapitol napsal Karel IV., zbývajících šest neznámý pokračovatel)",
+		],
+	},
+	{
+		name: "Memoáry (vzpomínky)",
+		clue: "Pamětník se po desetiletích vrací k lidem, které potkal, a k atmosféře jejich doby. Jeho vlastní život zůstává v pozadí.",
+		literaryType: "Literatura faktu a publicistika",
+		features:
+			"Pamětník s odstupem zachycuje prožitou dobu, setkání a události, jichž byl svědkem. Nemusí sledovat celý svůj život.",
+		examples: ["Všecky krásy světa (Jaroslav Seifert)"],
+	},
+	{
+		name: "Deník",
+		clue: "Záznamy vznikají den po dni. Pod jednotlivými daty pisatel zachycuje čerstvé zážitky, obavy i plány na zítřek.",
+		literaryType: "Literatura faktu a publicistika",
+		features:
+			"Průběžné, zpravidla datované záznamy událostí a osobních prožitků. Deníkovou formu může využít i fiktivní román.",
+		examples: ["Deník Anne Frankové"],
+	},
+	{
+		name: "Otevřený dopis",
+		clue: "Autor osloví konkrétního politika, žádá ho o nápravu a text záměrně zveřejní v novinách, aby oslovil i čtenáře.",
+		literaryType: "Literatura faktu a publicistika",
+		features:
+			"Dopis určený konkrétnímu adresátovi i veřejnosti. Autor zveřejňuje své stanovisko, argumentuje a často žádá nápravu.",
+		examples: ["Žaluji…! (Émile Zola)"],
+	},
+	{
+		name: "Přísloví",
+		clue: "„Kdo jinému jámu kopá, sám do ní padá.“ Výrok varuje před tím, že snaha uškodit druhému se může obrátit proti původci.",
+		literaryType: "Ústní lidová slovesnost",
+		features: "Ustálená výpověď shrnuje obecnou zkušenost a nabízí poučení, často obrazně.",
+		examples: ["Kdo jinému jámu kopá, sám do ní padá."],
+	},
+	{
+		name: "Pořekadlo",
+		clue: "Právě promluvíme o známém a on vejde. Slova „My o vlku a vlk za humny“ glosují shodu okolností bez mravního ponaučení.",
+		literaryType: "Ústní lidová slovesnost",
+		features:
+			"Ustálený obrat výstižně komentuje určitou situaci, zpravidla bez obecného mravního ponaučení.",
+		examples: ["My o vlku a vlk za humny."],
+	},
+	{
+		name: "Pranostika",
+		clue: "„Medardova kápě čtyřicet dní kape.“ Tradiční výrok spojuje déšť v den svátku s počasím v dalších týdnech.",
+		literaryType: "Ústní lidová slovesnost",
+		features:
+			"Lidová průpověď spojuje určitou dobu v roce, často svátek, s počasím, úrodou nebo zemědělskými pracemi. Vychází z tradičních pozorování.",
+		examples: ["Medardova kápě čtyřicet dní kape."],
+	},
+	{
+		name: "Melodram",
+		clue: "Recitátor přednáší Erbenovy verše. Orchestr jeho mluvenou řeč doprovází a dotváří napětí příběhu.",
+		literaryType: "Hudebně-dramatické a příbuzné žánry",
+		features:
+			"Mluvené slovo se pojí s komponovanou hudbou. Může mít koncertní podobu s recitátorem i podobu scénickou.",
+		examples: ["Vodník (Zdeněk Fibich podle K. J. Erbena)"],
+	},
+	{
+		name: "Muzikál",
+		clue: "V příběhu znepřátelených newyorských part posouvají děj kupředu písně, herecké výstupy i taneční střety.",
+		literaryType: "Hudebně-dramatické a příbuzné žánry",
+		features:
+			"Jevištní dílo, v němž se na rozvíjení příběhu a charakterizaci postav podílejí herectví, písně a tanec.",
+		examples: [
+			"West Side Story (hudba Leonard Bernstein, texty písní Stephen Sondheim, libreto Arthur Laurents, původní režie a choreografie Jerome Robbins)",
+		],
+	},
+	{
+		name: "Divadelní revue",
+		clue: "Krátké satirické scénky střídají taneční a pěvecká čísla. Výstupy spojuje aktuální téma a průvodní slovo.",
+		literaryType: "Hudebně-dramatické a příbuzné žánry",
+		features:
+			"Volný sled scének, písní, tanců a výstupů. Čísla může spojovat průvodní slovo nebo jednoduchý příběh, často s aktuální satirou.",
+		examples: ["Vest pocket revue (Jiří Voskovec a Jan Werich)"],
+	},
+	{
+		name: "Opera",
+		clue: "V Dvořákově zhudebnění Kvapilova libreta vyjadřuje vodní víla svou touhu árií. Děj nesou zpívané party a orchestr.",
+		literaryType: "Hudebně-dramatické a příbuzné žánry",
+		features:
+			"Hudební drama založené na zpěvu s instrumentálním doprovodem. Předlohou pro zhudebnění je text zvaný libreto.",
+		examples: ["Rusalka (Antonín Dvořák, libreto Jaroslav Kvapil)"],
+	},
+	{
+		name: "Opereta",
+		clue: "Ve vídeňské společenské komedii Johanna Strausse mladšího se mluvené dialogy střídají s áriemi, ansámbly a valčíky.",
+		literaryType: "Hudebně-dramatické a příbuzné žánry",
+		features:
+			"Zpravidla komické hudebně-dramatické dílo. Mluvené dialogy se střídají se zpěvem a tanečními čísly.",
+		examples: ["Netopýr (Johann Strauss mladší)"],
 	},
 ];

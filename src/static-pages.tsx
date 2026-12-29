@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { NotFound } from "@/components/NotFound";
 import { nav, notFoundTitle, siteTitle } from "@/constants/navigation";
 import { modes } from "@/constants/practice";
+import { chapters, theoryUrl } from "@/constants/theory";
 import { books, bookUrl } from "@/lib/books";
 
 // Vercel serves these files at URLs without an extension and uses 404.html for misses.
@@ -13,6 +14,10 @@ export async function writePages(dir: string) {
 	const html = await readFile(join(dir, "index.html"), "utf8");
 	const paths = [
 		...nav.filter((item) => item.id).map((item) => "/" + item.id),
+		...chapters.flatMap((chapter) => [
+			theoryUrl(chapter),
+			...Object.keys(chapter.sections).map((id) => theoryUrl(chapter, id)),
+		]),
 		...modes.map((mode) => "/practice/" + mode.id),
 		...books.flatMap((book) => [
 			bookUrl(book),

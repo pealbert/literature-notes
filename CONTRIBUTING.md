@@ -20,6 +20,8 @@ Začni [spuštěním webu](README.md#spuštění-na-počítači). Při výběru 
 
 Z žánrů a jazykových prostředků vznikají otázky a kartičky [automaticky](src/lib/quiz.ts). V [quiz.ts](src/constants/quiz.ts) patří základní definice do `basicDefinitions` a nové typy otázek ke knihám do `questionFormats`. Každá otázka potřebuje čtyři různé možnosti a jedinou správnou odpověď. Pokud by k ukázce sedělo víc pojmů, seskup je v `overlappingTerms`.
 
+Otázky k jednotlivým kapitolám teorie patří do [theory-practice.ts](src/constants/theory-practice.ts). V jedné skupině spoj úlohy, jejichž odpovědi se navzájem vylučují. Každý řádek obsahuje stálý klíč kartičky, identifikátor oddílu z [theory.ts](src/constants/theory.ts), zadání, správnou odpověď a vysvětlení. Klíč zachovej i při úpravě formulace, aby uživatelům zůstaly uložené hvězdičky. Pokud skupina obsahuje méně než čtyři různé odpovědi, doplň na konci volání `group` další možnosti.
+
 ## Kontrola
 
 - V [testech](tests) pokryj nový příklad. Při změně počtu položek ověř i očekávané počty v tabulkách, procvičování a [prohlížeči](tests/browser.mjs).
