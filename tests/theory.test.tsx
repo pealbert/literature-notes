@@ -11,6 +11,14 @@ import { matchRoute } from "@/lib/routes";
 import { searchResults } from "@/lib/search";
 import { loadTheory } from "@/lib/theory";
 
+it("zobrazí rychlé definice a odkazy na všechny kapitoly v přehledu", async () => {
+	const html = await new Response(await renderToReadableStream(<Theory />)).text();
+	expect(html).toContain("Rychlé definice");
+	for (const title of ["Literární druhy", "Výrazové formy", "Tropy", "Figury"])
+		expect(html).toContain(title);
+	for (const chapter of chapters) expect(html).toContain('href="' + theoryUrl(chapter) + '"');
+});
+
 it("vykreslí kapitoly, odkazy, obsah a prameny teorie", async () => {
 	for (const chapter of chapters) {
 		const sections = await loadTheory(chapter);

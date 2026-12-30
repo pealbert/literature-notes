@@ -18,7 +18,6 @@ import { books, authors, bookUrl, fold } from "@/lib/books";
 import { catalogue, searchCatalogue } from "@/lib/catalogue";
 import type { CoverProps, LibraryProps } from "@/types";
 
-const QuickDefinitions = lazy(() => import("@/components/QuickDefinitions"));
 const SavedFlashcards = lazy(() => import("@/components/SavedFlashcards"));
 const DailyReview = lazy(() => import("@/components/DailyReview"));
 
@@ -149,13 +148,10 @@ export function Library({ marks, toggle, saved, stars }: LibraryProps) {
 				<>
 					<header className="page-heading">
 						<h1>K zopakování</h1>
-						<p>Připomeň si základní pojmy a vrať se k označeným kartičkám a uloženým dílům.</p>
+						<p>Zopakuj si dnešní otázky a vrať se k označeným kartičkám a uloženým dílům.</p>
 					</header>
 					<Suspense fallback={<Skeleton className="mb-6 h-28" />}>
 						<DailyReview marks={marks} starred={stars.ids} />
-					</Suspense>
-					<Suspense fallback={<Skeleton className="mb-6 h-7 w-48" />}>
-						<QuickDefinitions defaultOpen={!marks.length && !stars.ids.size} />
 					</Suspense>
 					<Suspense fallback={<Skeleton className="mb-6 h-7 w-56" />}>
 						<SavedFlashcards {...stars} />

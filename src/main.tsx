@@ -338,6 +338,7 @@ function App() {
 							<Theory
 								key={searchRevision + (match.id ?? "")}
 								chapter={match.chapter}
+								mobile={mobile}
 								section={section}
 							/>
 						) : page === "tables" ? (

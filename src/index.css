@@ -1556,28 +1556,145 @@
 	}
 
 	.theory-grid {
-		@apply grid gap-5 md:grid-cols-2;
+		@apply grid items-start gap-5;
+		grid-template-columns: minmax(0, 1fr) clamp(315px, 33%, 380px);
+
+		.page-heading {
+			@apply col-span-full mb-1 grid grid-cols-subgrid items-end gap-5;
+		}
+
+		[data-slot="collapsible-trigger"] {
+			@apply flex items-center justify-between gap-2 rounded-md font-semibold;
+			&[aria-expanded="true"] svg {
+				@apply rotate-180;
+			}
+		}
+		@media (max-width: 800px) {
+			@apply grid-cols-1 gap-4;
+			.page-heading {
+				@apply mb-0 items-stretch gap-4;
+			}
+		}
+	}
+
+	.theory-chapters {
+		@apply grid min-w-0 gap-4;
 		article {
-			@apply flex min-w-0 flex-col rounded-2xl border border-border bg-background p-5 sm:p-6;
+			@apply rounded-xl border border-border bg-background;
 			box-shadow: var(--shadow);
 		}
-		h2 {
-			@apply m-0 text-xl;
-			a {
-				@apply flex items-center gap-3 hover:text-primary;
+		ul {
+			@apply mx-5 grid border-t border-border py-2;
+			@media (min-width: 1050px) {
+				@apply grid-cols-2 gap-x-4;
 			}
-			svg {
-				@apply shrink-0 text-primary last:ml-auto;
+			a {
+				@apply flex h-full min-h-10 items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm font-medium hover:bg-muted hover:text-primary;
+				svg {
+					@apply shrink-0 text-muted-foreground;
+				}
+				strong {
+					@apply font-semibold text-primary;
+				}
+			}
+		}
+		@media (max-width: 700px) {
+			@apply gap-3;
+			ul {
+				@apply mx-3;
+			}
+		}
+	}
+
+	.theory-chapter {
+		@apply flex items-center justify-between gap-4 p-5;
+		> div {
+			@apply relative min-h-10 min-w-0 pl-14;
+		}
+		.action-icon {
+			@apply absolute top-0 left-0;
+			&.blue {
+				@apply bg-muted text-primary;
+			}
+		}
+		h2 {
+			@apply text-xl tracking-tight;
+			a {
+				@apply inline-flex items-center gap-2 rounded-sm hover:text-primary;
+				> svg {
+					@apply shrink-0 text-primary;
+				}
 			}
 		}
 		p {
-			@apply mt-2 mb-5 text-muted-foreground;
+			@apply mt-1.5 text-[15px] leading-relaxed text-muted-foreground;
 		}
-		ul {
-			@apply mt-auto flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-4 text-sm font-medium text-primary;
+		[data-slot="collapsible-trigger"] {
+			@apply min-h-10 shrink-0 px-3 text-sm text-primary hover:bg-muted aria-expanded:bg-muted;
 		}
-		li a:hover {
-			@apply underline underline-offset-4;
+
+		@media (max-width: 960px) {
+			@apply flex-col items-start gap-1 px-4 pt-4 pb-2;
+			[data-slot="collapsible-trigger"] {
+				@apply ml-11;
+			}
+		}
+		@media (max-width: 700px) {
+			> div {
+				@apply min-h-8 pl-0;
+			}
+			h2 {
+				@apply text-lg;
+				a {
+					@apply min-h-8 pl-10;
+				}
+			}
+			p {
+				@apply mt-2 text-sm;
+			}
+			[data-slot="collapsible-trigger"] {
+				@apply -ml-3;
+			}
+		}
+	}
+
+	.theory-definitions {
+		@apply rounded-xl border border-border px-5 pt-5 pb-1;
+		background: color-mix(in oklch, var(--soft) 48%, var(--surface));
+
+		h2 {
+			@apply text-xl tracking-tight;
+		}
+		[data-slot="collapsible-trigger"] {
+			@apply min-h-13 w-full hover:text-primary;
+		}
+		@media (max-width: 800px) {
+			@apply px-4 pt-0 pb-0;
+			h2 {
+				@apply text-lg;
+			}
+		}
+	}
+
+	.quick-definitions {
+		@apply mt-1 divide-y divide-border text-sm leading-relaxed;
+		> div {
+			@apply py-4;
+		}
+		dt {
+			@apply mb-1.5 flex items-center gap-2 font-semibold text-primary;
+		}
+		dd {
+			@apply text-muted-foreground;
+		}
+		strong {
+			@apply font-semibold text-foreground;
+		}
+		a {
+			@apply font-medium text-primary underline decoration-primary/45 underline-offset-3 hover:decoration-primary;
+		}
+		@media (max-width: 800px) {
+			@apply mt-0 border-t border-border;
 		}
 	}
 
@@ -1706,34 +1823,6 @@
 
 		table {
 			@apply w-full border-collapse text-[14px];
-		}
-	}
-
-	.quick-definitions {
-		@apply mt-3.5 grid grid-cols-2 gap-6 text-sm;
-
-		@media (max-width: 700px) {
-			@apply grid-cols-1 gap-3 text-[13px];
-		}
-
-		> div {
-			@apply rounded-xl border border-border bg-background px-5 py-4;
-
-			@media (max-width: 700px) {
-				@apply px-4 py-3;
-			}
-		}
-
-		dt {
-			@apply mb-1.5 flex items-center gap-2 font-semibold text-primary;
-		}
-
-		dd {
-			@apply text-muted-foreground;
-		}
-
-		strong {
-			@apply font-semibold text-foreground;
 		}
 	}
 

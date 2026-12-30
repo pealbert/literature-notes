@@ -94,7 +94,7 @@ export interface TableFilters {
 }
 
 export interface QuickDefinitionsProps {
-	defaultOpen: boolean;
+	mobile?: boolean;
 }
 
 export interface LiteraryDevice {
@@ -381,6 +381,7 @@ export interface SearchGroup {
 }
 
 export interface TheoryProps {
+	mobile?: boolean;
 	chapter?: TheoryChapter;
 	section?: string;
 }

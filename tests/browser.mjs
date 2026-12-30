@@ -846,3 +846,40 @@ void test("Teorie přepíná kapitoly, vysvětlí volbu a uloží kartičku k op
 		title,
 	);
 });
+
+void test("Přehled teorie zpřístupní definice i všechna témata na mobilu", async (t) => {
+	const saved = await browser.page(t, "/saved");
+	await saved.wait("!!document.querySelector('.daily-review')");
+	assert.equal(
+		await saved.evaluate("document.querySelector('main').innerText.includes('Rychlé definice')"),
+		false,
+	);
+
+	const page = await browser.page(t, "/theory");
+	await page.send("Emulation.setDeviceMetricsOverride", {
+		width: 320,
+		height: 780,
+		mobile: false,
+		deviceScaleFactor: 1,
+	});
+	await page.wait("!!document.querySelector('.theory-grid article')");
+	await page.click(".theory-definitions button");
+	await page.wait("document.querySelectorAll('.quick-definitions dt').length===4");
+	assert.ok(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
+	await page.click(".theory-definitions button");
+	await page.evaluate(
+		"document.querySelectorAll('.theory-grid article button').forEach(button=>button.click())",
+	);
+	await page.wait("document.querySelectorAll('.theory-grid li a').length===53");
+	assert.ok(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
+	await page.evaluate("document.querySelector('.theory-grid input').focus()");
+	await page.send("Input.insertText", { text: "nenalezenyvyraz" });
+	await page.wait("!document.querySelector('.theory-grid article')");
+	await page.click('.theory-grid [aria-label="Vymazat hledání"]');
+	await page.wait("document.activeElement.matches('.theory-grid input')");
+	await page.send("Input.insertText", { text: "poloprima rec" });
+	await page.wait("document.querySelectorAll('.theory-grid li a').length===1");
+	await page.click(".theory-grid li a");
+	await page.wait("document.activeElement.id==='reported-speech'");
+	assert.equal(await page.evaluate("location.pathname"), "/theory/literary-theory/reported-speech");
+});
