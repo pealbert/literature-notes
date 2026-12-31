@@ -51,7 +51,7 @@ O téže události může svědek vyprávět přátelům, novinář o ní napsat
 
 Typický je bezprostřední kontakt, spontánnost a znalost společné situace. Mluvčí si mohou dovolit výpustky, stručné otázky, hovorové i nespisovné výrazy, částice a opakování. V psané soukromé zprávě se mohou objevit stejné znaky.
 
-**Ukázka A ze školního listu.** „Tak co, díval ses včera?“ Účastníci hovoru nemusejí pojmenovat fotbalový zápas. Oba vědí, čeho se otázka týká.
+**Ukázka A.** „Tak co, díval ses včera?“ Účastníci hovoru nemusejí pojmenovat fotbalový zápas. Oba vědí, čeho se otázka týká.
 
 ### Publicistický styl
 
@@ -101,7 +101,7 @@ Projev je určen posluchačům, často je připraven předem. Oslovení, první 
 | Výkladový  | Objasňuje vztahy, příčiny a důsledky. Proč a jak jev vzniká?          | Učebnice, přednáška, analytický článek |
 | Úvahový    | Zvažuje možnosti, argumentuje a hodnotí. Jaké stanovisko lze obhájit? | Úvaha, komentář, esej                  |
 
-**Charakterizační postup** uvádí _Literatura v kostce_ na s. 11 samostatně. Ve školním přehledu pěti postupů se charakteristika řadí k popisnému postupu se zaměřením na vlastnosti člověka.
+**Charakterizační postup** se někdy vyčleňuje samostatně. Ve školním přehledu pěti postupů se charakteristika řadí k popisnému postupu se zaměřením na vlastnosti člověka.
 
 ## forms
 
@@ -123,7 +123,7 @@ Projev je určen posluchačům, často je připraven předem. Oslovení, první 
 
 ## comparison
 
-| Pojem          | Otázka u maturity                   | Ukázka D ze školního listu                                                                      |
+| Pojem          | Otázka u maturity                   | Ukázka D                                                                                        |
 | -------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------- |
 | Funkce         | Čeho má text dosáhnout?             | Upravit vybírání místních poplatků. Funkce správní a řídicí.                                    |
 | Funkční styl   | V jaké oblasti a jak se komunikuje? | Administrativní styl, obec jedná úředně vůči veřejnosti.                                        |
@@ -147,9 +147,3 @@ Při rozboru postupuj od situace ke konkrétním jazykovým dokladům. Ve školn
 Zpráva o požáru galvanovny v Lanškrouně informuje veřejnost o rozsahu škod a průběhu zásahu. Jde o publicistický styl se zpravodajskou funkcí. Převažuje informační postup, při líčení průběhu zásahu se přidává vyprávěcí.
 
 Titulek uvádí místo a následek události. Úvod shrnuje nejdůležitější fakta, další odstavce přinášejí podrobnosti. Spojení _podle prvních odhadů_ upozorňuje, že výše škody zatím není konečná. Přímá řeč mluvčí hasičů umožňuje odlišit informace poskytnuté hasiči od slov redakce.
-
-### Zdroje a literatura
-
-- Marie Sochrová, **Literatura v kostce pro SŠ** (Fragment), s. 5, 11 a 85. Funkce umělecké literatury, publicistika, esej a textové postupy.
-- **Školní podklady** _PL – FS a slohové postupy_, _PL – Cv. – Funkční styly a sl. postupy_ (ukázky A–F), _PL – e-mail, oznámení – vzor_ a _Obecná struktura ústní zkoušky_ (oddíl F). V pracovním listu nejsou uvedeni původní autoři ukázek.
-- **Doplňující výklad** podle Nového encyklopedického slovníku češtiny. [Funkční styl](https://www.czechency.org/slovnik/FUNK%C4%8CN%C3%8D%20STYL), [stylotvorný faktor](https://www.czechency.org/slovnik/STYLOTVORN%C3%9D%20FAKTOR), [slohový postup](https://www.czechency.org/slovnik/SLOHOV%C3%9D%20POSTUP) a [epistolární styl](https://www.czechency.org/slovnik/EPISTOL%C3%81RN%C3%8D%20STYL).

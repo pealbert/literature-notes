@@ -795,7 +795,7 @@ export const theorySets = {
 				"rhyme",
 				"ABC ABC nebo ABCD ABCD",
 				"Postupný",
-				"Celá skupina rýmů se opakuje ve stejném pořadí. Příručka uvádí tři členy, školní list čtyři.",
+				"Celá trojice nebo čtveřice rýmů se opakuje ve stejném pořadí.",
 			],
 			[
 				"tiradovy",

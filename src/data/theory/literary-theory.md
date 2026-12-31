@@ -23,7 +23,7 @@ Podle způsobu, jakým dílo zachycuje skutečnost, rozlišujeme tři základní
 | Úvahová (reflexivní)  | Rozjímání o světě a lidské existenci (též meditativní lyrika) | Jak konkrétní obraz vede k obecné otázce, například k úvaze o pomíjivosti. |
 | Tvořivá (kreativní)   | Vytváření svébytných vztahů mezi představami                  | Jak význam vzniká z nečekaného spojení obrazů, zvuků nebo slovní hry.      |
 
-Čtyři typy ve školním přehledu se mohou překrývat. _Literatura v kostce_ na s. 9 uvádí vedle intimní a reflexivní lyriky také lyriku duchovní, milostnou, přírodní, sociální a politickou. Jde o různá hlediska. Báseň o krajině může být podle tématu přírodní a podle způsobu zachycení náladová nebo úvahová.
+Čtyři typy ve školním přehledu se mohou překrývat. Vedle intimní a reflexivní lyriky rozlišujeme také lyriku duchovní, milostnou, přírodní, sociální a politickou. Jde o různá hlediska. Báseň o krajině může být podle tématu přírodní a podle způsobu zachycení náladová nebo úvahová.
 
 ## genres
 
@@ -90,7 +90,7 @@ Rozlišuj, zda hlas postavy přebírá vypravěč, zda zůstává zachována oso
 
 **Nevlastní přímá × polopřímá řeč.** V obou případech chybějí uvozovky. U Čapka promlouvá přímo Hordubal, jak ukazuje sloveso _přinesu_ a oslovení _Polano_. U Olbrachta se do vyprávění ve třetí osobě promítá způsob, jakým postava uvažuje. Samotná třetí osoba k určení polopřímé řeči nestačí.
 
-Ukázky v tabulce uvádí _Literatura v kostce_ na s. 14. V rozboru [Petr a Lucie](/books/petr-a-lucie/structure-and-narration?detail=1) porovnej všechny čtyři formy na jediné situaci. V původním úryvku ověřuj perspektivu také podle okolních vět.
+V rozboru [Petr a Lucie](/books/petr-a-lucie/structure-and-narration?detail=1) porovnej všechny čtyři formy na jediné situaci. V původním úryvku ověřuj perspektivu také podle okolních vět.
 
 ## drama
 
@@ -135,7 +135,7 @@ Toto schéma je pomůcka k rozboru klasického dramatu. Některé hry se od něj
 
 **Rým** je zvuková shoda zpravidla na konci veršů. Při určování schématu označ stejným písmenem konce, které se spolu rýmují. Rozhoduje výslovnost. **Asonance** je shoda samohlásek v koncových slabikách veršů. Ve dvojici _parohy – do vody_ znějí v posledních dvou slabikách stejné samohlásky, ale odlišné souhlásky.
 
-| Druh rýmu | Schéma                         | Koncová slova veršů podle příručky                                 |
+| Druh rýmu | Schéma                         | Koncová slova veršů                                                |
 | --------- | ------------------------------ | ------------------------------------------------------------------ |
 | Sdružený  | **AABB**                       | **pláč – hráč** / **barů – jaru** (Nezval)                         |
 | Střídavý  | **ABAB**                       | **síni** / nemocných / **jíní** / sníh (Wolker)                    |
@@ -144,7 +144,7 @@ Toto schéma je pomůcka k rozboru klasického dramatu. Některé hry se od něj
 | Postupný  | **ABC ABC** nebo **ABCD ABCD** | **zdi** / vane / práh / **souhvězdí** / odkládané / prach (Hrubín) |
 | Tirádový  | **AAAA**                       | **hřad – ržát – hřát – vlát** (Nezval)                             |
 
-U **přerývaného** rýmu se v této ukázce spojuje pouze druhý a čtvrtý verš. U **postupného** se po celé skupině vracejí stejné rýmy ve stejném pořadí. Příručka uvádí trojici, školní list čtveřici. Obě schémata zachycují stejný princip.
+U **přerývaného** rýmu se v této ukázce spojuje pouze druhý a čtvrtý verš. U **postupného** se po celé skupině vracejí stejné rýmy ve stejném pořadí. Ve schématu **ABC ABC** se opakuje trojice rýmů, ve schématu **ABCD ABCD** čtveřice.
 
 ### Jak určovat složitější schéma
 
@@ -173,7 +173,7 @@ V české **sylabotónické (slabičně-přízvučné) prozódii** rozhoduje po�
 | Jamb           | **∪ —** · vzestupná dvouslabičná stopa   | „Byl pozdní večer — první máj —“ (K. H. Mácha) |
 | Daktylotrochej | **— ∪ ∪ / — ∪ / — ∪ ∪** v uvedené ukázce | „Letní Ty noci zářivá,“ (J. Neruda)            |
 
-**Daktylotrochej** je kombinace dvou druhů stop. V Nerudově verši slyšíme daktyl, trochej a znovu daktyl (_Letní Ty / noci / zářivá_). Pro tento typ verše se používá označení _daktylotrochejský verš_. V příručce na s. 7 je uvedena podoba _daktylostrochejský verš_.
+**Daktylotrochej** je kombinace dvou druhů stop. V Nerudově verši slyšíme daktyl, trochej a znovu daktyl (_Letní Ty / noci / zářivá_). Pro tento typ verše se používá označení _daktylotrochejský verš_.
 
 > **Jak číst jamb?** Máchův verš začíná slabým místem na slově _Byl_. Metrické členění je _Byl pozd / ní ve / čer prv / ní máj_. Hranice stopy může procházet slovem. Při přednesu kvůli ní slovo nerozděluj.
 
@@ -182,12 +182,3 @@ V české **sylabotónické (slabičně-přízvučné) prozódii** rozhoduje po�
 **Tropy** využívají přenos významu. **Figury** pracují například s opakováním, uspořádáním slov nebo zvukem. U maturity vždy cituj potřebný úsek a vysvětli, co se prostředkem zdůrazňuje právě v dané ukázce.
 
 V [tabulce tropů a figur](/tables?view=devices) porovnej charakteristiku, zvýrazněný příklad a funkci v textu. Pro rozbor slovní zásoby navazuje [lexikologie](/theory/lexicology).
-
-### Zdroje a literatura
-
-- Marie Sochrová, **Literatura v kostce pro SŠ** (Fragment), s. 5–11 a 14. Literární druhy, žánry, fantastika, drama, formy řeči, grafické prostředky, ukázky veršů a koncová slova v tabulce rýmů.
-- **Školní doplnění** _Úvod do literatury – teorie literatury 1_ (čtyři typy lyriky, literatura faktu, postupný rým se čtyřmi členy) a _Kompoziční vrstva díla – teorie literatury 2_ (členění dramatu).
-- **Doplňující zdroje** Martin Tichý, [Základní pojmy poetiky](https://is.slu.cz/el/fpf/leto2020/UBK12012/um/Zakladni_pojmy_poetiky.pdf), oddíl o lyrice. Nový encyklopedický slovník češtiny, [epistolární styl](https://www.czechency.org/slovnik/EPISTOL%C3%81RN%C3%8D%20STYL). Český rozhlas, [koncertní melodram](https://socr.rozhlas.cz/nejen-o-melodramu-s-dirigentem-jirim-petrdlikem-7626475).
-- **Řeč postav a verš** podle hesel [asonance](https://ssjc.ujc.cas.cz/search.php?heslo=asonance&hsubstr=no), [Formy podání řeči / myšlení](https://www.czechency.org/slovnik/FORMY%20POD%C3%81N%C3%8D%20%C5%98E%C4%8CI%20/%20MY%C5%A0LEN%C3%8D) a výkladu Josefa Hrabáka o [daktylotrocheji](https://is.muni.cz/el/phil/podzim2013/DVBKP03/um/Hrabak__Josef.pdf#page=104). Znění veršů podle vydání na Wikizdrojích, [Máj](https://cs.wikisource.org/wiki/M%C3%A1j_%28M%C3%A1cha%29/1) a [Písně kosmické](https://cs.wikisource.org/wiki/P%C3%ADsn%C4%9B_kosmick%C3%A9/1).
-- **K příkladům v tabulce žánrů** Masarykova univerzita, [Vita Caroli](https://is.muni.cz/el/phil/podzim2019/HIAb06u/Vita_Caroli.pdf#page=2), a katalog díla Leonarda Bernsteina, [West Side Story](https://www.leonardbernstein.com/works/view/9/west-side-story).
-- **Praktické ukázky** z místních rozborů jsou odkazovány přímo u pojmů. Čtyři varianty Petrovy promluvy jsou školní ilustrace vytvořené pro tento web.

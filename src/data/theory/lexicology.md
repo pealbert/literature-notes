@@ -95,9 +95,3 @@ Některé ustálené výpovědi mají podobu celé věty. V tabulce porovnej [p�
 **Kohyponyma** jsou souřadná pojmenování na stejné úrovni pod společným nadřazeným pojmem. Růže a fialka jsou navzájem kohyponyma. Obě jsou druhy květin.
 
 **Zkouška dosazením.** Každá růže je květina, ale ne každá květina je růže. Okvětní lístek je část růže, nikoli její druh. Vztah části a celku je tedy jiný než vztah podřazenosti.
-
-### Zdroje a literatura
-
-- **Školní podklad** _Lexikologie – PL 1_, s. 1. Výběr pojmů, heslo _koruna_, dvojice _adoptovat – adaptovat_ a _stále – furt_.
-- **Doplňující výklad** podle Nového encyklopedického slovníku češtiny. [Lexikologie](https://www.czechency.org/slovnik/LEXIKOLOGIE), [lexém](https://www.czechency.org/slovnik/LEX%C3%89M), [lexikografie](https://www.czechency.org/slovnik/LEXIKOGRAFIE), [somatický frazém](https://www.czechency.org/slovnik/SOMATICK%C3%9D%20FRAZ%C3%89M), [univerbizace](https://www.czechency.org/slovnik/UNIVERBIZACE) a [multiverbizace](https://www.czechency.org/slovnik/MULTIVERBIZACE).
-- **Významové vztahy a příklady** podle hesel [polysémie](https://www.czechency.org/slovnik/POLYS%C3%89MIE), [homonymie](https://www.czechency.org/slovnik/HOMONYMIE), [pranostika](https://www.czechency.org/slovnik/PRANOSTIKA) a [hyponymně-hyperonymní vztah](https://www.czechency.org/slovnik/HYPONYMN%C4%9A-HYPERONYMN%C3%8D%20VZTAH).

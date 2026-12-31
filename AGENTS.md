@@ -7,6 +7,19 @@
 - **Verification.** Keep tests in `tests/`. Reproduce a bug with a failing test before fixing it. Follow the [validation steps](CONTRIBUTING.md#kontrola). For changes to shipped code, compare the initial JS size and gzip size before and after. Investigate growth near the 500 kB warning threshold.
 - **Scope.** Preserve existing edits and leave changes unstaged and uncommitted unless requested.
 
+## Clean code
+
+Apply these guidelines when writing or refactoring code. Adapted from [wojteklu’s summary of Robert C. Martin’s Clean Code](https://gist.github.com/wojteklu/73c6914cc446146b8b533c0988cf8d29).
+
+- **Scope cleanup.** Trace bugs to their cause. Simplify the code you touch in small steps. Preserve visible behavior, URLs, storage keys and flashcard IDs during refactors.
+- **Name concepts.** Use searchable domain terms. Give unexplained thresholds and complex conditions meaningful names. Prefer positive conditions and early returns when they reduce nesting.
+- **Focus functions.** Give each function or component one clear job. Pass only the inputs it needs. Split unrelated operations selected by a boolean flag.
+- **Isolate effects.** Keep filtering, scoring and date calculations pure. Pass in values such as today’s date. Keep storage, timers and asynchronous work at the boundary, with explicit cleanup.
+- **Keep data simple.** Prefer plain records and narrow interfaces. Validate external data once where it enters the app. Keep configuration near its owner.
+- **Organize for reading.** Group related helpers and declare values near their use. Explain surprising constraints in comments. Remove stale comments and commented-out code.
+- **Review changes.** If one rule requires edits in several places, look for a shared implementation. Avoid abstractions built for hypothetical cases.
+- **Test behavior.** Cover one scenario per test. Keep related assertions together. Control time, randomness and stored state so tests run independently and repeatably.
+
 <!--VITE PLUS START-->
 
 ## Using Vite+, the Unified Toolchain for the Web

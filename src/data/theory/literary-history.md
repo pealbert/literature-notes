@@ -118,7 +118,7 @@ V této kapitole označuje **literární moderna** soubor proudů z konce 19. a 
 
 **Znaky a díla.** Různé pohledy, časy a místa se mohou střídat bez souvislého děje. Velimir Chlebnikov vytvářel nová slova a zkoumal zvuk řeči, například v básni _Zakletí smíchem_. Vladimir Majakovskij v poémě _Oblak v kalhotách_ využívá prudké rytmické a obrazové zvraty.
 
-**Francouzská paralela a český překlad.** _Literatura v kostce_ probírá v této souvislosti i Guillauma Apollinaira. V _Pásmu_ ze sbírky _Alkoholy_ (1913) se střídají vzpomínky, ulice měst a různé časové roviny. Francouzský básník nebyl členem ruské skupiny. V roce 1919 vyšlo _Pásmo_ česky jako samostatná kniha v překladu Karla Čapka s linoryty Josefa Čapka. Viz také [kaligram](/theory/literary-theory/typography) a [pásmo](/tables?view=genres&q=pásmo).
+**Francouzská paralela a český překlad.** V _Pásmu_ Guillauma Apollinaira ze sbírky _Alkoholy_ (1913) se střídají vzpomínky, ulice měst a různé časové roviny. Francouzský básník nebyl členem ruské skupiny. V roce 1919 vyšlo _Pásmo_ česky jako samostatná kniha v překladu Karla Čapka s linoryty Josefa Čapka. Viz také [kaligram](/theory/literary-theory/typography) a [pásmo](/tables?view=genres&q=pásmo).
 
 ## expressionism
 
@@ -218,11 +218,3 @@ V této kapitole označuje **literární moderna** soubor proudů z konce 19. a 
 | Vztah k moci        | **Proletářské umění** bylo v českém prostředí dobrovolným hnutím raných 20. let. **Socialistický realismus** se později stal státem prosazovanou metodou.      |
 
 **U maturity** začni konkrétním znakem z ukázky. Propoj ho s dobou a programem směru, potom přidej dalšího autora a dílo. Pokud se u autora střídá více směrů, vysvětli změnu na dvou dílech, například na Seifertových sbírkách _Město v slzách_ a _Na vlnách TSF_.
-
-### Zdroje a literatura
-
-- Marie Sochrová, **Literatura v kostce pro SŠ** (Fragment), s. 79–90 (světová a česká moderna, buřiči, civilismus), s. 91–97 (umělecké tendence, světová a česká poezie), s. 98–102 (čeští básníci), s. 124 a 144 (ruralisté, socialistický realismus a poválečné skupiny).
-- **České souvislosti a doplnění** z Ústavu pro českou literaturu AV ČR. [Od proletářského umění k poetismu](https://edicee.ucl.cas.cz/images/data/antologie/avantgarda/AVA1/1.pdf), [Zvláštní kubismus](https://edicee.ucl.cas.cz/images/data/sborniky/kongres/%C4%8Cesk%C3%A1%20literatura%20v%20intermedi%C3%A1ln%C3%AD%20perspektiv%C4%9B/033_martyna_maria_lemanczyk.pdf), [Literatura socialistického realismu](https://edicee.ucl.cas.cz/data//sborniky/2009/lsr/lsr.pdf).
-- **Doplňující příklady** z České divadelní encyklopedie, [Dada](https://encyklopedie.idu.cz/index.php?Itemid=108&id=1349%3Adada&lang=cs&option=com_content&view=article), a Českého rozhlasu, [Georg Trakl](https://vltava.rozhlas.cz/duverna-sdeleni-georg-trakl-5-casti-5053866) a [Richard Weiner](https://vltava.rozhlas.cz/let-vrany-a-jine-povidky-expresionisty-richarda-weinera-8560144).
-- **K dataci a souvislostem** Český rozhlas, [vitalismus u Fráni Šrámka](https://vltava.rozhlas.cz/frana-sramek-zivot-lyricka-povidka-o-setkani-zivota-a-smrti-9106036), Ústav pro českou literaturu AV ČR, [Pásmo](https://edicee.ucl.cas.cz/data/sborniky/1987/PCML/4.pdf#page=1), a Památník národního písemnictví, [Čapkův překlad z roku 1919](https://arl.pamatniknarodnihopisemnictvi.cz/arl-pnp/cs/detail/?idx=pnp_us_cat%2A026291).
-- **Texty k porovnání** S. K. Neumann, [Chvála rotačky](https://www.ceska-poezie.cz/basen/71800011/text), a Ezra Pound, [In a Station of the Metro](https://www.poetryfoundation.org/poetrymagazine/poems/12675/in-a-station-of-the-metro).

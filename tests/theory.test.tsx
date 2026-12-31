@@ -19,13 +19,19 @@ it("zobrazí rychlé definice a odkazy na všechny kapitoly v přehledu", async 
 	for (const chapter of chapters) expect(html).toContain('href="' + theoryUrl(chapter) + '"');
 });
 
-it("vykreslí kapitoly, odkazy, obsah a prameny teorie", async () => {
+it("vykreslí kapitoly teorie s obsahem a odkazy bez seznamu zdrojů", async () => {
 	for (const chapter of chapters) {
 		const sections = await loadTheory(chapter);
 		const stream = await renderToReadableStream(<Theory chapter={chapter} />);
 		const html = await new Response(stream).text();
 		expect(html).toContain("Obsah kapitoly");
-		expect(html).toContain("<summary>Zdroje a literatura</summary>");
+		expect(html).not.toContain("Zdroje a literatura");
+		expect(html).not.toContain("Literatura v kostce");
+		if (chapter.id === "stylistics") {
+			expect(html).toContain("<summary>Rozbor školní ukázky B</summary>");
+			expect(html).not.toContain('id="analysis-2"');
+			expect(html).not.toContain("PL – FS a slohové postupy");
+		}
 		expect(html).not.toContain("](");
 		expect(html).not.toContain("**");
 		for (const s of sections) {
