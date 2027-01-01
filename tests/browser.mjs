@@ -92,6 +92,8 @@ void test("Dnešní opakování spojí uložená díla s kartičkami a po pauze 
 	assert.ok(await complete.evaluate(timer));
 	await complete.click(".daily-review > button");
 	await complete.wait("document.querySelector('.daily-meta').textContent.includes('0 z 2')");
+	// Saved cards load independently of the daily review.
+	await complete.wait("!!document.querySelector('.saved-cards')");
 	assert.equal(
 		await complete.evaluate("document.querySelectorAll('.saved-cards .flashcard').length"),
 		2,
@@ -681,7 +683,7 @@ void test("Uložené téma se nastaví před načtením aplikace", async (t) => 
 	}
 });
 
-void test("Rozbor ukázky, literatura a kartička patří vybrané knize", async (t) => {
+void test("U maturity nabídne otázku, chyby a odkaz na kartičku vybrané knihy", async (t) => {
 	const page = await browser.page(t, "/books/hamlet/exam-preparation");
 	await page.wait("document.activeElement.id==='exam-preparation'");
 	await page.evaluate("document.querySelector('#exam-preparation ~ details summary').focus()");
@@ -689,10 +691,19 @@ void test("Rozbor ukázky, literatura a kartička patří vybrané knize", async
 	await page.wait("!!document.querySelector('#exam-preparation ~ details[open]')");
 	assert.ok(
 		await page.evaluate(
-			"document.querySelector('#exam-preparation ~ details[open]').innerText.includes('Horacia')",
+			"document.querySelector('#exam-preparation ~ details[open]').innerText.includes('Yorickova lebka')",
 		),
 	);
-	assert.ok(await page.evaluate("!!document.querySelector('article details a[href*=folger]')"));
+	assert.equal(
+		await page.evaluate("document.querySelectorAll('#exam-preparation ~ details').length"),
+		1,
+	);
+	assert.equal(
+		await page.evaluate(
+			"document.querySelector('article').textContent.includes('Zdroje a literatura')",
+		),
+		false,
+	);
 	await page.evaluate("document.querySelector('.reader-practice button').focus()");
 	await enter(page);
 	await page.wait("document.activeElement.matches('.reader-practice button[aria-expanded=true]')");
@@ -740,9 +751,9 @@ void test("Výsledek hledání otevře příslušnou podkapitolu a poznámka zů
 	await page.wait("!!document.querySelector('search input')");
 	await page.evaluate("document.querySelector('search input').focus()");
 	await page.send("Input.insertText", { text: "yorickova lebka" });
-	await page.click('.hit-links a[href="/books/hamlet/exam-preparation?detail=2"]');
+	await page.click('.hit-links a[href="/books/hamlet/exam-preparation?detail=1"]');
 	await page.wait(
-		"document.activeElement?.parentElement?.id==='exam-preparation-2' && document.activeElement.parentElement.open",
+		"document.activeElement?.parentElement?.id==='exam-preparation-1' && document.activeElement.parentElement.open",
 	);
 	await page.evaluate(
 		"document.querySelector('#book-note').closest('details').open=true;document.querySelector('#book-note').focus()",

@@ -92,14 +92,6 @@ Novela patří k Dykovým prózám o rozporu mezi snem a skutečností. Hamelnsk
 
 ## U maturity
 
-**Rozbor ukázky.** V závěru najdi chvíli, kdy se Sepp zastaví. Který dřívější rys rybáře se nyní ukáže jako rozhodující?
-
-### Modelový rozbor ukázky
-
-- **Předtím.** Lidé i krysař už zmizeli. Teprve teď na Seppa dolehne včerejší hudba.
-- **Výňatek.** Vypravěč sleduje konflikt dvou sluchových vjemů. Píšťalu si rybář vybavuje, dítě slyší právě teď. Druhý zvuk vyžaduje změnu jednání.
-- **Potom.** Místo výstupu k propasti začne hledání potravy. Návrat k tělesné potřebě ukončí příběh o nedosažitelném ráji.
-
 ### Časté chyby a omyly
 
 - Dítě, které Agnes čeká, je Kristiánovo.

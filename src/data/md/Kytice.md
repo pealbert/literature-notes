@@ -104,14 +104,6 @@ Sbírka ovlivnila hudbu, divadlo i film. Antonín Dvořák zpracoval _Vodníka_,
 
 ## U maturity
 
-**Rozbor ukázky.** Najdi v _Polednici_ místo, kde se otevřou dveře. Podle čeho poznáš, že se změnilo rozložení sil?
-
-### Modelový rozbor ukázky
-
-- **Před výňatkem.** Matka vaří, dítě křičí a matka přivolává polednici jako hrozbu.
-- **V ukázce.** Vypravěč zpomalí scénu popisem příchozí. V přímé řeči přebírá rozkazovací způsob polednice. Matka přechází k prosbě a dítě sevře. Střídání krátkých hlasů zrychlí tempo.
-- **Potom.** Po odbití poledne přichází otec. Matku probere, dítě je mrtvé. Vypravěč nevysvětluje, jak si nadpřirozenou událost vyložit.
-
 ### Časté chyby a omyly
 
 - Roku 1853 vyšlo dvanáct skladeb. _Lilie_ přibyla roku 1861.

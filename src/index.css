@@ -1412,20 +1412,6 @@
 			}
 		}
 
-		.reader-sources {
-			ul {
-				@apply -mt-2 mb-0 list-none divide-y divide-border pl-0;
-			}
-
-			li {
-				@apply my-0;
-			}
-
-			a {
-				@apply flex items-center justify-between gap-3 py-2.5 text-sm font-medium no-underline hover:underline;
-			}
-		}
-
 		.reader-practice {
 			@apply my-4 flex flex-wrap items-start gap-2 rounded-xl border border-border bg-muted/35 p-4;
 

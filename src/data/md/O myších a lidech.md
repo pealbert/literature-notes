@@ -95,14 +95,6 @@ Novela propojuje nesplněný americký sen s osamělostí sezónních dělníků
 
 ## U maturity
 
-**Rozbor ukázky.** Přečti čekání v ubytovně po Carlsonově odchodu se psem. Která pozdější scéna změní smysl této epizody?
-
-### Modelový rozbor ukázky
-
-- **Předtím.** Carlson prosadil odstranění starého psa a Candy ustoupil.
-- **Výňatek.** Vypravěč sleduje pohledy, pohyby a mlčení. Výstřel zazní mimo dohled. Candyho gesto po něm sdělí víc než slovní vysvětlení.
-- **Potom.** Candy vysloví lítost. U řeky už George rozhodnutí nepřenechá cizímu muži.
-
 ### Časté chyby a omyly
 
 - George a Lennie nejsou příbuzní, i když George zaměstnavateli tvrdí opak.

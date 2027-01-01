@@ -16,13 +16,18 @@ import type {
 	StudyCard,
 } from "@/types";
 
+// Parenthetical aliases appear on the card but never in its saved ID.
+function primaryTerm(name: string) {
+	return name.split(" (")[0];
+}
+
 function definitionCard(
 	name: string,
 	description: string,
 	example: string,
 	definitionGroup: NonNullable<StudyCard["definitionGroup"]>,
 ): Flashcard {
-	const term = name.split(" (")[0];
+	const term = primaryTerm(name);
 
 	return {
 		id: "definitions/" + slug(term),
@@ -47,7 +52,7 @@ export function topicCards(pool: readonly Book[], topic: SingleTopic): Flashcard
 
 	if (topic === "genres") {
 		return genres.map((genre) => ({
-			id: "genres/" + slug(genre.name.split(" (")[0]),
+			id: "genres/" + slug(primaryTerm(genre.name)),
 			prompt: "Který žánr nebo útvar nejlépe odpovídá popisu?",
 			detail: genre.clue,
 			correct: genre.name,
@@ -82,7 +87,7 @@ export function topicCards(pool: readonly Book[], topic: SingleTopic): Flashcard
 	return devices
 		.filter((device) => (device.group === "trope") === tropes)
 		.map((device) => ({
-			id: topic + "/" + slug(device.name.split(" (")[0]),
+			id: topic + "/" + slug(primaryTerm(device.name)),
 			prompt: tropes ? "Který tropus poznáš v ukázce?" : "Kterou figuru poznáš v ukázce?",
 			detail: device.example,
 			correct: device.name,
@@ -106,21 +111,41 @@ export function flashcards(pool: readonly Book[], topic: PracticeTopic): Flashca
 	return shuffle(selected.flatMap((id) => topicCards(pool, id)));
 }
 
-export function savedFlashcards(ids: ReadonlySet<string>): Flashcard[] {
-	const cards = singleTopics.flatMap((topic) => topicCards(books, topic));
-	const byId = new Map(cards.map((card) => [card.id, card]));
+let cardIndex: Map<string, Flashcard> | undefined;
 
-	return [...ids].reverse().flatMap((id) => byId.get(id) ?? []);
+export function cardsInSelectionOrder(ids: ReadonlySet<string>): Flashcard[] {
+	if (!ids.size) return [];
+	if (!cardIndex) {
+		const cards = singleTopics.flatMap((topic) => topicCards(books, topic));
+		cardIndex = new Map(cards.map((card) => [card.id, card]));
+	}
+
+	const result: Flashcard[] = [];
+	for (const id of ids) {
+		const card = cardIndex.get(id);
+		if (!card) continue;
+		// Callers can edit a returned card without changing future selections.
+		result.push(card.theory ? { ...card, theory: { ...card.theory } } : { ...card });
+	}
+	return result;
+}
+
+export function savedFlashcards(ids: ReadonlySet<string>): Flashcard[] {
+	return cardsInSelectionOrder(ids).reverse();
+}
+
+function shuffledOptions(correct: string, alternatives: readonly string[]) {
+	return shuffle([correct, ...shuffle(alternatives).slice(0, 3)]);
 }
 
 function theoryTerm(card: StudyCard) {
-	return card.definitionGroup ? card.detail : card.correct.split(" (")[0];
+	return card.definitionGroup ? card.detail : primaryTerm(card.correct);
 }
 
 function theoryOptions(card: StudyCard, cards: readonly StudyCard[]) {
 	if (card.theory) {
 		const alternatives = card.theory.choices.filter((choice) => choice !== card.correct);
-		return shuffle([card.correct, ...shuffle(alternatives).slice(0, 3)]);
+		return shuffledOptions(card.correct, alternatives);
 	}
 	const term = theoryTerm(card);
 	const excluded = new Set(overlappingTerms.filter((group) => group.includes(term)).flat());
@@ -133,7 +158,7 @@ function theoryOptions(card: StudyCard, cards: readonly StudyCard[]) {
 		)
 		.map((other) => other.correct);
 
-	return shuffle([card.correct, ...shuffle(alternatives).slice(0, 3)]);
+	return shuffledOptions(card.correct, alternatives);
 }
 
 function topicQuestions(pool: readonly Book[], topic: SingleTopic, count?: number): QuizQuestion[] {
@@ -153,15 +178,15 @@ function topicQuestions(pool: readonly Book[], topic: SingleTopic, count?: numbe
 	return shuffle(pool)
 		.slice(0, count)
 		.map((book, i) => {
-			const format = order[i % order.length],
-				correct = format.answer(book);
+			const format = order[i % order.length];
+			const correct = format.answer(book);
 			const other = [...new Set(books.map(format.answer))].filter((v) => v !== correct);
 
 			return {
 				prompt: format.prompt(book),
 				detail: format.detail?.(book) ?? "",
 				correct,
-				options: shuffle([correct, ...shuffle(other).slice(0, 3)]),
+				options: shuffledOptions(correct, other),
 			};
 		});
 }

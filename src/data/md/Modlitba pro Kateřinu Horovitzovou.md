@@ -90,14 +90,6 @@ Kniha zkoumá, jak lze zneužít rozumnou lidskou naději. Vinu za podvod nesou 
 
 ## U maturity
 
-**Rozbor ukázky.** Najdi poslední pokyny před vstupem do svlékárny. Co slibují slova a co naznačuje prostor?
-
-### Modelový rozbor ukázky
-
-- **Předtím.** Po zdánlivé cestě za výměnou se skupina vrátila do tábora.
-- **Výňatek.** Úředně zdvořilé ujištění má stejnou funkci jako rozkaz. Vězni mají uposlechnout bez odporu. Čtenář už z předchozích nesplněných slibů tuší podvod.
-- **Potom.** Kateřina se zmocní zbraně. Závěrečný zpěv rabína dá její smrti osobní význam, který služební hlášení potlačilo.
-
 ### Časté chyby a omyly
 
 - Cesta do Hamburku není úspěšná výměna zajatců.

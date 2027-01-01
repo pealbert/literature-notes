@@ -97,14 +97,6 @@ Hamletův spor mezi jednáním a pochybností získává v inscenacích různé 
 
 ## U maturity
 
-**Rozbor ukázky.** Vyhledej ve III. dějství přerušené představení. Kdo je v této chvíli divákem a kdo koho zkouší?
-
-### Modelový rozbor ukázky
-
-- **Před výňatkem.** Duch označil vraha, princ však připouští možnost klamu. Požádá Horacia, aby sledoval Claudia.
-- **V ukázce.** Herci sehrají otravu. Hamlet komentuje dění, král žádá světlo a odchází. Krátká rozkazovací replika ukončí představení. Král se svou reakcí sám stane předmětem pozorování.
-- **Potom.** Hamlet probere výsledek s Horaciem. V následující scéně se divák dozví o Claudiově vině víc než princ.
-
 ### Časté chyby a omyly
 
 - Monolog o bytí zazní ve III. dějství. Yorickova lebka se objeví až v pátém dějství.

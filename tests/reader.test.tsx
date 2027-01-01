@@ -9,7 +9,7 @@ import { matchRoute } from "@/lib/routes";
 
 afterEach(() => vi.unstubAllGlobals());
 
-it("vykreslí úplné rozbory s funkčními odkazy, otázkami a prameny", async () => {
+it("vykreslí úplné rozbory s funkčními odkazy, otázkami a častými chybami", async () => {
 	vi.stubGlobal("localStorage", {
 		getItem: (key: string) => (key === "cetba.note.hamlet" ? "Moje poznámka k Hamletovi" : null),
 	});
@@ -49,15 +49,18 @@ it("vykreslí úplné rozbory s funkčními odkazy, otázkami a prameny", async 
 			"Vývoj a vztahy",
 			"Jazykové prostředky a jejich funkce",
 			"K vlastnímu hodnocení",
-			"Modelový rozbor ukázky",
+			"Otázka k procvičení",
 			"Časté chyby a omyly",
-			"Zdroje a literatura",
 			"Ukázat odpověď",
 		])
 			expect(html, book.title).toContain(heading);
 		expect(html).toMatch(/Podrobný děj|Podrobněji k jednotlivým textům/);
 		expect(html).toContain("/practice/flashcards?book=" + book.id);
-		expect(html).toMatch(/<summary>Zdroje a literatura<\/summary><ul><li><a href="https:\/\//);
+		const exam = sections.find((section) => section.id === "exam-preparation")!;
+		expect(exam.text, book.title).toMatch(/^### Časté chyby a omyly\n\n- /);
+		expect(exam.text.match(/^### /gm)).toHaveLength(1);
+		expect(html).not.toContain("Zdroje a literatura");
+		expect(html.indexOf("Otázka k procvičení")).toBeLessThan(html.indexOf("Časté chyby a omyly"));
 		for (const match of html.matchAll(/href="(\/books\/[^"]+)"/g))
 			expect(matchRoute(match[1]), match[1]).not.toBeNull();
 		expect(html).not.toContain("studijní PDF");

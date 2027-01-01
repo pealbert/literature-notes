@@ -4,7 +4,8 @@ import { devices } from "@/constants/devices";
 import { tableViews } from "@/constants/tables";
 import { chapters } from "@/constants/theory";
 import { biographies } from "@/lib/biographies";
-import { authors } from "@/lib/books";
+import { authors, normalizeSearchPhrase } from "@/lib/books";
+import { filterCatalogue, searchCatalogue } from "@/lib/catalogue";
 import { searchDevices } from "@/lib/devices";
 import { searchGenres } from "@/lib/genres";
 import { matchRoute } from "@/lib/routes";
@@ -66,4 +67,14 @@ describe("hledání na webu", () => {
 			}
 		}
 	});
+});
+
+it("v uložených dílech zachová odkaz na nalezenou podkapitolu i při hledání bez diakritiky", async () => {
+	const entries = await searchCatalogue();
+	const term = normalizeSearchPhrase("  YORICKOVA   LEBKA  ");
+	const hits = filterCatalogue(entries, term, "Vše", ["hamlet"]);
+	expect(hits.flatMap((hit) => hit.sections.map((section) => section.href))).toContain(
+		"/books/hamlet/exam-preparation?detail=1",
+	);
+	expect(filterCatalogue(entries, term, "Vše", [])).toEqual([]);
 });

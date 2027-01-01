@@ -92,14 +92,6 @@ Román spojuje státní cenzuru s dobrovolným ústupem od obtížných otázek.
 
 ## U maturity
 
-**Rozbor ukázky.** Najdi cestu za Faberem v druhé části. Které dva texty v metru soupeří o pozornost?
-
-### Modelový rozbor ukázky
-
-- **Předtím.** Montag doma otevřel ukryté knihy. Potřebuje někoho, kdo mu pomůže se čtením.
-- **Výňatek.** Biblický obraz polních lilií ruší opakovaná reklama na zubní přípravek. Střídání útržků napodobí selhávající soustředění. Odtud význam názvu části.
-- **Potom.** Faber vysvětlí, proč samotné vlastnictví knih nestačí.
-
 ### Časté chyby a omyly
 
 - Hasiči v tomto světě zapalují knihy.

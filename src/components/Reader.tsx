@@ -1,4 +1,4 @@
-import { ArrowUpRight, Bookmark, ChevronDown, Layers } from "lucide-react";
+import { Bookmark, ChevronDown, Layers } from "lucide-react";
 import { Fragment, use } from "react";
 
 import { BookNote } from "@/components/BookNote";
@@ -11,17 +11,35 @@ import { answers } from "@/constants/answers";
 import { buttonVariants } from "@/constants/button";
 import { overviews } from "@/constants/reader";
 import { bookUrl, loadSections } from "@/lib/books";
-import type { BookSource, ReaderProps } from "@/types";
+import type { ReaderProps } from "@/types";
 
-const references = import.meta.glob<BookSource[]>(
-	["@/data/json/*.json", "!@/data/json/index.json"],
-	{ eager: true, query: "?references", import: "default" },
-);
+function PracticeQuestion({ book }: Pick<ReaderProps, "book">) {
+	return (
+		<Collapsible className="reader-practice">
+			<h3>Otázka k procvičení</h3>
+			<p>{inline(book.oralExam.question)}</p>
+			<CollapsibleTrigger className={buttonVariants({ size: "lg" })}>
+				<span className="grid">
+					<span>Ukázat odpověď</span>
+					<span>Skrýt odpověď</span>
+				</span>
+				<ChevronDown aria-hidden="true" />
+			</CollapsibleTrigger>
+			<a
+				className={buttonVariants({ variant: "outline", size: "lg" })}
+				href={"/practice/flashcards?book=" + book.id}
+			>
+				<Layers aria-hidden="true" /> Procvičit na kartičce
+			</a>
+			<CollapsibleContent keepMounted>{inline(answers[book.id])}</CollapsibleContent>
+		</Collapsible>
+	);
+}
+
 export function Reader({ book, section, detail, marked, toggle }: ReaderProps) {
 	const sections = use(loadSections(book));
-	const sources = Object.entries(references).find(([path]) =>
-		path.endsWith("/" + book.id + ".json"),
-	)?.[1];
+	// Older search links used the second disclosure for common mistakes.
+	const openDetail = section === "exam-preparation" && detail === 2 ? 1 : detail;
 	const overview = overviews[book.id];
 	return (
 		<ReadingLayout
@@ -29,7 +47,7 @@ export function Reader({ book, section, detail, marked, toggle }: ReaderProps) {
 			basePath={bookUrl(book)}
 			sections={sections}
 			section={section}
-			detail={detail}
+			detail={openDetail}
 			intro={
 				<>
 					<header className="reader-title">
@@ -90,50 +108,9 @@ export function Reader({ book, section, detail, marked, toggle }: ReaderProps) {
 						<BookVideos key={book.id} book={book} />
 					) : (
 						<>
+							{s.id === "exam-preparation" && <PracticeQuestion book={book} />}
 							<Body text={s.text} sectionId={s.id} />
 							{s.id === "publication" && <BookNote key={book.id} book={book} />}
-							{s.id === "exam-preparation" && (
-								<>
-									<Collapsible className="reader-practice">
-										<h3>Otázka k procvičení</h3>
-										<p>{inline(book.oralExam.question)}</p>
-										<CollapsibleTrigger className={buttonVariants({ size: "lg" })}>
-											<span className="grid">
-												<span>Ukázat odpověď</span>
-												<span>Skrýt odpověď</span>
-											</span>
-											<ChevronDown aria-hidden="true" />
-										</CollapsibleTrigger>
-										<a
-											className={buttonVariants({ variant: "outline", size: "lg" })}
-											href={"/practice/flashcards?book=" + book.id}
-										>
-											<Layers aria-hidden="true" /> Procvičit na kartičce
-										</a>
-										<CollapsibleContent keepMounted>{inline(answers[book.id])}</CollapsibleContent>
-									</Collapsible>
-									{sources?.length ? (
-										<details className="reader-sources">
-											<summary>Zdroje a literatura</summary>
-											<ul>
-												{sources.map(({ href, label }) => (
-													<li key={href}>
-														<a
-															href={href}
-															target="_blank"
-															rel="noreferrer"
-															aria-description="Otevře se na nové kartě."
-														>
-															{label}
-															<ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
-														</a>
-													</li>
-												))}
-											</ul>
-										</details>
-									) : null}
-								</>
-							)}
 						</>
 					)}
 				</Fragment>

@@ -1,11 +1,16 @@
 import { sectionSlugs } from "@/constants/routes";
 import { storageKeys } from "@/constants/storage";
 import catalogue from "@/data/json/index.json";
-import { readPref } from "@/lib/storage";
+import { splitSections } from "@/lib/sections";
+import { readIdList } from "@/lib/storage";
 import type { Book, BookRecord, BookSection } from "@/types";
 
 export function fold(value: string) {
 	return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+}
+
+export function normalizeSearchPhrase(query: string) {
+	return fold(query.trim()).replace(/\s+/g, " ");
 }
 
 export function slug(value: string) {
@@ -48,17 +53,11 @@ export function loadSections(book: Book) {
 	if (!reading) {
 		const load = byTitle.get(slug(book.title))!;
 		reading = load().then((md) => {
-			const sections = md
-				.replace(/\r/g, "")
-				.split(/^## /m)
-				.slice(1)
-				.map((part) => {
-					const cut = part.indexOf("\n");
-					const title = part.slice(0, cut).trim();
-					const id = sectionSlugs.get(slug(title));
-					if (!id) throw new Error("Neznámá kapitola: " + title);
-					return { id, title, text: part.slice(cut).trim() };
-				});
+			const sections = splitSections(md).map(({ heading: title, text }) => {
+				const id = sectionSlugs.get(slug(title));
+				if (!id) throw new Error("Neznámá kapitola: " + title);
+				return { id, title, text };
+			});
 			sections.push({ title: "Videa", id: "videos", text: "" });
 			if (
 				sections.length !== book.sections.length ||
@@ -79,12 +78,6 @@ export const authors = Array.from(new Set(books.map((b) => b.author)));
 export const bookUrl = (b: Book, section = "") => "/books/" + b.id + (section ? "/" + section : "");
 
 export function readMarks(): Set<string> {
-	try {
-		const rows: unknown = JSON.parse(readPref(storageKeys.marks) ?? "[]");
-		return new Set(
-			Array.isArray(rows) ? books.filter((b) => rows.includes(b.id)).map((b) => b.id) : [],
-		);
-	} catch {
-		return new Set();
-	}
+	const ids = readIdList(storageKeys.marks);
+	return new Set(books.filter((book) => ids.includes(book.id)).map((book) => book.id));
 }

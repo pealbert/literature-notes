@@ -94,14 +94,6 @@ Bělinskij přirovnal šíři společenského obrazu k encyklopedii ruského ži
 
 ## U maturity
 
-**Rozbor ukázky.** V sedmé kapitole najdi Taťánu u Oněginových knih. Jak může být nepřítomný hrdina ve scéně stále přítomen?
-
-### Modelový rozbor ukázky
-
-- **Předtím.** Lenskij zemřel a Oněgin odjel.
-- **Výňatek.** Záložky a poznámky na okrajích zprostředkují čtenářovy reakce. Otázky nad četbou ukazují, jak Taťána reviduje původní obraz milovaného muže.
-- **Potom.** Po cestě do Moskvy ji znovu potkáme v petrohradské společnosti. Tentokrát ji nedokáže přečíst Oněgin.
-
 ### Časté chyby a omyly
 
 - Oněgin je známý vypravěče, sám nevypráví celý román.

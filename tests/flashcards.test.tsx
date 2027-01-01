@@ -109,3 +109,11 @@ describe("uložené kartičky", () => {
 		expect(practice).not.toContain("Bajka");
 	});
 });
+
+it("změna vrácené kartičky neovlivní další načtení uložené sady", () => {
+	const ids = new Set(["books/hamlet", "figures/anafora"]);
+	const [card] = savedFlashcards(ids);
+	const original = card.correct;
+	card.correct = "Změněná odpověď";
+	expect(savedFlashcards(ids)[0].correct).toBe(original);
+});

@@ -2,7 +2,7 @@ import { dailyLimit } from "@/constants/daily-review";
 import { singleTopics } from "@/constants/practice";
 import { questionFormats } from "@/constants/quiz";
 import { books } from "@/lib/books";
-import { savedFlashcards, topicCards } from "@/lib/quiz";
+import { cardsInSelectionOrder, topicCards } from "@/lib/quiz";
 import type { Flashcard, ReviewSet } from "@/types";
 
 // A plot summary can give away the title (for example Hamlet).
@@ -74,7 +74,7 @@ export function dailyReview(
 	day: number,
 ): ReviewSet {
 	const ids = new Set([...starred, ...marks.toSorted().map((id) => "books/" + id)]);
-	const saved = ids.size ? savedFlashcards(ids).reverse() : [];
+	const saved = cardsInSelectionOrder(ids);
 	const sample = !saved.length;
 	const pool = sample
 		? sampleCards(day)

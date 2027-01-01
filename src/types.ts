@@ -39,10 +39,6 @@ export interface BookRecord {
 	oralExam: OralExam;
 }
 
-export interface BookSource {
-	label: string;
-	href: string;
-}
 export interface BookSection {
 	id: string;
 	title: string;
@@ -68,6 +64,12 @@ export interface TableEntry {
 	detailLabel: string;
 	detail: React.ReactNode;
 	cells: Record<string, React.ReactNode>;
+}
+
+export interface TableGridProps {
+	view: TableView;
+	rows: readonly TableEntry[];
+	captionId: string;
 }
 
 export interface TableCardProps {

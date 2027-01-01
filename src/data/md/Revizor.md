@@ -94,14 +94,6 @@ Petrohradská premiéra roku 1836 vyvolala spor o obraz státní správy. Souhra
 
 ## U maturity
 
-**Rozbor ukázky.** Vyhledej poslední scénickou poznámku. Co se o jednotlivých postavách dozvíme beze slov?
-
-### Modelový rozbor ukázky
-
-- **Předtím.** Po přečtení dopisu se postavy překřikují a obviňují.
-- **Zlom.** Jedna věcná replika četníka přeruší spor. Didaskálie určují rozmístění a gesta. Správce strne uprostřed, někteří se obrátí k publiku.
-- **Konec.** Výdrž v nehybnosti nutí diváky pozorovat každého zvlášť. Samotnou kontrolu už hra neukáže.
-
 ### Časté chyby a omyly
 
 - Chlestakov nepřijíždí s plánem vydávat se za revizora.

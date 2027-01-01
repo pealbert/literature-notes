@@ -14,12 +14,14 @@ import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { actions, coverStyles } from "@/constants/library";
-import { books, authors, bookUrl, fold } from "@/lib/books";
-import { catalogue, searchCatalogue } from "@/lib/catalogue";
+import { books, authors, bookUrl, normalizeSearchPhrase } from "@/lib/books";
+import { catalogue, filterCatalogue, searchCatalogue } from "@/lib/catalogue";
 import type { CoverProps, LibraryProps } from "@/types";
 
 const SavedFlashcards = lazy(() => import("@/components/SavedFlashcards"));
 const DailyReview = lazy(() => import("@/components/DailyReview"));
+
+const literaryTypes = ["Vše", ...new Set(books.map((book) => book.classification.literaryType))];
 
 function Cover({ b }: CoverProps) {
 	const { Icon, color } = coverStyles[books.indexOf(b) % coverStyles.length];
@@ -74,12 +76,8 @@ export function Library({ marks, toggle, saved, stars }: LibraryProps) {
 	const removedIndex = useRef<number | null>(null);
 	const [fullIndex, setFullIndex] = useState<Awaited<ReturnType<typeof searchCatalogue>>>();
 	const [failed, setFailed] = useState(false);
-	function prepareSearch() {
-		if (fullIndex) return;
-		void searchCatalogue().then(setFullIndex, () => setFailed(true));
-	}
-	const [query, search] = useState(""),
-		[kind, setKind] = useState("Vše");
+	const [query, setQuery] = useState("");
+	const [kind, setKind] = useState("Vše");
 
 	useLayoutEffect(() => {
 		const index = removedIndex.current;
@@ -94,35 +92,18 @@ export function Library({ marks, toggle, saved, stars }: LibraryProps) {
 		next?.focus();
 	}, [marks]);
 
+	function prepareSearch() {
+		if (fullIndex) return;
+		void searchCatalogue().then(setFullIndex, () => setFailed(true));
+	}
+
 	function clearSearch() {
-		search("");
+		setQuery("");
 		searchInput.current?.focus();
 	}
 
-	const needle = fold(query.trim()).replace(/\s+/g, " ");
-	const genres = ["Vše", ...new Set(books.map((b) => b.classification.literaryType))];
-
-	const matches = (fullIndex ?? catalogue)
-		.filter(
-			({ book: b }) =>
-				(!saved || marks.includes(b.id)) &&
-				(kind === "Vše" || b.classification.literaryType === kind),
-		)
-		.flatMap(({ book: b, info, sections: entries }) => {
-			const sections = needle
-				? entries.flatMap((s) => {
-						const part = s.parts.findIndex((text) => text.includes(needle));
-						return part < 0
-							? []
-							: [{ ...s, href: bookUrl(b, s.id) + (part ? "?detail=" + part : "") }];
-					})
-				: [];
-			if (needle && !info.includes(needle) && !sections.length) return [];
-
-			sections.sort((a, c) => Number(c.id === "characters") - Number(a.id === "characters"));
-
-			return [{ b, sections }];
-		});
+	const needle = normalizeSearchPhrase(query);
+	const matches = filterCatalogue(fullIndex ?? catalogue, needle, kind, saved ? marks : undefined);
 
 	return (
 		<>
@@ -192,7 +173,7 @@ export function Library({ marks, toggle, saved, stars }: LibraryProps) {
 							onFocus={prepareSearch}
 							onChange={(e) => {
 								prepareSearch();
-								search(e.target.value);
+								setQuery(e.target.value);
 							}}
 						/>
 						{query && (
@@ -209,54 +190,61 @@ export function Library({ marks, toggle, saved, stars }: LibraryProps) {
 						if (next) setKind(next);
 					}}
 				>
-					{genres.map((g) => (
-						<ToggleGroupItem key={g} value={g}>
-							{g === "Vše" ? "Všechna díla" : g}
+					{literaryTypes.map((type) => (
+						<ToggleGroupItem key={type} value={type}>
+							{type === "Vše" ? "Všechna díla" : type}
 						</ToggleGroupItem>
 					))}
 				</ToggleGroup>
 				<div className="book-grid">
-					{matches.map(({ b, sections }, index) => (
-						<article className="book-card" key={b.id}>
-							<a href={bookUrl(b)} className="book-link">
-								<Cover b={b} />
-								<div>
-									<small>{b.classification.literaryType}</small>
-									<h3>{b.title}</h3>
-									<span>{b.author}</span>
-								</div>
-							</a>
-							<Tooltip>
-								<TooltipTrigger
-									render={
-										<Toggle
-											pressed={marks.includes(b.id)}
-											onPressedChange={() => {
-												if (saved) removedIndex.current = index;
-												toggle(b.id);
-											}}
-										/>
-									}
-									aria-label={"K zopakování: " + b.title}
-									className="bookmark"
-								>
-									<Bookmark size={17} fill={marks.includes(b.id) ? "currentColor" : "none"} />
-								</TooltipTrigger>
-								<TooltipContent>
-									{marks.includes(b.id) ? "Odebrat z opakování" : "Přidat k zopakování"}
-								</TooltipContent>
-							</Tooltip>
-							{sections.length > 0 && (
-								<div className="hit-links">
-									{sections.map((s) => (
-										<a key={s.id} href={s.href} aria-label={`${s.title} – ${b.title}`}>
-											{s.title} ↗
-										</a>
-									))}
-								</div>
-							)}
-						</article>
-					))}
+					{matches.map(({ book, sections }, index) => {
+						const marked = marks.includes(book.id);
+						return (
+							<article className="book-card" key={book.id}>
+								<a href={bookUrl(book)} className="book-link">
+									<Cover b={book} />
+									<div>
+										<small>{book.classification.literaryType}</small>
+										<h3>{book.title}</h3>
+										<span>{book.author}</span>
+									</div>
+								</a>
+								<Tooltip>
+									<TooltipTrigger
+										render={
+											<Toggle
+												pressed={marked}
+												onPressedChange={() => {
+													if (saved) removedIndex.current = index;
+													toggle(book.id);
+												}}
+											/>
+										}
+										aria-label={"K zopakování: " + book.title}
+										className="bookmark"
+									>
+										<Bookmark size={17} fill={marked ? "currentColor" : "none"} />
+									</TooltipTrigger>
+									<TooltipContent>
+										{marked ? "Odebrat z opakování" : "Přidat k zopakování"}
+									</TooltipContent>
+								</Tooltip>
+								{sections.length > 0 && (
+									<div className="hit-links">
+										{sections.map((section) => (
+											<a
+												key={section.id}
+												href={section.href}
+												aria-label={`${section.title} – ${book.title}`}
+											>
+												{section.title} ↗
+											</a>
+										))}
+									</div>
+								)}
+							</article>
+						);
+					})}
 				</div>
 				{!matches.length && (!needle || fullIndex || failed) && (
 					<Empty>

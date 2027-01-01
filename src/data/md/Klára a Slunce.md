@@ -94,14 +94,6 @@ Román přenáší otázku identity do vztahu mezi dítětem, matkou a pečujíc
 
 ## U maturity
 
-**Rozbor ukázky.** Najdi okamžik, kdy do Josiina pokoje pronikne světlo. Odděl pozorované dění od vysvětlení vypravěčky.
-
-### Modelový rozbor ukázky
-
-- **Předtím.** Klára ve stodole opakovaně žádala o pomoc.
-- **Výňatek.** Světlo dopadne na nemocnou a Josie reaguje. Klára vidí odpověď na svou prosbu. Ich-forma nedává nezávislé lékařské potvrzení příčiny.
-- **Potom.** Josie dospěje. Klára se k událostem vrací na odkladišti a přehodnotí vlastní schopnost dívku zastoupit.
-
 ### Časté chyby a omyly
 
 - Vypravěčkou je Klára. Josie známe zprostředkovaně.

@@ -1,3 +1,5 @@
+import { fold } from "@/lib/books";
+import { splitSections } from "@/lib/sections";
 import type { BookSection, TheoryChapter } from "@/types";
 
 const texts = import.meta.glob<string>("@/data/theory/*.md", { query: "?raw", import: "default" });
@@ -7,15 +9,11 @@ export function loadTheory(chapter: TheoryChapter) {
 	let pending = cache.get(chapter.id);
 	if (!pending) {
 		pending = texts["/src/data/theory/" + chapter.id + ".md"]().then((raw) => {
-			const sections = raw
-				.replace(/\r/g, "")
-				.split(/^## /m)
-				.slice(1)
-				.map((part) => {
-					const cut = part.indexOf("\n");
-					const id = part.slice(0, cut).trim();
-					return { id, title: chapter.sections[id], text: part.slice(cut).trim() };
-				});
+			const sections = splitSections(raw).map(({ heading: id, text }) => ({
+				id,
+				title: chapter.sections[id],
+				text,
+			}));
 			const ids = Object.keys(chapter.sections);
 			if (sections.length !== ids.length || sections.some((s, i) => s.id !== ids[i] || !s.text))
 				throw Error("Neúplná kapitola " + chapter.title);
@@ -141,3 +139,12 @@ export const theoryKeywords: Record<string, string[]> = {
 	poetism: ["Devětsil"],
 	surrealism: ["český surrealismus"],
 };
+
+export function matchingSections(chapter: TheoryChapter, needle: string) {
+	const wholeChapter = fold(chapter.title).includes(needle);
+	return Object.entries(chapter.sections).flatMap(([id, title]) => {
+		if (wholeChapter || fold(title).includes(needle)) return [{ id, title, alias: "" }];
+		const alias = theoryKeywords[id]?.find((term) => fold(term).includes(needle));
+		return alias ? [{ id, title, alias }] : [];
+	});
+}

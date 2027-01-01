@@ -21,12 +21,13 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { deviceFilters, deviceGroups } from "@/constants/devices";
 import { genreFilters } from "@/constants/genres";
 import { storageKeys } from "@/constants/storage";
-import { authorPronunciations, genreLinks, tableSearch, tableViews } from "@/constants/tables";
+import { genreLinks, tableSearch, tableViews } from "@/constants/tables";
 import { biographies } from "@/lib/biographies";
-import { authors, books, booksByTitle, bookUrl, fold } from "@/lib/books";
+import { books, bookUrl } from "@/lib/books";
 import { searchDevices } from "@/lib/devices";
 import { searchGenres } from "@/lib/genres";
 import { readPref, savePref } from "@/lib/storage";
+import { matchingAuthors, matchingBooks, tableCountLabel } from "@/lib/tables";
 import type {
 	Genre,
 	LiteraryDevice,
@@ -34,10 +35,15 @@ import type {
 	TableCells,
 	TableEntry,
 	TableFilters,
+	TableGridProps,
 	TableLayout,
 	TableView,
 	TablesProps,
 } from "@/types";
+
+function tableRowKey(view: TableView, row: TableEntry) {
+	return view.id + "/" + (row.href ?? row.name);
+}
 
 export function Tables({ search, mobile }: TablesProps) {
 	const searchId = useId();
@@ -65,20 +71,18 @@ export function Tables({ search, mobile }: TablesProps) {
 	});
 	const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set());
 	const rows = tableRows(view, queries[searchKey], filters);
-	const columns = Object.entries(view.columns);
-	const rowKey = (row: TableEntry) => view.id + "/" + (row.href ?? row.name);
-	const allOpen = rows.every((row) => expanded.has(rowKey(row)));
+
+	const allOpen = rows.every((row) => expanded.has(tableRowKey(view, row)));
 	const ExpandIcon = allOpen ? ChevronsDownUp : ChevronsUpDown;
-	const countLabel =
-		view.countLabels[rows.length === 1 ? 0 : rows.length >= 2 && rows.length <= 4 ? 1 : 2];
+	const countLabel = tableCountLabel(view, rows.length);
 
 	function setRowsOpen(items: TableEntry[], open: boolean) {
 		setExpanded((current) => {
 			const next = new Set(current);
 
 			for (const item of items) {
-				if (open) next.add(rowKey(item));
-				else next.delete(rowKey(item));
+				if (open) next.add(tableRowKey(view, item));
+				else next.delete(tableRowKey(view, item));
 			}
 
 			return next;
@@ -180,45 +184,15 @@ export function Tables({ search, mobile }: TablesProps) {
 				<ul id={listId} className="table-list" aria-label={view.caption}>
 					{rows.map((entry) => (
 						<TableCard
-							key={rowKey(entry)}
+							key={tableRowKey(view, entry)}
 							entry={entry}
-							open={expanded.has(rowKey(entry))}
+							open={expanded.has(tableRowKey(view, entry))}
 							onOpenChange={(open) => setRowsOpen([entry], open)}
 						/>
 					))}
 				</ul>
 			) : (
-				<Table
-					containerClassName="data-table"
-					aria-labelledby={captionId}
-					className={view.id === "devices" || view.id === "books" ? "min-w-220" : undefined}
-				>
-					<TableCaption id={captionId} className="sr-only">
-						{view.caption}
-					</TableCaption>
-					<TableHeader className={view.id === "genres" ? "genre-head" : undefined}>
-						<TableRow>
-							<TableHead scope="col" aria-sort="ascending">
-								{view.rowHeading}
-							</TableHead>
-							{columns.map(([field, heading]) => (
-								<TableHead key={field} scope="col">
-									{heading}
-								</TableHead>
-							))}
-						</TableRow>
-					</TableHeader>
-					<TableBody>
-						{rows.map((entry) => (
-							<TableRow key={rowKey(entry)}>
-								<TableHead scope="row">{entryTitle(entry)}</TableHead>
-								{columns.map(([field]) => (
-									<TableCell key={field}>{entry.cells[field]}</TableCell>
-								))}
-							</TableRow>
-						))}
-					</TableBody>
-				</Table>
+				<TableGrid view={view} rows={rows} captionId={captionId} />
 			)}
 		</>
 	);
@@ -253,6 +227,43 @@ export function Tables({ search, mobile }: TablesProps) {
 	);
 }
 
+function TableGrid({ view, rows, captionId }: TableGridProps) {
+	const columns = Object.entries(view.columns);
+	return (
+		<Table
+			containerClassName="data-table"
+			aria-labelledby={captionId}
+			className={view.id === "devices" || view.id === "books" ? "min-w-220" : undefined}
+		>
+			<TableCaption id={captionId} className="sr-only">
+				{view.caption}
+			</TableCaption>
+			<TableHeader className={view.id === "genres" ? "genre-head" : undefined}>
+				<TableRow>
+					<TableHead scope="col" aria-sort="ascending">
+						{view.rowHeading}
+					</TableHead>
+					{columns.map(([field, heading]) => (
+						<TableHead key={field} scope="col">
+							{heading}
+						</TableHead>
+					))}
+				</TableRow>
+			</TableHeader>
+			<TableBody>
+				{rows.map((entry) => (
+					<TableRow key={tableRowKey(view, entry)}>
+						<TableHead scope="row">{entryTitle(entry)}</TableHead>
+						{columns.map(([field]) => (
+							<TableCell key={field}>{entry.cells[field]}</TableCell>
+						))}
+					</TableRow>
+				))}
+			</TableBody>
+		</Table>
+	);
+}
+
 function rowLabel(name: string) {
 	const start = name.indexOf("(");
 
@@ -268,13 +279,6 @@ function rowLabel(name: string) {
 
 function compareByName(a: Genre | LiteraryDevice, b: Genre | LiteraryDevice) {
 	return a.name.localeCompare(b.name, "cs");
-}
-
-function authorSurname(name: string) {
-	// Borovský je přízvisko podle rodiště.
-	if (name === "Karel Havlíček Borovský") return "Havlíček";
-
-	return name.slice(name.lastIndexOf(" ") + 1);
 }
 
 function entryTitle({ name, href, pronunciation }: TableEntry) {
@@ -385,36 +389,18 @@ function tableRows(view: TableView, query: string, filters: TableFilters): Table
 			});
 	}
 
-	const term = fold(query.trim());
-	const matches = booksByTitle.filter((b) =>
-		fold(b.title + " " + b.author + " " + b.classification.genre).includes(term),
-	);
-
 	if (view.id === "authors") {
-		const matchingAuthors = authors
-			.filter(
-				(name) =>
-					matches.some((b) => b.author === name) ||
-					fold(authorPronunciations[name] ?? "").includes(term),
-			)
-			.sort(
-				(a, b) =>
-					authorSurname(a).localeCompare(authorSurname(b), "cs") || a.localeCompare(b, "cs"),
-			);
-
-		return matchingAuthors.map((name) => {
+		return matchingAuthors(query).map(({ name, pronunciation, works: authorBooks }) => {
 			const biography = <span className="whitespace-pre-line">{biographies.get(name)}</span>;
-			const works = books
-				.filter((b) => b.author === name)
-				.map((b) => (
-					<a className="block" key={b.id} href={bookUrl(b)}>
-						{b.title}
-					</a>
-				));
+			const works = authorBooks.map((b) => (
+				<a className="block" key={b.id} href={bookUrl(b)}>
+					{b.title}
+				</a>
+			));
 
 			return {
 				name,
-				pronunciation: authorPronunciations[name],
+				pronunciation,
 				summary: (
 					<div aria-label={view.columns.works} role="group">
 						{works}
@@ -427,7 +413,7 @@ function tableRows(view: TableView, query: string, filters: TableFilters): Table
 		});
 	}
 
-	return matches.map((book) => {
+	return matchingBooks(query).map((book) => {
 		const { literaryType, form, genre } = book.classification;
 		const displayForm = form.charAt(0).toLocaleUpperCase("cs") + form.slice(1);
 		const publication = book.edition.firstPublicationOrPerformance;

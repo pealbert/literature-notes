@@ -96,14 +96,6 @@ Jméno Harpagon se stalo obecným označením lakomce. Ve francouzském filmu z 
 
 ## U maturity
 
-**Rozbor ukázky.** V pátém dějství vyhledej výslech Valéra. Proč obviněný ochotně přiznává svou vinu?
-
-### Modelový rozbor ukázky
-
-- **Předtím.** Zmizela kasička a Jakub se mstí Valérovi udáním.
-- **Dialog.** Harpagon má na mysli krádež, Valér tajný vztah s Eliškou. Neurčitá pojmenování prodlužují omyl. Divák rozumí oběma výkladům, a proto se směje i vážně míněným odpovědím.
-- **Potom.** Po vyjasnění vztahu musí Valér vysvětlit svůj původ. Příběh ztroskotání umožní rozpoznání rodiny.
-
 ### Časté chyby a omyly
 
 - Kasičku odnese La Flèche, nikoli Valér.

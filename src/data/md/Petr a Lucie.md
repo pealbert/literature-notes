@@ -101,14 +101,6 @@ Válku lze ukázat i bez jediné frontové bitvy: mění práci, rodinné vztahy
 
 ## U maturity
 
-**Rozbor ukázky.** Porovnej závěrečné objetí s výjevem v metru. Který detail vyjadřuje změnu vztahu bez jediného vysvětlení?
-
-### Modelový rozbor ukázky
-
-- **Předtím.** Milenci zvolili Velký pátek pro své soukromé spojení.
-- **Výňatek.** Vypravěč ve třetí osobě sleduje, jak Lucie spatří nebezpečí a zakryje Petra. Ochranné gesto rozvine úvodní motiv rukou.
-- **Závěr.** Pád pilíře oba usmrtí. Místo bojiště stačí k protiválečnému vyznění jediný civilní prostor.
-
 ### Časté chyby a omyly
 
 - Petr ještě nenastoupil na frontu.

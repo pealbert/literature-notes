@@ -2,20 +2,13 @@ import { useEffect } from "react";
 
 import { storageKeys } from "@/constants/storage";
 import { useSelection } from "@/lib/selection";
-import { readPref } from "@/lib/storage";
+import { readIdList } from "@/lib/storage";
 import type { FlashcardStars } from "@/types";
 
 function storedIds(): Set<string> {
-	try {
-		const ids: unknown = JSON.parse(readPref(storageKeys.starredCards) ?? "[]");
-		if (Array.isArray(ids)) {
-			return new Set(ids.filter((id) => typeof id === "string" && /^[a-z]+\/[a-z0-9-]+$/.test(id)));
-		}
-	} catch {
-		// Poškozený záznam nebrání procvičování.
-	}
-
-	return new Set();
+	return new Set(
+		readIdList(storageKeys.starredCards).filter((id) => /^[a-z]+\/[a-z0-9-]+$/.test(id)),
+	);
 }
 
 export async function readStarredCards(ids = storedIds()): Promise<Set<string>> {
@@ -23,12 +16,7 @@ export async function readStarredCards(ids = storedIds()): Promise<Set<string>> 
 
 	const quiz = await import("@/lib/quiz").catch(() => null);
 	if (!quiz) return ids;
-	const { savedFlashcards } = quiz;
-	return new Set(
-		savedFlashcards(ids)
-			.reverse()
-			.map((card) => card.id),
-	);
+	return new Set(quiz.cardsInSelectionOrder(ids).map((card) => card.id));
 }
 
 export function useFlashcardStars(): FlashcardStars {

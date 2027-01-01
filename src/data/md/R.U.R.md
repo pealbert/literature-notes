@@ -103,14 +103,6 @@ Hra rychle pronikla na zahraniční jeviště a rozšířila po světě slovo _r
 
 ## U maturity
 
-**Rozbor ukázky.** V posledním dějství porovnej Alquistovy příkazy a odpovědi Prima a Heleny. Co se snaží ověřit?
-
-### Modelový rozbor ukázky
-
-- **Předtím.** Pokusy s hmotou selhaly. Roboti čekají, že Alquist obnoví výrobu.
-- **V laboratoři.** Hrozba pitvy vyvolá dvě zrcadlové reakce. Každý se nabídne za druhého. Opakování situace s obrácenými rolemi dokládá vzájemnost citu.
-- **Potom.** Alquist dvojici pošle do světa. Jeho závěrečná řeč mění význam slova život z výroby na vztah.
-
 ### Časté chyby a omyly
 
 - Roboti mají organická těla.

@@ -53,34 +53,50 @@ export const searchGroups: SearchGroup[] = [
 	},
 ];
 
-export function searchScore(value: string, query: string, keywords: string[] = []) {
-	const needle = fold(query.trim());
-	const name = fold(value);
+function scoreText(name: string, needle: string, keywords: string[]) {
 	if (name === needle) return 1;
 	if (name.startsWith(needle)) return 0.9;
 	if (name.includes(needle)) return 0.7;
-	return keywords.some((word) => fold(word).includes(needle)) ? 0.4 : 0;
+	return keywords.some((word) => word.includes(needle)) ? 0.4 : 0;
+}
+
+export function searchScore(value: string, query: string, keywords: string[] = []) {
+	return scoreText(fold(value), fold(query.trim()), keywords.map(fold));
+}
+
+// The catalogue is static. Normalize it once when global search loads.
+function indexItem(item: SearchGroup["items"][number]) {
+	const aliases = (item.aliases ?? []).map((label) => ({ label, text: fold(label) }));
+	return {
+		item,
+		name: fold(item.name),
+		keywords: aliases.length ? [] : [fold(item.detail)],
+		aliases,
+	};
+}
+
+const index = searchGroups.map((group) => ({ ...group, items: group.items.map(indexItem) }));
+
+function rankItem({ item, name, keywords, aliases }: ReturnType<typeof indexItem>, needle: string) {
+	let score = scoreText(name, needle, keywords);
+	let label = item.name;
+	for (const alias of aliases) {
+		const hit = scoreText(alias.text, needle, []);
+		if (hit > score) {
+			score = hit;
+			label = alias.label + " · " + item.name;
+		}
+	}
+	return { ...item, name: label, score };
 }
 
 export function searchResults(query: string) {
-	return searchGroups
+	const needle = fold(query.trim());
+	return index
 		.map((group) => ({
 			...group,
 			items: group.items
-				.map((item) => {
-					const aliases = item.aliases ?? [];
-					let score = searchScore(item.name, query, aliases.length ? [] : [item.detail]);
-					let name = item.name;
-					if (query.trim())
-						for (const alias of aliases) {
-							const hit = searchScore(alias, query);
-							if (hit > score) {
-								score = hit;
-								name = alias + " · " + item.name;
-							}
-						}
-					return { ...item, name, score };
-				})
+				.map((entry) => rankItem(entry, needle))
 				.filter((item) => item.score > 0)
 				.sort((a, b) => b.score - a.score),
 		}))

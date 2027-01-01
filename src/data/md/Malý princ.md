@@ -98,14 +98,6 @@ Kniha vychází v mnoha jazycích a má dětské i dospělé čtenáře. Mezi di
 
 ## U maturity
 
-**Rozbor ukázky.** V XXI. kapitole porovnej dva pohledy na záhon růží. Co se mezi nimi změnilo?
-
-### Modelový rozbor ukázky
-
-- **Předtím.** Množství podobných růží prince zarmoutilo.
-- **V dialogu.** Liška vysvětluje ochočení pomocí běžných činností. Opakování návštěv a konkrétní obraz obilí promění abstraktní vztah v očekávání a vzpomínku.
-- **Potom.** Princ růže znovu osloví. Dokáže nyní vyjmenovat, co dělal právě pro tu svou.
-
 ### Časté chyby a omyly
 
 - Pilot vypráví, princ mu sděluje své dřívější zážitky.

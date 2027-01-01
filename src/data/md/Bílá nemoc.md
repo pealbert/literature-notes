@@ -99,14 +99,6 @@ Spolu s _Válkou s mloky_ a _Matkou_ patří hra k Čapkovým reakcím na ohrož
 
 ## U maturity
 
-**Rozbor ukázky.** V posledním obrazu sleduj přechod od rozhovoru k hromadnému skandování. Kdo ví o rozhodnutí Maršála?
-
-### Modelový rozbor ukázky
-
-- **Předtím.** Nemocný Maršál přijal Galénovu podmínku.
-- **Na ulici.** Proti hlasu lékaře stojí opakované provolávání slávy. Divák chápe dramatickou ironii. Dav hubí právě toho, koho vůdce potřebuje.
-- **Závěr.** Po ušlapání Galéna dav zničí lék. Další osud země už hra nepředvede.
-
 ### Časté chyby a omyly
 
 - Galén léčí chudé i před uzavřením míru.

@@ -95,14 +95,6 @@ Román získal mezinárodní čtenářský ohlas a v nacistickém Německu byl n
 
 ## U maturity
 
-**Rozbor ukázky.** Porovnej poslední Pavlovu úvahu a závěrečné odstavce. Kde se změnila osoba vyprávění?
-
-### Modelový rozbor ukázky
-
-- **Předtím.** Pavel přežil většinu blízkých druhů a přemýšlí o příměří.
-- **Zlom.** Osobní výpověď vystřídá er-forma. Zpráva o pádu jednotlivce stojí proti vojenskému hodnocení celého úseku fronty.
-- **Závěr.** Teprve teď lze vyložit titul jako měřítko rozdílu mezi jedním lidským životem a statistikou velení.
-
 ### Časté chyby a omyly
 
 - Pavel není totožný s autorem.

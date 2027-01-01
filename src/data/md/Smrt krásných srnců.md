@@ -98,14 +98,6 @@ Pavel zachycuje židovskou zkušenost okupace z pohledu rodiny, která dál milu
 
 ## U maturity
 
-**Rozbor ukázky.** V titulní povídce vyhledej přechod k Proškovu pohřbu. Kdo zde vzpomíná a jak poznáš časový odstup?
-
-### Modelový rozbor ukázky
-
-- **Předtím.** Za okupace tatínek získal maso pro syny před transportem.
-- **Výňatek.** Ich-vypravěč přeskočí z válečné příhody do pozdější doby. Proškova smrt uzavírá celou etapu života. Z dobrodružství se stane elegická vzpomínka.
-- **V rámci souboru.** Další povídka se může časově vrátit. Jednotlivé příběhy mají vlastní závěr.
-
 ### Časté chyby a omyly
 
 - Titulní povídka a celý soubor mají stejný název.

@@ -97,14 +97,6 @@ Spolu s _1984_ patří dílo k nejznámějším literárním rozborům totalitn�
 
 ## U maturity
 
-**Rozbor ukázky.** V 9. kapitole najdi odvoz Boxera. Proč stejný nápis vyvolá nejprve paniku a potom uklidnění?
-
-### Modelový rozbor ukázky
-
-- **Před výňatkem.** Boxer se při práci zhroutil. Prasata slíbila léčení.
-- **V ukázce.** Benjamin čte nápis na voze a ostatní volají na Boxera. Prudké výkřiky a slábnoucí údery kopyt dávají slyšet, jak ubývá čas k záchraně.
-- **Potom.** Pištík vysvětlí, že veterinář vůz koupil a dosud jej nepřemaloval. Vyprávění postaví proti sobě přímé pozorování a dodatečný výklad moci.
-
 ### Časté chyby a omyly
 
 - Myšlenku vzpoury vysloví Major, ale samotné povstání nezažije.

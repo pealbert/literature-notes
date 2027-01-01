@@ -87,14 +87,6 @@ Havlíček stojí u počátků české moderní politické žurnalistiky. Přesn
 
 ## U maturity
 
-**Rozbor ukázky.** Přečti _Demokratský_ nejprve bez posledního verše. Jakou běžnou radu bys čekal?
-
-### Modelový rozbor ukázky
-
-- **Zařazení.** Samostatný epigram má vlastní začátek i závěr. Není třeba vymýšlet předchozí kapitolu.
-- **Mluvčí.** Důvěrný rádce oslovuje Vaška přímo. Protiklad pána a sedláka rozšíří radu na společenskou zkušenost.
-- **Pointa.** Uklouzne pán, nohu si za něj zlomí sedlák. Fyzická nemožnost vystihuje skutečné rozdělení následků.
-
 ### Časté chyby a omyly
 
 - Název výboru a označení cyklu _Epigramy 1845_ nejsou zaměnitelné.

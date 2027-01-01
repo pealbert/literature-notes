@@ -95,14 +95,6 @@ Příběh inspiroval Gounodovu operu, Prokofjevův balet i muzikál _West Side S
 
 ## U maturity
 
-**Rozbor ukázky.** Ve III. dějství sleduj Romeovu odpověď na Tybaltovu výzvu. Proč ji Merkucio pochopí opačně než divák?
-
-### Modelový rozbor ukázky
-
-- **Předtím.** Sňatek udělal z Tybalta Romeova příbuzného.
-- **Dialog.** Romeo odpoví na urážku smířlivě. Merkucio nezná příčinu změny tónu a ujme se obrany přítelovy cti. Rozdíl ve znalostech vytváří dramatickou ironii.
-- **Potom.** Pokus oddělit soupeře nezabrání smrtelnému zranění Merkucia. Romeo se vzápětí sám mstí.
-
 ### Časté chyby a omyly
 
 - Romeovou první láskou v ději je Rosalína.

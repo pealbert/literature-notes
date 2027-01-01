@@ -22,8 +22,8 @@ import {
 	InputGroupInput,
 } from "@/components/ui/input-group";
 import { chapters, theoryUrl } from "@/constants/theory";
-import { fold } from "@/lib/books";
-import { loadTheory, theoryKeywords } from "@/lib/theory";
+import { normalizeSearchPhrase } from "@/lib/books";
+import { loadTheory, matchingSections } from "@/lib/theory";
 import type { TheoryProps } from "@/types";
 
 const icons = [
@@ -36,14 +36,9 @@ const icons = [
 function TheoryOverview({ mobile }: Pick<TheoryProps, "mobile">) {
 	const input = useRef<HTMLInputElement>(null);
 	const [query, setQuery] = useState("");
-	const needle = fold(query.trim()).replace(/\s+/g, " ");
+	const needle = normalizeSearchPhrase(query);
 	const matches = chapters.flatMap((item, index) => {
-		const wholeChapter = fold(item.title).includes(needle);
-		const sections = Object.entries(item.sections).flatMap(([id, title]) => {
-			if (wholeChapter || fold(title).includes(needle)) return [{ id, title, alias: "" }];
-			const alias = theoryKeywords[id]?.find((term) => fold(term).includes(needle));
-			return alias ? [{ id, title, alias }] : [];
-		});
+		const sections = matchingSections(item, needle);
 		return sections.length ? [{ item, sections, ...icons[index] }] : [];
 	});
 	function clear() {

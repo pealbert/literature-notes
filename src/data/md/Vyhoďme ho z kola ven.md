@@ -93,14 +93,6 @@ Divadelní adaptaci vytvořil Dale Wasserman. Film Miloše Formana _Přelet nad 
 
 ## U maturity
 
-**Rozbor ukázky.** Při hlasování o baseballu sleduj Bromdenovu ruku. Co může pozorovat okolí a co se dozví jen čtenář?
-
-### Modelový rozbor ukázky
-
-- **Předtím.** McMurphy potřebuje další hlas pro změnu rozvrhu.
-- **Výňatek.** Ostatní uvidí zvednutou ruku. Vypravěč nejprve její pohyb vysvětluje cizí mocí, pak si přizná vlastní rozhodnutí. Oprava výpovědi je známkou změny.
-- **Potom.** Sestra hlas neuzná. Společné sezení před vypnutou televizí promění prohrané hlasování ve viditelný protest.
-
 ### Časté chyby a omyly
 
 - Bromden hluchotu a němotu předstírá.
