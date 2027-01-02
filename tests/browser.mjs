@@ -327,6 +327,42 @@ void test("Tabulky rozbalí jen filtrované položky a zachovají výběr při z
 	assert.equal(await page.evaluate(openCount), 3);
 });
 
+void test("Seznam rozbalí životopis přes celou šířku a zachová fokus na tlačítku", async (t) => {
+	const page = await browser.page(t, "/tables?view=authors");
+	for (const width of [1200, 320]) {
+		await page.send("Emulation.setDeviceMetricsOverride", {
+			width,
+			height: 800,
+			mobile: width === 320,
+			deviceScaleFactor: 1,
+		});
+		if (width === 1200) {
+			await page.wait("!!document.querySelector('.data-table')");
+			await page.click(".layout-switch button:first-child");
+		}
+		await page.wait("!!document.querySelector('.table-list button')");
+		await page.evaluate("document.querySelector('.table-list button').focus()");
+		await enter(page);
+		await page.wait("document.activeElement.matches('.table-list button[aria-expanded=true]')");
+		await page.wait("!!document.querySelector('.table-list .list-detail')?.offsetHeight");
+		assert.ok(
+			await page.evaluate(`(() => {
+			const list = document.querySelector('.table-list');
+			const row = list.firstElementChild;
+			const detail = row.querySelector('.list-detail');
+			const content = row.querySelector('[data-slot=collapsible]');
+			const style = getComputedStyle(content);
+			const width = content.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+			return row.offsetWidth === list.clientWidth &&
+				Math.abs(detail.clientWidth - width) < 1 &&
+				document.documentElement.scrollWidth <= innerWidth;
+		})()`),
+		);
+		await enter(page);
+		await page.wait("document.activeElement.matches('.table-list button[aria-expanded=false]')");
+	}
+});
+
 void test("Platné stránky vracejí 200 a neznámé režimy, knihy a kapitoly 404", async () => {
 	const valid = [
 		"/",

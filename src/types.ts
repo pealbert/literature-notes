@@ -57,6 +57,8 @@ export type TableLayout = "list" | "table";
 
 export interface TableEntry {
 	name: string;
+	initials?: string;
+	byline?: string;
 	pronunciation?: string;
 	href?: string;
 	category?: string;

@@ -1841,59 +1841,89 @@
 	}
 
 	.table-list {
-		@apply grid grid-cols-2 items-start gap-4;
+		@apply divide-y divide-border rounded-xl border border-border bg-background text-sm leading-relaxed wrap-anywhere;
+		box-shadow: var(--shadow);
 
-		@media (max-width: 800px) {
-			@apply grid-cols-1 gap-3;
+		> li {
+			@apply first:rounded-t-xl last:rounded-b-xl;
+
+			&[data-expanded="true"] {
+				@apply bg-muted/30;
+				box-shadow: inset 3px 0 var(--primary);
+			}
 		}
 
-		li {
-			@apply min-w-0 space-y-3 rounded-xl border border-border bg-background px-4 pt-3.75 text-sm leading-[1.55] wrap-anywhere;
-			box-shadow: var(--shadow);
+		[data-slot="collapsible"] {
+			@apply grid grid-cols-[30%_minmax(0,1fr)_10rem] items-start gap-x-6 p-5;
+		}
+
+		&[data-view="books"] [data-slot="collapsible"] {
+			@apply min-[1000px]:grid-cols-[30%_minmax(0,1fr)_14rem];
 		}
 
 		header {
-			@apply flex flex-wrap items-baseline justify-between gap-x-2.5 gap-y-1.5;
+			@apply flex min-w-0 items-center gap-3;
 
 			h2 {
-				@apply text-[17px] leading-[1.35] font-[680] tracking-tight;
-
+				@apply text-[17px] leading-snug font-semibold tracking-tight;
 				span {
-					@apply text-sm tracking-normal text-muted-foreground;
+					@apply text-sm font-normal tracking-normal text-muted-foreground;
 				}
 			}
 
-			> span {
-				@apply rounded-[7px] bg-muted px-1.75 py-0.75 text-[11px] leading-4 font-[550] text-primary;
+			p {
+				@apply mt-1 text-muted-foreground;
 			}
 		}
 
-		dl {
-			@apply grid grid-cols-[auto_1fr] gap-x-3 gap-y-1;
+		.list-category {
+			@apply mt-2 inline-block rounded-md bg-muted px-2 py-1 text-xs leading-snug font-medium text-primary;
+		}
 
+		.list-initials {
+			@apply grid size-11 shrink-0 place-items-center rounded-xl bg-muted font-semibold text-primary;
+		}
+
+		&[data-view="authors"] {
+			[data-slot="collapsible"] {
+				@apply grid-cols-[37%_minmax(0,1fr)_10rem] items-center py-4;
+			}
+
+			h2 span {
+				@apply mt-0.5 block;
+			}
+		}
+
+		.list-works {
+			@apply grid grid-cols-[auto_1fr] items-center gap-x-2.5;
+			svg {
+				@apply mt-1.5 self-start text-muted-foreground;
+			}
+			a {
+				@apply col-start-2 w-fit py-0.5 font-medium;
+			}
+		}
+
+		a {
+			@apply rounded-sm decoration-primary/35 hover:decoration-primary;
+		}
+
+		dl {
+			@apply grid grid-cols-[auto_1fr] gap-x-4 gap-y-1;
 			dt {
 				@apply text-muted-foreground;
 			}
 		}
 
 		blockquote {
-			@apply mt-0 mb-3.5 border-l-2 px-3 py-2.5;
-
+			@apply mt-2.5 mb-0 rounded-none border-l-2 border-primary/40 bg-transparent py-0 pr-0 pl-3;
 			span {
-				@apply mb-0.75 block text-xs font-semibold text-muted-foreground;
+				@apply mr-2 text-xs font-semibold text-muted-foreground;
 			}
 		}
 
-		a.block {
-			@apply py-0.5;
-		}
-
-		[data-slot="collapsible"] {
-			@apply border-t border-border;
-		}
-
 		[data-slot="collapsible-trigger"] {
-			@apply flex min-h-11 w-full items-center justify-between gap-2 rounded-sm text-left text-[13px] font-semibold text-primary;
+			@apply -my-1 -mr-2 flex min-h-11 items-center gap-3 justify-self-end rounded-lg px-2 py-1.5 text-right text-sm leading-snug font-semibold text-primary hover:bg-muted;
 
 			svg {
 				@apply shrink-0 motion-safe:transition-transform;
@@ -1905,7 +1935,55 @@
 		}
 
 		[data-slot="collapsible-content"] {
-			@apply pb-3.5 text-muted-foreground;
+			@apply col-span-full min-w-0;
+		}
+
+		.list-detail {
+			@apply mt-4 border-t border-border pt-3.5 text-[15px] leading-relaxed;
+			> span {
+				@apply block max-w-[82ch];
+			}
+			a {
+				@apply w-fit py-0.5;
+			}
+		}
+
+		@media (max-width: 800px) {
+			@apply space-y-3 divide-y-0 border-0 bg-transparent shadow-none;
+
+			> li {
+				@apply rounded-xl border border-border bg-background;
+				box-shadow: var(--shadow);
+				&[data-expanded="true"] {
+					@apply border-primary/50 bg-background;
+					box-shadow: var(--shadow);
+				}
+			}
+
+			[data-slot="collapsible"],
+			&[data-view="authors"] [data-slot="collapsible"] {
+				@apply grid-cols-1 gap-0 px-4 pt-4 pb-0;
+			}
+
+			.list-summary {
+				@apply my-3;
+			}
+
+			.list-works {
+				@apply gap-x-2;
+			}
+
+			dl {
+				@apply gap-x-3;
+			}
+
+			[data-slot="collapsible-trigger"] {
+				@apply m-0 min-h-12 w-full justify-between rounded-none border-t border-border px-0 text-left hover:bg-transparent;
+			}
+
+			.list-detail {
+				@apply mt-0 border-0 pt-0 pb-4;
+			}
 		}
 	}
 

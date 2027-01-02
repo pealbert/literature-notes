@@ -1,4 +1,12 @@
-import { ChevronDown, ChevronsDownUp, ChevronsUpDown, List, Search, Table2 } from "lucide-react";
+import {
+	BookOpen,
+	ChevronDown,
+	ChevronsDownUp,
+	ChevronsUpDown,
+	List,
+	Search,
+	Table2,
+} from "lucide-react";
 import { useId, useState } from "react";
 
 import { MarkedExample } from "@/components/MarkedExample";
@@ -181,7 +189,7 @@ export function Tables({ search, mobile }: TablesProps) {
 			{!rows.length ? (
 				<Empty>Žádný výsledek.</Empty>
 			) : layout === "list" ? (
-				<ul id={listId} className="table-list" aria-label={view.caption}>
+				<ul id={listId} className="table-list" data-view={view.id} aria-label={view.caption}>
 					{rows.map((entry) => (
 						<TableCard
 							key={tableRowKey(view, entry)}
@@ -295,21 +303,31 @@ function entryTitle({ name, href, pronunciation }: TableEntry) {
 }
 
 function TableCard({ entry, open, onOpenChange }: TableCardProps) {
-	const { name, category, summary, detailLabel, detail } = entry;
+	const { name, initials, byline, category, summary, detailLabel, detail } = entry;
 
 	return (
-		<li>
-			<header>
-				<h2>{entryTitle(entry)}</h2>
-				{category && <span>{category}</span>}
-			</header>
-			{summary}
+		<li data-expanded={open}>
 			<Collapsible open={open} onOpenChange={onOpenChange}>
+				<header>
+					{initials && (
+						<span className="list-initials" aria-hidden="true">
+							{initials}
+						</span>
+					)}
+					<div>
+						<h2>{entryTitle(entry)}</h2>
+						{byline && <p>{byline}</p>}
+						{category && <span className="list-category">{category}</span>}
+					</div>
+				</header>
+				<div className="list-summary">{summary}</div>
 				<CollapsibleTrigger aria-label={detailLabel + " – " + name}>
 					{detailLabel}
-					<ChevronDown size={16} aria-hidden="true" />
+					<ChevronDown size={18} aria-hidden="true" />
 				</CollapsibleTrigger>
-				<CollapsibleContent>{detail}</CollapsibleContent>
+				<CollapsibleContent>
+					<div className="list-detail">{detail}</div>
+				</CollapsibleContent>
 			</Collapsible>
 		</li>
 	);
@@ -391,6 +409,7 @@ function tableRows(view: TableView, query: string, filters: TableFilters): Table
 
 	if (view.id === "authors") {
 		return matchingAuthors(query).map(({ name, pronunciation, works: authorBooks }) => {
+			const parts = name.split(" ");
 			const biography = <span className="whitespace-pre-line">{biographies.get(name)}</span>;
 			const works = authorBooks.map((b) => (
 				<a className="block" key={b.id} href={bookUrl(b)}>
@@ -400,9 +419,11 @@ function tableRows(view: TableView, query: string, filters: TableFilters): Table
 
 			return {
 				name,
+				initials: parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : ""),
 				pronunciation,
 				summary: (
-					<div aria-label={view.columns.works} role="group">
+					<div className="list-works" aria-label={view.columns.works} role="group">
+						<BookOpen size={17} aria-hidden="true" />
 						{works}
 					</div>
 				),
@@ -421,17 +442,15 @@ function tableRows(view: TableView, query: string, filters: TableFilters): Table
 		return {
 			name: book.title,
 			href: bookUrl(book),
+			byline: book.author,
 			category: literaryType,
 			summary: (
-				<>
-					<p className="muted">{book.author}</p>
-					<dl>
-						<dt>{view.columns.form}</dt>
-						<dd>{displayForm}</dd>
-						<dt>{view.columns.genre}</dt>
-						<dd>{genre}</dd>
-					</dl>
-				</>
+				<dl>
+					<dt>{view.columns.form}</dt>
+					<dd>{displayForm}</dd>
+					<dt>{view.columns.genre}</dt>
+					<dd>{genre}</dd>
+				</dl>
 			),
 			detailLabel: view.columns.publication,
 			detail: publication,
